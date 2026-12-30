@@ -6,6 +6,20 @@
 
 </div>
 
+Ask your agent for a datasheet, a specification, a technical note, an article, a user guide or a test report.
+It writes the document in Markdown, and the skill makes a PDF ready to send or to print: a cover page, a table
+of contents, numbered sections, figures, tables and equations, with the brand of your company if you have one.
+Each document comes in its own folder, with the PDF at its root and its sources in `src`:
+
+```text
+docs/th12/
+  th12.pdf          the PDF, ready to send
+  src/
+    th12.md         the document, in Markdown
+    pinout.svg      its figures
+    brand/          a copy of your brand, made by the tool
+```
+
 ## What it does
 
 <table>
@@ -145,15 +159,6 @@ on or off in any template.
 Each document has its own folder: the PDF at its root, and everything that makes it in `src`. To change a
 document later, your agent changes the Markdown file in `src` and makes the PDF again. The tool keeps a copy of
 the brand in `src/brand`, so the folder still works when you move it or send it alone.
-
-```text
-docs/th12/
-  th12.pdf          the PDF
-  src/
-    th12.md         the document
-    pinout.svg      its figures
-    brand/          a copy of the brand, made by the tool
-```
 
 ### The figures
 

@@ -29,14 +29,24 @@ Edge on the machine to write the PDF. It installs nothing. Below, `td.py` means
 Read the reference of the template before you write. If no template fits, take `note` for a short document and
 `spec` for a long one.
 
-## 2. Copy the example
+## 2. Make the folder of the document
 
 ```sh
-td.py new datasheet docs/th12.md
+td.py new datasheet docs/th12
 ```
 
-This writes a complete document. Keep its structure:
-the header, the labelled blocks at the top, then the sections.
+Each document has its own folder, with the name of the document. The PDF is at its root, and everything that
+makes it is in `src`:
+
+```text
+docs/th12/
+  th12.pdf          the PDF, written by the tool
+  src/
+    th12.md         the document, with the complete example of the template
+    pinout.svg      its figures
+```
+
+Keep the structure of the example: the header, the labelled blocks at the top, then the sections.
 
 ## 3. Write the document
 
@@ -62,7 +72,7 @@ Then the text, in plain Markdown. The rules that differ from what you may know:
 - **A labelled block** is a line with one bold label alone, such as `**Features**`, then its text. The blocks
   before the first `##` make the top of the first page.
 - **A figure** is an image alone on its line. Its caption is the text between the square brackets:
-  `![Block diagram. The measurement goes from left to right.](block-diagram.svg)`. The file is next to the document.
+  `![Block diagram. The measurement goes from left to right.](block-diagram.svg)`. The file is in `src`, next to the Markdown file.
 - **A table** is a Markdown table. Its caption is a line `Table: Function of each pin.` just before it.
 - **An equation** is `$$ ... $$` on its own line, and `$ ... $` in a sentence, in LaTeX. Do not write `\tag`.
 - **A note** is a line that starts with `>`.
@@ -72,7 +82,7 @@ Then the text, in plain Markdown. The rules that differ from what you may know:
 ## 4. Figures
 
 This skill does not draw, and it holds no figure. A figure is a file that the user gives, or that another
-skill makes, such as `tech-schematics`: an SVG, PNG or JPEG file next to the document. Do not draw a figure in
+skill makes, such as `tech-schematics`: an SVG, PNG or JPEG file in `src`, next to the Markdown file. Do not draw a figure in
 ASCII or in Mermaid. With no figure, write the document without one.
 
 ## 5. Settings and the brand of a company
@@ -85,7 +95,7 @@ With no setting, the document is sober: black, white and gray. The user controls
 | The fonts and the text | `font_title`, `font_text`, `text_size`, `justify` |
 | The page | `paper`, `margin`, `cover`, `watermark` |
 | The top and the bottom of each page | `header_left`, `header_right`, `footer_left`, `footer_right`, `confidentiality`, `footer` |
-| The titles and the tables | `type`, `numbering`, `contents`, `tables` |
+| The titles and the tables | `type`, `numbering`, `contents`, `new_page`, `tables` |
 
 A setting goes in one of two places. For one document, add a line to its header, such as `tables: lines`. For
 every document of a company, put it in `brand.json`, in the folder of the documents or in a folder above it:
@@ -101,7 +111,7 @@ for the brand. Change only what the user asks for. If the user asks for the bran
 ## 6. Make the PDF
 
 ```sh
-td.py pdf docs/th12.md
+td.py pdf docs/th12
 ```
 
 The tool checks the document first. Each fault is one line, with the line of the document and how to repair it:
@@ -111,12 +121,25 @@ error: line 14: no file pinout.svg for this figure
 no PDF: correct the 1 error(s) above, then run the command again
 ```
 
-Correct every `error` and run the command again, until it says `wrote docs/th12.pdf`. A `warning` does not stop
-the PDF: read it, and correct it if it is right. Then give the PDF to the user, and keep the Markdown file next
-to it.
+Correct every `error` and run the command again, until it says `wrote docs/th12/th12.pdf`. A `warning` does not
+stop the PDF: read it, and correct it if it is right. Then give the PDF to the user, and keep the folder: its
+`src` is what makes the document again.
 
 If the tool says `no browser found`, do not try another way to make a PDF. Give the Markdown file to the user,
 and say that the PDF needs Chrome, Chromium or Edge on the machine.
+
+## Change a document that exists
+
+Do not start again, and never change the PDF itself. The PDF is made from `src`.
+
+1. Find the folder of the document, and open `src/<name>.md`.
+2. Change only what the user asks for. Keep the rest of the text as it is.
+3. If the header has `revision` or `date`, update them. A `spec` has a revision history: add a row.
+4. Run `td.py pdf` on the folder again. The numbers and the table of contents follow.
+
+The brand comes back on its own: the tool reads `brand.json` again. It also keeps a copy of the brand in
+`src/brand`, and uses it when the folder was moved or sent alone. To change the brand, change `brand.json`,
+then run `td.py pdf` on each document.
 
 ## Rules for every document
 
@@ -131,7 +154,7 @@ and say that the PDF needs Chrome, Chromium or Edge on the machine.
 
 - [ ] The header has `template` and `title`, and the keys that the reference of the template asks for
 - [ ] No `# Title` line, no section number by hand, no `\tag`
-- [ ] Every figure is a file of the user, next to the document, with a caption between its square brackets
+- [ ] Every figure is a file of the user, in `src`, with a caption between its square brackets
 - [ ] Every table has a `Table:` line before it
 - [ ] No text of the example is left
 - [ ] `td.py pdf` says `wrote`, with no error

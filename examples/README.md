@@ -74,8 +74,8 @@ a font, light tables, no numbers on the titles, a watermark, and its own page he
 <table>
   <tr>
     <td align="center" width="33%"><a href="custom/custom.pdf"><img alt="The cover page of the customised document" src="custom/src/preview-cover.png" width="100%"></a><br><b>The cover page</b><br><sub><code>cover</code>, <code>type</code>, <code>color</code>, <code>font_title</code></sub></td>
-    <td align="center" width="33%"><a href="custom/custom.pdf"><img alt="The first page of the customised document" src="custom/src/preview-page.png" width="100%"></a><br><b>The first page</b><br><sub><code>contents</code>, <code>tables</code>, <code>numbering</code>, <code>watermark</code></sub></td>
-    <td align="center" width="33%"><a href="custom/custom.pdf"><img alt="A page of the customised document" src="custom/src/preview-page-3.png" width="100%"></a><br><b>Each page</b><br><sub><code>header_left</code>, <code>footer_right</code>, <code>margin</code>, <code>text_size</code></sub></td>
+    <td align="center" width="33%"><a href="custom/custom.pdf"><img alt="The table of contents of the customised document" src="custom/src/preview-contents.png" width="100%"></a><br><b>The contents</b><br><sub><code>contents</code>, <code>watermark</code>, <code>header_left</code>, <code>footer_right</code></sub></td>
+    <td align="center" width="33%"><a href="custom/custom.pdf"><img alt="The first page of the customised document" src="custom/src/preview-page.png" width="100%"></a><br><b>The first page</b><br><sub><code>tables</code>, <code>numbering</code>, <code>margin</code>, <code>text_size</code></sub></td>
   </tr>
 </table>
 

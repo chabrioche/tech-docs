@@ -65,3 +65,24 @@ def print_pdf(browser, page, pdf):
             return None
         message = (out.stderr.strip().splitlines() or ["no message"])[-1]
     return "the browser wrote no PDF: " + message
+
+
+def pages(pdf):
+    """The page of each title of a PDF that this tool made: {"s1": 2, "s1_1": 3}. Empty when it cannot be read."""
+    import re
+    try:
+        data = Path(pdf).read_bytes()
+        nodes = {int(m.group(1)): [int(k) for k in re.findall(rb"(\d+) 0 R", m.group(2))]
+                 for m in re.finditer(rb"(\d+) 0 obj\s*<<[^>]*?/Type /Pages[^>]*?/Kids \[([^\]]*)\]", data)}
+        root = int(re.search(rb"/Type /Catalog[^>]*?/Pages (\d+) 0 R", data).group(1))
+        order = []
+
+        def walk(n):
+            for kid in nodes[n]:
+                walk(kid) if kid in nodes else order.append(kid)
+
+        walk(root)
+        return {m.group(1).decode(): order.index(int(m.group(2))) + 1
+                for m in re.finditer(rb"/(s\d+(?:_\d+)?) \[(\d+) 0 R", data) if int(m.group(2)) in order}
+    except (OSError, AttributeError, KeyError, ValueError, RecursionError):
+        return {}

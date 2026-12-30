@@ -11,7 +11,7 @@ KEYS = {
     "confidentiality": "text", "footer": "text", "contact": "text", "paper": ("A4", "Letter"),
     "cover": COVERS + ("none",), "lang": ("en", "fr"), "type": "text",
     "text_size": (8, 12), "margin": (10, 30), "logo_size": (5, 30),
-    "numbering": "yes", "contents": "yes", "justify": "yes", "tables": ("grid", "lines", "plain"),
+    "numbering": "yes", "contents": ("yes", "short", "no"), "new_page": "yes", "justify": "yes", "tables": ("grid", "lines", "plain"),
     "header_left": "text", "header_right": "text", "footer_left": "text", "footer_right": "text",
     "watermark": "text",
 }
@@ -97,6 +97,23 @@ def settle(data, folder, where, line, problems):
     if "color" in out and luminance(out["color"]) > 0.6:
         problems.append(("warning", line, f"the colour {out['color']} is pale: a rule in this colour is hard to see on white"))
     return out
+
+
+def keep(path, folder):
+    """Copy brand.json and its files into `folder`, so that the folder of a document works when it moves alone."""
+    path, folder = Path(path), Path(folder)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        folder.mkdir(exist_ok=True)
+        for key, kind in KEYS.items():
+            value = data.get(key)
+            if kind in ("file", "font") and value and (path.parent / str(value)).is_file():
+                file = path.parent / str(value)
+                (folder / file.name).write_bytes(file.read_bytes())
+                data[key] = file.name
+        (folder / "brand.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    except (OSError, ValueError):
+        pass
 
 
 def luminance(color):

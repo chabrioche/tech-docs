@@ -93,8 +93,8 @@ a font, light tables, no numbers on the titles, a watermark, and its own page he
 <table>
   <tr>
     <td align="center" width="33%"><a href="examples/custom/custom.pdf"><img alt="The cover page of the customised document" src="examples/custom/src/preview-cover.png" width="100%"></a><br><b>The cover page</b><br><sub><code>cover</code>, <code>type</code>, <code>color</code>, <code>font_title</code></sub></td>
-    <td align="center" width="33%"><a href="examples/custom/custom.pdf"><img alt="The first page of the customised document" src="examples/custom/src/preview-page.png" width="100%"></a><br><b>The first page</b><br><sub><code>contents</code>, <code>tables</code>, <code>numbering</code>, <code>watermark</code></sub></td>
-    <td align="center" width="33%"><a href="examples/custom/custom.pdf"><img alt="A page of the customised document" src="examples/custom/src/preview-page-3.png" width="100%"></a><br><b>Each page</b><br><sub><code>header_left</code>, <code>footer_right</code>, <code>margin</code>, <code>text_size</code></sub></td>
+    <td align="center" width="33%"><a href="examples/custom/custom.pdf"><img alt="The table of contents of the customised document" src="examples/custom/src/preview-contents.png" width="100%"></a><br><b>The contents</b><br><sub><code>contents</code>, <code>watermark</code>, <code>header_left</code>, <code>footer_right</code></sub></td>
+    <td align="center" width="33%"><a href="examples/custom/custom.pdf"><img alt="The first page of the customised document" src="examples/custom/src/preview-page.png" width="100%"></a><br><b>The first page</b><br><sub><code>tables</code>, <code>numbering</code>, <code>margin</code>, <code>text_size</code></sub></td>
   </tr>
 </table>
 
@@ -124,6 +124,36 @@ footer_right: {page} / {pages}
 
 The list of the settings is in [settings.md](skills/tech-docs/references/settings.md). A setting in `brand.json`
 works for every document of a folder, and a setting in the header works for one document.
+
+### The contents and the pages
+
+A long document gets a table of contents on its own page, with the page of each title, and each line is a link.
+Each section starts on a new page, so the document has air. Two settings, `contents` and `new_page`, turn this
+on or off in any template.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="examples/manual/manual.pdf"><img alt="The cover page of the user guide" src="examples/manual/src/preview-cover.png" width="100%"></a><br><b>The cover page</b></td>
+    <td align="center" width="25%"><a href="examples/manual/manual.pdf"><img alt="The table of contents of the user guide" src="examples/manual/src/preview-contents.png" width="100%"></a><br><b>The contents</b></td>
+    <td align="center" width="25%"><a href="examples/manual/manual.pdf"><img alt="The first page of the user guide" src="examples/manual/src/preview-page.png" width="100%"></a><br><b>The first page</b></td>
+    <td align="center" width="25%"><a href="examples/manual/manual-tramontane.pdf"><img alt="The table of contents of the user guide, with a brand" src="examples/manual/src/preview-contents-tramontane.png" width="100%"></a><br><b>With a brand</b></td>
+  </tr>
+</table>
+
+### The folder of a document
+
+Each document has its own folder: the PDF at its root, and everything that makes it in `src`. To change a
+document later, your agent changes the Markdown file in `src` and makes the PDF again. The tool keeps a copy of
+the brand in `src/brand`, so the folder still works when you move it or send it alone.
+
+```text
+docs/th12/
+  th12.pdf          the PDF
+  src/
+    th12.md         the document
+    pinout.svg      its figures
+    brand/          a copy of the brand, made by the tool
+```
 
 ### The figures
 

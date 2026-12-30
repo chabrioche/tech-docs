@@ -35,7 +35,8 @@ footer_right: {page} / {pages}
 | `type` | Text | The kind of document on the cover page and in the headers, such as `Application note` |
 | `lang` | `en` or `fr` | The fixed words, such as "Page 2 of 6". The default is `en` |
 | `numbering` | `yes` or `no` | The numbers in front of the section titles |
-| `contents` | `yes` or `no` | A table of contents on the first page. Each line is a link to its section. On by default in `spec`, `manual` and `report` |
+| `contents` | `yes`, `short` or `no` | `yes`: a table of contents on its own page, after the cover page, with the page of each title. Each line is a link. `short`: a small list on the first page. `yes` by default in `spec`, `manual` and `report` |
+| `new_page` | `yes` or `no` | Each section with a `##` title starts on a new page, to give the document air. `yes` by default in `datasheet`, `spec`, `manual` and `report` |
 | `tables` | `grid`, `lines`, `plain` | All the lines of the table, only the horizontal lines, or only a line under the head |
 | `header_left`, `header_right` | Text | The top of each page |
 | `footer_left`, `footer_right` | Text | The bottom of each page |

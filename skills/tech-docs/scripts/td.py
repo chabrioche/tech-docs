@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """td.py: from a document in Markdown to a PDF. Python 3.8 or later, standard library only.
 
-  td.py new TEMPLATE FILE.md      copy the example of a template
-  td.py pdf FILE.md [-o OUT.pdf]  check the document, then write the PDF
+  td.py new TEMPLATE FOLDER       make the folder of a document, with the example of a template in FOLDER/src
+  td.py pdf FOLDER [-o OUT.pdf]   check the document, then write the PDF at the root of its folder
   td.py brand [--name ...]        write brand.json, the brand of a company
   td.py templates                 list the templates and the cover pages
 """
@@ -20,28 +20,50 @@ def cmd_new(a):
     known = build.templates()
     if a.template not in known:
         return fail(f"unknown template `{a.template}`: choose one of " + ", ".join(known))
-    out = Path(a.file)
-    if out.suffix != ".md":
-        return fail("the file must end with .md")
-    if out.exists():
-        return fail(f"{out} exists already: choose another name")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    text = (build.ASSETS / f"example-{a.template}.md").read_text(encoding="utf-8")
-    out.write_text(text, encoding="utf-8")
+    folder = Path(a.folder)
+    if folder.suffix == ".md":
+        folder = folder.with_suffix("")
+    if folder.exists():
+        return fail(f"{folder} exists already: choose another name, or change the document that is in it")
+    out = folder / "src" / (folder.name + ".md")
+    out.parent.mkdir(parents=True)
+    out.write_text((build.ASSETS / f"example-{a.template}.md").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"wrote {out}: the example of a {a.template}")
-    print("next: replace its text with yours and keep its structure, then run `td.py pdf` on it")
+    print(f"next: replace its text with yours and keep its structure, then run `td.py pdf {folder}`")
+    print(f"the PDF will be {folder / (folder.name + '.pdf')}. Figures go in {out.parent}, next to the Markdown file")
     return 0
 
 
+def source_of(target):
+    """The Markdown file of a document, from its folder or from the file itself. -> (file, error)"""
+    target = Path(target)
+    if target.is_file():
+        return target, None
+    if not target.is_dir():
+        return None, f"no file or folder {target}"
+    for folder in (target / "src", target):
+        found = sorted(folder.glob("*.md")) if folder.is_dir() else []
+        named = [f for f in found if f.stem == target.resolve().name]
+        if named or len(found) == 1:
+            return (named or found)[0], None
+        if found:
+            return None, f"{folder} has {len(found)} Markdown files: give the file, such as {found[0]}"
+    return None, f"no Markdown file in {target / 'src'}"
+
+
 def cmd_pdf(a):
-    source = Path(a.file)
-    if not source.is_file():
-        return fail(f"no file {source}")
+    source, error = source_of(a.file)
+    if error:
+        return fail(error)
     doc = md.read(source.read_text(encoding="utf-8"))
     problems = []
+    in_src = source.resolve().parent.name == "src"
+    kept = source.resolve().parent / "brand" / "brand.json"
     found = Path(a.brand) if a.brand else br.find(source.resolve().parent)
     if a.brand and not found.is_file():
         return fail(f"no file {found}")
+    if found is None and in_src and kept.is_file():
+        found = kept
     brand = {} if a.no_brand else br.load(found, problems)
     problems = build.check(doc, source, problems, a.keep_example)
     for level, line, text in problems:
@@ -51,7 +73,12 @@ def cmd_pdf(a):
         print(f"no PDF: correct the {errors} error(s) above, then run the command again")
         return 1
     page = build.page(doc, source, brand)
-    out = Path(a.output) if a.output else source.with_suffix(".pdf")
+    if a.output:
+        out = Path(a.output)
+    elif in_src:
+        out = source.parent.parent / (source.stem + ".pdf")
+    else:
+        out = source.with_suffix(".pdf")
     if a.html:
         Path(a.html).write_text(page, encoding="utf-8")
     exe = browser.find()
@@ -62,9 +89,20 @@ def cmd_pdf(a):
         file = Path(tmp) / "page.html"
         file.write_text(page, encoding="utf-8")
         error = browser.print_pdf(exe, file, out.resolve())
+        numbers = {} if error or 'class="contents"' not in page else browser.pages(out)
+        if numbers:
+            # A second time, now that the page of each title is known.
+            file.write_text(build.page(doc, source, brand, numbers), encoding="utf-8")
+            error = browser.print_pdf(exe, file, out.resolve())
     if error:
         return fail(error)
-    used = f", brand of {found}" if brand else ""
+    used = ""
+    if brand and found == kept:
+        used = f", brand of the copy in {source.parent / 'brand'}"
+    elif brand:
+        used = f", brand of {found}"
+        if in_src and not a.output:
+            br.keep(found, kept.parent)
     print(f"wrote {out}{used}")
     return 0
 
@@ -95,7 +133,7 @@ def cmd_brand(a):
 
 def cmd_templates(a):
     for name, t in build.templates().items():
-        print(f"{name:<10} {t['for']}. Cover: {t['cover']}. Copy: td.py new {name} FILE.md")
+        print(f"{name:<10} {t['for']}. Cover: {t['cover']}. Start: td.py new {name} FOLDER")
     print("covers     " + ", ".join(build.COVERS) + ", none. Choose with the `cover` key of the header")
     print("settings   " + ", ".join(br.KEYS) + ". In brand.json for every document, or in the header for one")
     return 0
@@ -111,7 +149,7 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("new", help="copy the example of a template")
     s.add_argument("template")
-    s.add_argument("file")
+    s.add_argument("folder")
     s.set_defaults(f=cmd_new)
     s = sub.add_parser("pdf", help="check the document, then write the PDF")
     s.add_argument("file")

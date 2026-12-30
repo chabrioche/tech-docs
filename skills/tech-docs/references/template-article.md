@@ -38,4 +38,4 @@ A lesson, a scientific report, a revision sheet, a worksheet: a text with equati
 
 ## Example
 
-[example-article.md](../assets/example-article.md): A fictional lesson on the first-order RC high-pass filter. Copy it with `td.py new article FILE.md`.
+[example-article.md](../assets/example-article.md): A fictional lesson on the first-order RC high-pass filter. Copy it with `td.py new article FOLDER`.

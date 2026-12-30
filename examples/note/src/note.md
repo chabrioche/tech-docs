@@ -7,6 +7,7 @@ to: Library software team, operations
 date: 2026-12-02
 status: Proposal, for review
 contents: yes
+new_page: yes
 ---
 
 **Summary**

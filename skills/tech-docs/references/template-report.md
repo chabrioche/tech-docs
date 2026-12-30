@@ -41,4 +41,4 @@ Give `number`, `revision`, `date`, `status` and `author`. `status` is the result
 
 ## Example
 
-[example-report.md](../assets/example-report.md): The production test of a lot of fictional boards. Copy it with `td.py new report FILE.md`.
+[example-report.md](../assets/example-report.md): The production test of a lot of fictional boards. Copy it with `td.py new report FOLDER`.

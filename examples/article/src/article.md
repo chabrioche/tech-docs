@@ -5,6 +5,7 @@ subtitle: Electronics, lesson 7
 author: A fictional course
 date: 2026-12-30
 contents: yes
+new_page: yes
 ---
 
 **Summary**

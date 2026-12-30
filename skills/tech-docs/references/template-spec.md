@@ -39,4 +39,4 @@ Give `number`, `revision`, `date`, `status` and `author`: they make the title bl
 
 ## Example
 
-[example-spec.md](../assets/example-spec.md): The firmware design of a fictional thermostat for a greenhouse window. Copy it with `td.py new spec FILE.md`.
+[example-spec.md](../assets/example-spec.md): The firmware design of a fictional thermostat for a greenhouse window. Copy it with `td.py new spec FOLDER`.

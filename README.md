@@ -7,6 +7,10 @@
 </div>
 
 Ask your agent for a datasheet, a specification, a technical note, an article, a user guide or a test report.
+
+> [!NOTE]
+> Feel free to copy the skill and customize all the template for your personal branding.
+
 It writes the document in Markdown, and the skill makes a PDF ready to send or to print: a cover page, a table
 of contents, numbered sections, figures, tables and equations, with the brand of your company if you have one.
 Each document comes in its own folder, with the PDF at its root and its sources in `src`:

@@ -49,7 +49,7 @@ def find():
 
 def print_pdf(browser, page, pdf):
     """Print the HTML file `page` to the file `pdf`. Returns an error text, or None."""
-    base = [browser, "--headless", "--disable-gpu", "--no-pdf-header-footer", "--hide-scrollbars",
+    base = [browser, "--headless", "--disable-gpu", "--no-pdf-header-footer", "--generate-pdf-document-outline", "--hide-scrollbars",
             "--allow-file-access-from-files", "--virtual-time-budget=10000", f"--print-to-pdf={pdf}"]
     root = sys.platform.startswith("linux") and hasattr(os, "geteuid") and os.geteuid() == 0
     # On Linux, some systems do not let the browser start its sandbox: try again without it.

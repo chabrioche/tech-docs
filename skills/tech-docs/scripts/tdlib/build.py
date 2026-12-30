@@ -160,8 +160,9 @@ def page(doc, source, brand):
                 if not t["numbered"] or re.match(r"\d", text):
                     num = ""
                 if level == 2:
-                    toc.append(f"{num}{il(text)}")
-                out.append(f"<h{level}>{num}{il(text)}</h{level}>")
+                    toc.append(f'<a href="#s{count["h2"]}">{num}{il(text)}</a>')
+                mark = f' id="s{count["h2"]}"' if level == 2 else ""
+                out.append(f"<h{level}{mark}>{num}{il(text)}</h{level}>")
             elif kind_ == "list":
                 out.append(_list(data, il))
             elif kind_ == "code":

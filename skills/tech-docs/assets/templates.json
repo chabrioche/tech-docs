@@ -33,7 +33,8 @@
       "Purpose",
       "Revision history"
     ],
-    "sections": 1
+    "sections": 1,
+    "toc": true
   },
   "note": {
     "for": "A technical note or a proposal to review",
@@ -110,6 +111,7 @@
         "en": "Tested by",
         "fr": "Essai par"
       }
-    }
+    },
+    "toc": true
   }
 }

@@ -161,13 +161,14 @@ class Pages(unittest.TestCase):
 
     def test_numbers_are_added(self):
         page = self.page("datasheet", {})
-        for words in ("<h2>1. Description</h2>", "<strong>Table 1.</strong>", '<span class="eqn">(1)</span>'):
+        for words in ('<h2 id="s1">1. Description</h2>', "<strong>Table 1.</strong>", '<span class="eqn">(1)</span>'):
             self.assertIn(words, page)
 
     def test_a_manual_has_its_contents_and_a_report_its_results(self):
         manual = self.page("manual", {})
         self.assertIn('<div class="toc">', manual)
-        self.assertIn("<li>4. Troubleshooting</li>", manual)
+        self.assertIn('<li><a href="#s4">4. Troubleshooting</a></li>', manual)
+        self.assertIn('<h2 id="s4">4. Troubleshooting</h2>', manual)
         self.assertNotIn('<div class="toc">', self.page("note", {}))
         self.assertIn('<td class="pass">Pass</td>', self.page("report", {}))
         self.assertIn("<span>Tested by</span>", self.page("report", {}))
@@ -192,7 +193,7 @@ class Pages(unittest.TestCase):
                              "contents: yes\njustify: no\ntables: plain\nwatermark: Draft\n"
                              "header_left: {number} for {name}\nfooter_right: {page} / {pages}\nfooter_left: none\n")
         for words in ("Qualification report", "html { font-size: 11pt; }", "margin-left: 25mm", '<div class="toc">',
-                      "<h2>Results</h2>", "text-align: left", "td { border: 0; }", '<div class="wm"><span>Draft</span>',
+                      '<h2 id="s3">Results</h2>', "text-align: left", "td { border: 0; }", '<div class="wm"><span>Draft</span>',
                       '@top-left { content: "SB4-TR-012 for "; }', '@bottom-right { content: counter(page) " / " counter(pages); }',
                       '@bottom-left { content: ""; }'):
             self.assertIn(words, page)

@@ -47,3 +47,54 @@ Table: Three regions of the Bode plot.
 | $f \ll f_\text{c}$ | $\approx x$ | $20 \log_{10} x$: +20 dB per decade | $\to 90°$ |
 | $f = f_\text{c}$ | $1/\sqrt{2}$ | −3 dB | 45° |
 | $f \gg f_\text{c}$ | $\to 1$ | $\to$ 0 dB | $\to 0°$ |
+
+## Phasors at the cut-off frequency
+
+At $f = f_\text{c}$ the two impedances have the same modulus, $\lvert Z_C \rvert = R$, so the two voltages have
+the same length. The voltage of a capacitor is 90° behind its current, and the voltage of a resistor is in
+phase with it: $V_R$ and $V_C$ are at a right angle (figure 3). Their sum is the input, so
+
+$$\lvert V_R \rvert = \lvert V_C \rvert = \frac{\lvert V_\text{in} \rvert}{\sqrt{2}}$$
+
+![The phasors at $f = f_\text{c}$. The input $V_\text{in}$ is the reference. The dotted lines show that $V_R + V_C = V_\text{in}$.](high-pass-phasors.svg)
+
+## Pole and zero
+
+With $s = \mathrm{j}\omega$ and $\omega_\text{c} = 1/(RC)$ = 1000 rad/s, equation (1) is
+
+$$H(s) = \frac{s}{s + \omega_\text{c}}$$
+
+It has one zero at $s = 0$ and one pole at $s = -\omega_\text{c}$.
+
+![The pole and the zero of the filter, in radians per second. The zero at the origin removes the constant part of the signal. The pole is in the left half of the plane: the filter is stable.](high-pass-poles.svg)
+
+## Step response
+
+At $t = 0$ the input goes from 0 to a constant voltage $E$. The capacitor has no charge at first, so the whole
+step is across the resistor. Then the capacitor charges and the output falls:
+
+$$v_\text{out}(t) = E\,\mathrm{e}^{-t/\tau}, \qquad \tau = RC$$
+
+Here $\tau$ = 10 kΩ × 100 nF = 1 ms. After $5\tau$ = 5 ms, the output is under 1 % of $E$: the filter has removed
+the constant part of the signal, as the zero at the origin says.
+
+## Formulas to remember
+
+Table: The first-order RC high-pass filter in five lines.
+
+| Quantity | Formula | Here |
+| --- | --- | --- |
+| Cut-off frequency | $f_\text{c} = 1/(2\pi RC)$ | 159 Hz |
+| Gain | $\lvert H\rvert = x/\sqrt{1 + x^2}$, with $x = f/f_\text{c}$ | −3 dB at $f_\text{c}$ |
+| Phase | $90° - \arctan x$ | 45° at $f_\text{c}$ |
+| Slope under $f_\text{c}$ | +20 dB per decade | |
+| Time constant | $\tau = RC$ | 1 ms |
+
+## Exercises
+
+1. Find the gain at 15.9 Hz. *Answer: $x$ = 0.1, so $G \approx$ −20 dB.*
+2. Which part do you change to move $f_\text{c}$ to 1.59 kHz? *Answer: $R$ to 1 kΩ, or $C$ to 10 nF.*
+3. Where does the pole go if $R$ is two times larger? *Answer: to −500 rad/s.*
+
+4. The input is a step of 5 V. Find the output after 1 ms. *Answer: 5 × e⁻¹ ≈ 1.84 V.*
+5. Find the phase at 1.59 kHz. *Answer: $x$ = 10, so the phase is 90° − 84.3° = 5.7°.*

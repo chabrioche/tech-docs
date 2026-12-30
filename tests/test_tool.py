@@ -227,6 +227,21 @@ class Pages(unittest.TestCase):
                 found = problems(HEAD.replace("title", line + "\ntitle"))
                 self.assertTrue(any(words in p[2] for p in found), found)
 
+    def test_titles_go_five_levels_deep(self):
+        text = HEAD + "### B\n\n#### C\n\n##### D\n\n###### E\n\n#### F\n\n## G\n\n### H\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "a.md"
+            doc = md.read(text)
+            self.assertEqual(build.check(doc, source), [])
+            page = build.page(doc, source, {"contents": "yes", "contents_depth": 5.0}, {"s1_1_1_1_1": 3})
+            for words in ('<h3 id="s1_1">1.1 B</h3>', '<h4 id="s1_1_1">1.1.1 C</h4>', '<h5 id="s1_1_1_1">1.1.1.1 D</h5>',
+                          '<h6 id="s1_1_1_1_1">1.1.1.1.1 E</h6>', '<h4 id="s1_1_2">1.1.2 F</h4>', '<h3 id="s2_1">2.1 H</h3>',
+                          '<li class="l6"><a href="#s1_1_1_1_1"><span>1.1.1.1.1 E</span><i></i><b>3</b></a>'):
+                self.assertIn(words, page)
+            page = build.page(doc, source, {"contents": "yes"})
+            self.assertIn('href="#s1_1"', page)
+            self.assertNotIn('href="#s1_1_1"', page)
+
     def test_french_words(self):
         source = ASSETS / "example-note.md"
         doc = md.read(source.read_text(encoding="utf-8"))

@@ -84,3 +84,133 @@ Table: Noise and time of a measurement for each value of the AVG field, from equ
 | 1 | 4 | 20 | 8 |
 | 2 | 16 | 10 | 32 |
 | 3 | 64 | 5 | 128 |
+
+## Typical application
+
+![Typical application. $C_1$ is close to the VDD pin. The INT output is open drain, so it needs the resistor $R_1$ to $V_\text{DD}$.](application-circuit.svg)
+
+When the alert ends, $R_1$ charges the capacitance $C_\text{L}$ of the INT line. The line rises with the time
+constant
+
+$$\tau = R_1 C_\text{L}$$
+
+With $R_1$ = 10 kΩ and $C_\text{L}$ = 20 pF, $\tau$ = 200 ns.
+
+## SPI bus
+
+A transfer starts when CS goes low and ends when it goes high. The controller sends one command byte, then
+the TH-12 or the controller sends the data of the register (figure 4).
+
+![The frame of a transfer. In the command, R/W is 1 for a read and 0 for a write, and Address is the address of the register. The data are 1 byte for CONFIG and ID, and 2 bytes for TEMP and LIMIT, the most significant byte first.](spi-frame.svg)
+
+![One byte on the bus, in mode 0 (CPOL = 0, CPHA = 0), the most significant bit first. The data change on the falling edge of SCLK, where the dotted lines are, and are sampled on the rising edge. MISO changes $t_\text{v}$ after the falling edge. The figure shows the order of the edges and is not to scale.](spi-read-timing.svg)
+
+Table: Timing of the bus. The parameters are those of figure 5.
+
+| Symbol | Parameter | Min | Max | Unit |
+| --- | --- | --- | --- | --- |
+| $t_\text{c}$ | Clock period | 100 | | ns |
+| $t_\text{CSS}$ | CS low to the first rising edge of SCLK | 20 | | ns |
+| $t_\text{su}$ | MOSI setup before the rising edge of SCLK | 10 | | ns |
+| $t_\text{h}$ | MOSI hold after the rising edge of SCLK | 10 | | ns |
+| $t_\text{v}$ | Falling edge of SCLK to a valid MISO | | 25 | ns |
+
+The highest clock frequency is $f_\text{max} = 1 / t_\text{c}$ = 10 MHz. With a clock of equal halves, MISO is
+valid $t_\text{c}/2 - t_\text{v}$ = 25 ns before the rising edge that samples it.
+
+## Registers
+
+Table: The registers.
+
+| Address | Name | Size | Access | Reset | Content |
+| --- | --- | --- | --- | --- | --- |
+| 0x00 | TEMP | 16 bits | RO | 0x0000 | The temperature $D$ of equation (1), signed |
+| 0x01 | CONFIG | 8 bits | RW | 0x01 | See figure 6 and table 6 |
+| 0x02 | LIMIT | 16 bits | RW | 0x7FFF | The limit of the alert, in the format of TEMP |
+| 0x03 | ID | 8 bits | RO | 0x12 | The identifier of the part |
+
+![The CONFIG register. Bit 7 is on the left. Each bit has its own cell, and AVG is one field of two bits.](config-register.svg)
+
+Table: Fields of the CONFIG register.
+
+| Bits | Field | Access | Reset | Meaning |
+| --- | --- | --- | --- | --- |
+| 7 | SRST | WO | 0 | Write 1 to reset the sensor |
+| 6 to 5 | Reserved | | 0 | |
+| 4 | IEN | RW | 0 | 1 turns the INT pin on |
+| 3 to 2 | AVG | RW | 0x0 | The number of samples is $N = 4^\text{AVG}$: see table 3 |
+| 1 | OS | RW | 0 | Write 1 to start one measurement |
+| 0 | SD | RW | 1 | 1 is shutdown |
+
+## Operation
+
+### One measurement
+
+The part starts in shutdown. One measurement takes four steps:
+
+1. Write CONFIG with OS = 1 and the AVG field that you want. The part leaves shutdown.
+2. Wait for the time $t_N$ of table 3, or read CONFIG until OS is 0.
+3. Read TEMP. The part is in shutdown again.
+4. Compute the temperature with equation (1).
+
+### Average supply current
+
+Between two measurements the part needs $I_\text{SD}$ only. With one measurement every period $T_\text{m}$, the
+average supply current is
+
+$$I_\text{avg} = \frac{I_\text{DD}\,t_N + I_\text{SD}\,(T_\text{m} - t_N)}{T_\text{m}}$$
+
+With AVG = 2, so $t_N$ = 32 ms, and one measurement every second, $I_\text{avg}$ = 1.44 + 0.29 = 1.73 µA.
+
+### Alert
+
+When IEN is 1, the part compares each new measurement with the LIMIT register. The INT pin goes low when TEMP is
+above LIMIT, and goes high again after a measurement that is not above it. LIMIT has the format of TEMP: for a
+limit of 60 °C, write $D$ = 60 × 128 = 7680 = 0x1E00.
+
+> A reset sets LIMIT to 0x7FFF, the highest value. The alert is then never active.
+
+## Absolute maximum ratings
+
+A stress above these values can damage the part. They are limits for survival, not conditions of use.
+
+Table: Absolute maximum ratings.
+
+| Parameter | Min | Max | Unit |
+| --- | --- | --- | --- |
+| Supply voltage $V_\text{DD}$ | −0.3 | 4.0 | V |
+| Voltage on any pin | −0.3 | $V_\text{DD}$ + 0.3 | V |
+| Current into the INT pin | | 10 | mA |
+| Storage temperature | −55 | 150 | °C |
+| Electrostatic discharge, human body model | | 2 | kV |
+
+## Package
+
+The package is an SOIC-8 with a pitch of 1.27 mm. Pin 1 is next to the dot on the top.
+
+Table: Dimensions of the package.
+
+| Dimension | Min | Typ | Max | Unit |
+| --- | --- | --- | --- | --- |
+| Length of the body | 4.8 | 4.9 | 5.0 | mm |
+| Width of the body | 3.8 | 3.9 | 4.0 | mm |
+| Width with the leads | 5.8 | 6.0 | 6.2 | mm |
+| Height | | | 1.75 | mm |
+| Pitch of the leads | | 1.27 | | mm |
+
+## Ordering information
+
+Table: Order codes.
+
+| Order code | Package | Packing | Quantity |
+| --- | --- | --- | --- |
+| TH-12-SO8-T | SOIC-8 | Tube | 100 |
+| TH-12-SO8-R | SOIC-8 | Tape and reel | 2500 |
+
+## Revision history
+
+Table: Revisions of this datasheet.
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| A | 2026-12-30 | First issue |

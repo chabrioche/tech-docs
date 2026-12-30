@@ -67,6 +67,7 @@ The file starts with a header between two `---` lines. One `key: value` per line
 Then the text, in plain Markdown. The rules that differ from what you may know:
 
 - **No `# Title` line.** The title is in the header. Sections start with `##`, and subsections with `###`.
+  Titles go five levels deep, from `##` to `######`: 1, 1.1, 1.1.1, 1.1.1.1 and 1.1.1.1.1.
 - **No numbers by hand.** Write `## Pins`, not `## 2. Pins`. The tool numbers the sections, the figures, the
   tables and the equations. Refer to them in the text as "figure 1", "table 2", "equation (3)", in their order.
 - **A labelled block** is a line with one bold label alone, such as `**Features**`, then its text. The blocks
@@ -95,7 +96,7 @@ With no setting, the document is sober: black, white and gray. The user controls
 | The fonts and the text | `font_title`, `font_text`, `text_size`, `justify` |
 | The page | `paper`, `margin`, `cover`, `watermark` |
 | The top and the bottom of each page | `header_left`, `header_right`, `footer_left`, `footer_right`, `confidentiality`, `footer` |
-| The titles and the tables | `type`, `numbering`, `contents`, `new_page`, `tables` |
+| The titles and the tables | `type`, `numbering`, `contents`, `contents_depth`, `new_page`, `tables` |
 
 A setting goes in one of two places. For one document, add a line to its header, such as `tables: lines`. For
 every document of a company, put it in `brand.json`, in the folder of the documents or in a folder above it:

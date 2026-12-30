@@ -83,6 +83,6 @@ def pages(pdf):
 
         walk(root)
         return {m.group(1).decode(): order.index(int(m.group(2))) + 1
-                for m in re.finditer(rb"/(s\d+(?:_\d+)?) \[(\d+) 0 R", data) if int(m.group(2)) in order}
+                for m in re.finditer(rb"/(s\d+(?:_\d+)*) \[(\d+) 0 R", data) if int(m.group(2)) in order}
     except (OSError, AttributeError, KeyError, ValueError, RecursionError):
         return {}

@@ -6,6 +6,7 @@ revision: 1.2
 date: 2026-11-12
 status: Approved
 author: Firmware team
+contents: yes
 ---
 
 **Purpose**
@@ -64,3 +65,73 @@ Table: Regions of the flash memory. The size of a region is the next start addre
 | Bootloader | 0x0800 0000 | 0x0800 3FFF | 16 KB | Starts or updates the application. Never changes. |
 | Application | 0x0800 4000 | 0x0803 BFFF | 224 KB | The firmware. An update writes this region only. |
 | Settings | 0x0803 C000 | 0x0803 FFFF | 16 KB | The two limits and the Modbus address. They stay after an update. |
+
+## The window controller
+
+The controller is a Moore machine with four states (figure 4): its output, the command of the motor, depends
+on the state alone. Its inputs are $T$ and the two limit switches `top` and `bottom`.
+
+![The states of the window controller, in `src/window.c`, with the limits of the factory. A state stays as it is while its condition is false.](window-states.svg)
+
+Table: Transition table of the window controller.
+
+| State | Motor | Window | Condition to leave | Next state |
+| --- | --- | --- | --- | --- |
+| WAIT | Off | Closed | $T > T_\text{open}$ | OPEN |
+| OPEN | Up | Moves | `top` = 1 | HOLD |
+| HOLD | Off | Open | $T < T_\text{close}$ | CLOSE |
+| CLOSE | Down | Moves | `bottom` = 1 | WAIT |
+
+Each state has one condition and one next state, so the machine is deterministic. The four states form one
+cycle: a full cycle needs $T$ to go above $T_\text{open}$, then under $T_\text{close}$, a change of at least
+$\Delta T$.
+
+## Modbus
+
+The supervisor is the client, and the controller is the server, on an RS-485 line. A register $r$ holds a
+temperature as a whole number of tenths of a degree:
+
+$$T = \frac{r}{10}\ \text{°C}$$
+
+Table: Modbus registers.
+
+| Type | Number | Access | Reset | Content |
+| --- | --- | --- | --- | --- |
+| Input | 1 | Read | | $T$ |
+| Holding | 1 | Read and write | 280 | $T_\text{open}$ |
+| Holding | 2 | Read and write | 240 | $T_\text{close}$ |
+
+![A read, then a write. In messages 1 to 4, the supervisor reads $T$ = 23.5 °C as $r$ = 235. In messages 5 to 7, it writes $r$ = 300 to set $T_\text{open}$ to 30.0 °C, and the Modbus server answers with an echo of the request.](modbus-sequence.svg)
+
+After the write of figure 5, equation (1) gives $\Delta T$ = 30 − 24 = 6 K.
+
+## Build
+
+```sh
+make          # Build the firmware
+make flash    # Write it to the controller board
+make test     # Run the tests on a computer
+```
+
+## Requirements
+
+Each requirement has one test. The tests run on a computer with `make test`, with a double in place of the
+motor, the probe and the two switches.
+
+Table: Requirements and their tests.
+
+| Number | Requirement | Section | Test |
+| --- | --- | --- | --- |
+| R1 | The window opens when $T$ is above $T_\text{open}$ | The window controller | `test_open_above_limit` |
+| R2 | The window closes when $T$ is under $T_\text{close}$ | The window controller | `test_close_under_limit` |
+| R3 | The motor stops at each limit switch | The window controller | `test_stop_at_switch` |
+| R4 | A change of $T$ smaller than $\Delta T$ never moves the motor | Principle | `test_hysteresis` |
+| R5 | The supervisor reads $T$ and writes the two limits | Modbus | `test_modbus_registers` |
+| R6 | The two limits stay after an update of the application | Flash memory | `test_settings_kept` |
+
+## Open points
+
+- The time that the motor needs for a full travel is not measured yet. A limit on this time would find a
+  broken switch.
+- The supervisor can write $T_\text{close}$ above $T_\text{open}$. The server must refuse such a write: the
+  answer to give is not chosen yet.

@@ -11,7 +11,7 @@ KEYS = {
     "confidentiality": "text", "footer": "text", "contact": "text", "paper": ("A4", "Letter"),
     "cover": COVERS + ("none",), "lang": ("en", "fr"), "type": "text",
     "text_size": (8, 12), "margin": (10, 30), "logo_size": (5, 30),
-    "numbering": "yes", "contents": ("yes", "short", "no"), "new_page": "yes", "justify": "yes", "tables": ("grid", "lines", "plain"),
+    "numbering": "yes", "contents": ("yes", "short", "no"), "contents_depth": (1, 5), "new_page": "yes", "justify": "yes", "tables": ("grid", "lines", "plain"),
     "header_left": "text", "header_right": "text", "footer_left": "text", "footer_right": "text",
     "watermark": "text",
 }

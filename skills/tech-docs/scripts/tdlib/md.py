@@ -80,9 +80,7 @@ def _blocks(doc, lines, i):
             level = len(s) - len(s.lstrip("#"))
             if level == 1:
                 doc.problem("error", start, "no `# Title` line: the title is the `title` key of the header")
-            if level > 3:
-                doc.problem("warning", start, "a title of level 4 or more is shown as level 3")
-            doc.blocks.append(("h", start, (min(max(level, 2), 3), s[level:].strip())))
+            doc.blocks.append(("h", start, (max(level, 2), s[level:].strip())))
             i += 1
         elif s.startswith("|") and i + 1 < n and re.match(r"\|?\s*:?-{2,}", lines[i + 1].strip()):
             rows = []

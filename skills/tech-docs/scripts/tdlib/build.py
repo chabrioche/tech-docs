@@ -135,6 +135,8 @@ def page(doc, source, brand, pages=None):
         return ' class="pass"' if word in w["pass"] else ' class="fail"' if word in w["fail"] else ""
 
     toc = []
+    titles = [0, 0, 0, 0, 0]
+    depth = int(brand.get("contents_depth", 2))
 
     def render(blocks, front=False):
         out = []
@@ -150,16 +152,15 @@ def page(doc, source, brand, pages=None):
                 out.append(f"<p>{il(data)}</p>")
             elif kind_ == "h":
                 level, text = data
-                if level == 2:
-                    count["h2"] += 1
-                    count["h3"] = 0
-                    num = f"{count['h2']}. "
-                else:
-                    count["h3"] += 1
-                    num = f"{count['h2']}.{count['h3']} "
+                # Five levels of titles, from `##` to `######`, numbered 1, 1.1, down to 1.1.1.1.1.
+                titles[level - 2] += 1
+                titles[level - 1:] = [0] * (6 - level)
+                count["h2"] = titles[0]
+                here = [str(n) for n in titles[:level - 1]]
+                num = ".".join(here) + (". " if level == 2 else " ")
                 if not t["numbered"] or re.match(r"\d", text):
                     num = ""
-                anchor = f"s{count['h2']}" if level == 2 else f"s{count['h2']}_{count['h3']}"
+                anchor = "s" + "_".join(here)
                 toc.append((level, anchor, f"{num}{il(text)}"))
                 out.append(f'<h{level} id="{anchor}">{num}{il(text)}</h{level}>')
             elif kind_ == "list":
@@ -216,7 +217,7 @@ def page(doc, source, brand, pages=None):
                   + "".join(f'<li><a href="#{m}">{x}</a></li>' for level, m, x in toc if level == 2) + "</ul></div>")
     elif contents == "yes" and toc:
         rows = "".join(f'<li class="l{level}"><a href="#{m}"><span>{x}</span><i></i><b>{(pages or {}).get(m, "")}</b></a></li>'
-                       for level, m, x in toc)
+                       for level, m, x in toc if level - 1 <= depth)
         toc_page = f'<section class="contents"><p class="ct">{e(w["contents"])}</p><ul>{rows}</ul></section>'
     # The cover page.
     cover = brand.get("cover") or t["cover"]
@@ -281,7 +282,7 @@ def page(doc, source, brand, pages=None):
     if "font_text" in fonts:
         css += f"\nhtml, .cover {{ font-family: {fonts['font_text']}, {SANS}; }}\n"
     if "font_title" in fonts:
-        css += (f"\nh1, h2, h3, .mast .short, .mast .doc b, .front p.lab, .c-t, .c-k "
+        css += (f"\nh1, h2, h3, h4, h5, h6, .contents .ct, .mast .short, .mast .doc b, .front p.lab, .c-t, .c-k "
                 f"{{ font-family: {fonts['font_title']}, {SANS}; }}\n")
     css += extra
     css = re.sub(r"\{\{(\w+)\}\}", lambda m: tokens[m.group(1)], css)

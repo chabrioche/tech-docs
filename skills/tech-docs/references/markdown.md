@@ -13,6 +13,7 @@ The file starts with `---`, then one `key: value` per line, then `---`. The keys
 | --- | --- |
 | `## Title` | A section. The tool adds its number |
 | `### Title` | A subsection, numbered 1.1, 1.2 |
+| `#### Title`, `##### Title`, `###### Title` | Three more levels of titles, numbered 1.1.1, 1.1.1.1 and 1.1.1.1.1 |
 | A paragraph of lines, then an empty line | A paragraph |
 | `**bold**`, `*italic*`, `` `code` ``, `[text](https://address)` | Bold, italic, code, a link |
 | `**Label**` alone on its line | The label of a block, at the top of the first page |

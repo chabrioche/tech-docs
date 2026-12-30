@@ -24,6 +24,12 @@ four power modes. The lot passes.
 
 ## Boards under test
 
+The SB-4 board has a regulator that makes 3.3 V from its supply of 5.0 V. Each board of a lot is tested for
+this output voltage at the end of the line, before it is packed. The supply current is a design value: it
+changes little from board to board, so it is checked on one board per lot.
+
+This report covers lot 12, built in week 52 of 2026. No board of the lot was reworked before the tests.
+
 Table: The lot.
 
 | Item | Value |
@@ -36,6 +42,10 @@ Table: The lot.
 | Date of the tests | 2026-12-29 |
 
 ## Setup
+
+The bench is the one that tests every lot of the SB-4. A fixture with spring pins holds the board and connects
+its supply, its output and its load. The instruments are calibrated once a year, and their last calibration is
+from September 2026.
 
 The tests ran on the bench of the end of the line, at 23 °C, with a supply of 5.0 V.
 
@@ -57,6 +67,11 @@ A board passes the first test when
 
 $$3.20\ \text{V} \le V_\text{out} \le 3.40\ \text{V}$$
 
+The wait of 2 s lets the regulator and the load settle. The load of 100 mA is the highest current that the
+board gives in use, so the measured voltage is the lowest that a user will see. For the supply current, the
+bench sets each power mode through the test connector of the board and waits for 1 s before it reads the
+current.
+
 ## Results
 
 ### Output voltage
@@ -64,6 +79,9 @@ $$3.20\ \text{V} \le V_\text{out} \le 3.40\ \text{V}$$
 The 79 values are in classes of 10 mV (figure 1). They are all between 3.26 V and 3.34 V.
 
 ![Output voltage of the 79 boards of lot 12, in classes of 10 mV. The dashed line is the mean.](output-voltage.svg)
+
+The values are spread on both sides of the nominal value, with no board far from the others. The shape is
+close to a bell, as expected from the tolerance of the two resistors that set the voltage.
 
 ### Statistics of the output voltage
 
@@ -101,6 +119,9 @@ Table: Results against the limits.
 | Supply current, sleep | 3 mA | 4 mA max | Pass |
 | Supply current, standby | 1 mA | 2 mA max | Pass |
 
+The four currents are in the order that the design expects: each mode switches off more of the board than the
+one before. The margin is 20 % or more in each mode.
+
 ## Uncertainty
 
 The multimeter is accurate to ±1 mV. The closest board is 60 mV away from a limit, so the uncertainty of the
@@ -116,6 +137,10 @@ dates.
 
 The supply current was measured on one board only. The tests ran at 23 °C: this report says nothing about
 other temperatures.
+
+The output voltage was measured with one load only. The earlier lots, 9 to 11, gave the same mean within
+5 mV, so the process is stable, but this report does not replace the qualification of the board over
+temperature and load.
 
 ## Approval
 

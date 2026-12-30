@@ -40,6 +40,16 @@ For example, $D$ = 0x0BC0 = 3008 gives $T$ = 23.5 °C, and $D$ = 0xF600 = −256
 
 ![Block diagram. The measurement goes from left to right, in gray. The SPI port reads and writes the registers, and the comparator drives the INT pin.](block-diagram.svg)
 
+The sensor is a silicon band-gap cell on the same die as the converter. It needs no external part and no
+calibration by the user: each part is trimmed at the factory at 25 °C, and the trim value is stored in the part.
+The converter is a sigma-delta converter of 16 bits. It works only for the time of a measurement, which is why
+the supply current falls to 0.3 µA between two measurements.
+
+The part measures the temperature of its own die. In still air the die follows the temperature of the board
+through the pin GND and the leads, with a time constant of about 2 s. For a fast answer, solder the part on a
+copper area that is tied to the object to measure. The power that the part itself puts in its die is under
+150 µW in a measurement, so its own heat changes the result by less than 0.02 °C.
+
 ## Pins
 
 ![The pins of the SOIC-8 package, seen from the top. A bar above a name says that the pin is active low.](pinout.svg)
@@ -57,7 +67,15 @@ Table: Function of each pin.
 | 7 | NC | | Not connected |
 | 8 | VDD | Supply | Supply |
 
+The four pins of the bus, CS, SCLK, MOSI and MISO, are inputs or outputs with the levels of $V_\text{DD}$. They
+have no pull-up resistor inside the part. Several parts can share SCLK, MOSI and MISO when each part has its
+own CS line: MISO is in high impedance while CS is high. Leave pin 7 open, or tie it to GND.
+
 ## Electrical characteristics
+
+The values of table 2 hold for the whole range of the supply unless a condition says otherwise. A typical value
+is the mean of the production at 25 °C, and it is not tested on each part. A minimum or a maximum is tested on
+each part at 25 °C and is guaranteed by design over the temperature range.
 
 Table: Characteristics at $V_\text{DD}$ = 3.3 V and 25 °C, unless a condition says otherwise.
 
@@ -85,7 +103,16 @@ Table: Noise and time of a measurement for each value of the AVG field, from equ
 | 2 | 16 | 10 | 32 |
 | 3 | 64 | 5 | 128 |
 
+Choose AVG from the noise that the application accepts and the time that it can wait. A thermostat for a room
+needs 0.1 °C at most, so AVG = 0 is enough and a measurement takes 2 ms. A measurement of a slow drift, such as
+the temperature of a crystal, gains from AVG = 3: the noise is 5 mK, and 128 ms is short against the drift.
+
 ## Typical application
+
+The part needs two external parts only (figure 3): a capacitor on its supply and, when the alert is used, a
+pull-up resistor on the INT output. Put the capacitor $C_1$ of 100 nF at less than 5 mm from the VDD pin, with
+a short path to GND. Keep the part away from the parts of the board that heat, such as a regulator or a power
+transistor, or cut a slot in the board between them.
 
 ![Typical application. $C_1$ is close to the VDD pin. The INT output is open drain, so it needs the resistor $R_1$ to $V_\text{DD}$.](application-circuit.svg)
 
@@ -95,6 +122,9 @@ constant
 $$\tau = R_1 C_\text{L}$$
 
 With $R_1$ = 10 kΩ and $C_\text{L}$ = 20 pF, $\tau$ = 200 ns.
+
+A lower $R_1$ makes the line faster but needs more current while the alert is active: with 10 kΩ and 3.3 V, the
+INT pin sinks 0.33 mA. If the alert is not used, leave IEN at 0 and leave the INT pin open.
 
 ## SPI bus
 
@@ -141,6 +171,11 @@ Table: Fields of the CONFIG register.
 | 3 to 2 | AVG | RW | 0x0 | The number of samples is $N = 4^\text{AVG}$: see table 3 |
 | 1 | OS | RW | 0 | Write 1 to start one measurement |
 | 0 | SD | RW | 1 | 1 is shutdown |
+
+A write to a reserved bit has no effect, and a reserved bit reads as 0. A write to a register that is read only
+is ignored. After a reset, by the supply or by the SRST bit, the registers take the reset values of table 5 and
+the part is in shutdown. The ID register lets the controller check, at the start, that the part answers and
+that the bus works: it always reads 0x12.
 
 ## Operation
 
@@ -199,6 +234,9 @@ Table: Dimensions of the package.
 | Pitch of the leads | | 1.27 | | mm |
 
 ## Ordering information
+
+The parts in a tube and on a reel are the same. The mark on the top of the package is `TH12`, followed by a
+code of four digits for the year and the week of production.
 
 Table: Order codes.
 

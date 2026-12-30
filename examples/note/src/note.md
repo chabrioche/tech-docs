@@ -29,12 +29,26 @@ reminder in ten thousand is lost, and a member waits 14 s at most.
 
 ## Classes
 
+Today the library reminds a member of a late loan by email, once a day. The librarians report that many
+members read the email days later, or never, and that a call by phone works better but takes their time. A
+short message on the phone of the member is the middle way: it is read within minutes, and nobody has to send
+it by hand.
+
 `LoanService` knows the interface `Notifier` only (figure 1). The new class `SmsNotifier` implements it, as
 `EmailNotifier` does, so a setting chooses the notifier and nothing else changes.
 
 ![The classes of the notifications. `LoanService.remindLate()` finds the late loans and calls `send` for each member.](notifier-classes.svg)
 
+`SmsNotifier` holds the client of the SMS gateway of the provider. It builds a message of one line, with the
+number of late loans and the address of the library, and no name or title: the message stays under 160
+characters and says nothing private. The choice between the two notifiers is made per member, at the time of
+the send, from the column `phone`.
+
 ## Retries
+
+The gateway of the provider answers within 1 s when it works. In the tests of one week, it refused or lost
+about one request in ten at busy hours, and almost none at night. A send that fails is therefore worth another
+try a little later, but not at once: a gateway that is busy now is still busy one second later.
 
 `SmsNotifier` tries a failed send again, at most $n$ = `retries` times. Before retry $k$ it waits
 
@@ -58,6 +72,10 @@ Table: Longest wait and probability of a lost reminder for $d_0$ = 2 s and $p$ =
 | 2 | 6 | $10^{-3}$ |
 | 3 | 14 | $10^{-4}$ |
 
+Three retries are the choice of this note. A fourth one would divide the losses by ten again, but the longest
+wait would grow from 14 s to 30 s for each member that cannot be reached. The job runs at night for a few
+hundred members, so 14 s per failure is acceptable and 30 s adds little.
+
 ## Data model
 
 ![The tables of the loans. PK is a primary key and FK is a foreign key. A loan refers to one member and to one book, and a member or a book can have several loans.](data-model.svg)
@@ -70,11 +88,22 @@ grows as the number of late loans, not as the number of members.
 
 ![The machines. The reminder job runs on the application server, once a day, and calls `LoanService.remindLate()`. No new machine is needed.](deployment.svg)
 
+The job already runs each night at 02:00 on the application server. It needs one new setting, the key of the
+gateway, kept in the secret store of the server and not in the code. The application server already reaches
+the internet for the emails, so the firewall needs no new rule.
+
 ## Branch and release
 
 ![The work is on the branch `feature/sms`. It is merged in `main` after a review, and the release is the tag `v2.0`.](sms-branch.svg)
 
+The release changes the interface of nothing that a library uses, but it adds a cost and a new kind of
+message to the members. This is why it takes a new major number, and why the SMS are off until a library turns
+them on.
+
 ## Tests
+
+The tests never call the real gateway. They would cost money, they would be slow, and they would fail when
+the provider fails. A double takes its place and fails as many times as the test asks.
 
 Table: The tests of the feature. Each one replaces the gateway with a double that fails on demand.
 

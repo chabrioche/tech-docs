@@ -17,6 +17,14 @@ transfer function has one zero at the origin and one pole at $-1/(RC)$.
 
 ## The circuit
 
+A high-pass filter lets the fast changes of a signal through and stops the slow ones. It is the circuit at the
+input of an audio amplifier, where it removes the constant voltage of the stage before and keeps the sound. The
+simplest one has two parts: a capacitor in series with the signal and a resistor to ground (figure 1).
+
+The idea is simple. A capacitor blocks a constant voltage and lets an alternating one through, the more easily
+the higher the frequency. So at a low frequency almost all the input voltage stays across the capacitor, and at
+a high frequency almost all of it is across the resistor.
+
 ![An RC high-pass filter. The capacitor $C$ is in series with the signal, and the output $v_\text{out}$ is across the resistor $R$. Here $R$ = 10 kΩ and $C$ = 100 nF.](high-pass-circuit.svg)
 
 For a sine input of frequency $f$, with $\omega = 2\pi f$, the impedance of the capacitor is
@@ -48,6 +56,11 @@ Table: Three regions of the Bode plot.
 | $f = f_\text{c}$ | $1/\sqrt{2}$ | −3 dB | 45° |
 | $f \gg f_\text{c}$ | $\to 1$ | $\to$ 0 dB | $\to 0°$ |
 
+Under the cut-off frequency the gain rises by 20 dB each time the frequency is ten times higher: a signal at
+15.9 Hz is ten times smaller at the output. Above the cut-off frequency the filter changes almost nothing. The
+phase tells the same story. A slow signal comes out a quarter of a period early, and a fast one comes out as
+it went in.
+
 ## Phasors at the cut-off frequency
 
 At $f = f_\text{c}$ the two impedances have the same modulus, $\lvert Z_C \rvert = R$, so the two voltages have
@@ -59,6 +72,10 @@ $$\lvert V_R \rvert = \lvert V_C \rvert = \frac{\lvert V_\text{in} \rvert}{\sqrt
 ![The phasors at $f = f_\text{c}$. The input $V_\text{in}$ is the reference. The dotted lines show that $V_R + V_C = V_\text{in}$.](high-pass-phasors.svg)
 
 ## Pole and zero
+
+The transfer function also describes signals that are not sines. For this, we replace $\mathrm{j}\omega$ by
+the complex variable $s$. The values of $s$ where $H$ is zero are the zeros, and those where it is infinite are
+the poles. Their place in the plane says how the circuit behaves.
 
 With $s = \mathrm{j}\omega$ and $\omega_\text{c} = 1/(RC)$ = 1000 rad/s, equation (1) is
 
@@ -77,6 +94,10 @@ $$v_\text{out}(t) = E\,\mathrm{e}^{-t/\tau}, \qquad \tau = RC$$
 
 Here $\tau$ = 10 kΩ × 100 nF = 1 ms. After $5\tau$ = 5 ms, the output is under 1 % of $E$: the filter has removed
 the constant part of the signal, as the zero at the origin says.
+
+The time constant and the cut-off frequency say the same thing in two ways: $\tau = 1/\omega_\text{c}$. A
+filter with a low cut-off frequency keeps a step for a long time, and a filter with a high one forgets it
+fast.
 
 ## Formulas to remember
 

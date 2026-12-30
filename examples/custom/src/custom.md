@@ -61,7 +61,24 @@ $$\Delta T = T_\text{open} - T_\text{close}$$
 With the limits of the factory, $T_\text{open}$ = 28 °C and $T_\text{close}$ = 24 °C, so $\Delta T$ = 4 K. The
 probe has a noise under 0.1 K, far under $\Delta T$: the noise alone cannot move the window.
 
+A controller with one limit only would open the window just above this limit and close it just under. On a
+day when the temperature stays near the limit, the motor would start many times per hour. The two limits
+prevent this: after the window opens, the temperature must fall by 4 K before it closes again. In a greenhouse
+of this size, such a change takes more than ten minutes, so the motor starts a few times per day at most.
+
+The two limits are settings. The grower changes them from the supervisor for each crop and each season, and
+the controller keeps them when its supply is off.
+
 ## Structure
+
+The firmware has four layers (figure 1). The application holds the rules of the greenhouse and nothing about
+the hardware. The services give it a clock, the settings and the Modbus server. The drivers are the only code
+that reads or writes a register of the microcontroller. This cut has one goal: the application and the
+services compile on a computer, where the tests replace the drivers with doubles.
+
+The files follow the layers (figure 2). One file holds one part, and its header says what the other parts can
+call. The state machine of the window is alone in `src/window.c`, with no call to a driver: it takes the
+temperature and the two switches as arguments and returns the command of the motor.
 
 ![The layers of the firmware. Each layer uses only the layers under it. White parts are our code, gray parts are libraries, and the light gray part is the hardware.](layers.svg)
 
@@ -81,6 +98,14 @@ Table: Regions of the flash memory. The size of a region is the next start addre
 | Bootloader | 0x0800 0000 | 0x0800 3FFF | 16 KB | Starts or updates the application. Never changes. |
 | Application | 0x0800 4000 | 0x0803 BFFF | 224 KB | The firmware. An update writes this region only. |
 | Settings | 0x0803 C000 | 0x0803 FFFF | 16 KB | The two limits and the Modbus address. They stay after an update. |
+
+The bootloader starts first. It checks the checksum of the application, then jumps to it. If the checksum is
+wrong, or if the supervisor asks for an update, the bootloader stays active and waits for a new application on
+the RS-485 line. It never writes its own region or the settings, so a failed update cannot lose the limits of
+the grower: the controller starts again with the old settings and waits for a good application.
+
+The settings region holds two copies of the settings, each with a checksum. A write changes one copy, checks
+it, then changes the other. If the supply fails in a write, one good copy is left.
 
 ## The window controller
 
@@ -102,7 +127,17 @@ Each state has one condition and one next state, so the machine is deterministic
 cycle: a full cycle needs $T$ to go above $T_\text{open}$, then under $T_\text{close}$, a change of at least
 $\Delta T$.
 
+At the start the controller does not know where the window is. It reads the two switches: with `bottom` = 1 it
+starts in WAIT, with `top` = 1 it starts in HOLD, and with neither it starts in CLOSE, which brings the window
+to a known place. The motor is never on in two states that follow each other, so the firmware needs no delay
+between a move up and a move down.
+
 ## Modbus
+
+The supervisor is a computer in the office of the grower. It shows the temperature of each greenhouse and lets
+the grower change the limits without going to the controller. The line runs at 19 200 bits per second, with
+8 data bits, even parity and 1 stop bit. Each controller has its own address, from 1 to 247, kept in the
+settings.
 
 The supervisor is the client, and the controller is the server, on an RS-485 line. A register $r$ holds a
 temperature as a whole number of tenths of a degree:
@@ -121,7 +156,13 @@ Table: Modbus registers.
 
 After the write of figure 5, equation (1) gives $\Delta T$ = 30 − 24 = 6 K.
 
+The server answers a request for another register with the exception code 2, illegal data address. It answers
+nothing to a frame with a wrong checksum: the supervisor sends its request again after 1 s.
+
 ## Build
+
+The project builds with `make` and the GNU toolchain for ARM. The same `Makefile` builds the tests with the
+compiler of the computer, so a developer needs no board to change the state machine.
 
 ```sh
 make          # Build the firmware

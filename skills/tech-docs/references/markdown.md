@@ -28,6 +28,17 @@ The file starts with `---`, then one `key: value` per line, then `---`. The keys
 | `Pass` or `Fail` alone in a cell of a table | A result that stands out |
 | `---` alone on its line, in the text | A new page |
 
+## Short names
+
+A short name is capital letters, a hyphen and a number, such as `TC-01`, `REQ-12` or `A-03`. It names a test
+case, a requirement, a register or an action. A name is defined where it starts a row of a table or a title,
+such as `### TC-01 Start time`. The tool follows the names and gives a warning in two cases:
+
+- The same name starts two rows of one table.
+- The text has a name such as `TC-09`, the document has other names that start with `TC-`, and none is `TC-09`.
+
+A reference of another document, such as `DN-031`, gives no warning.
+
 ## What is not read
 
 - `# Title`: the title is the `title` key of the header.

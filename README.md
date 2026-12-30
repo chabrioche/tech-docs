@@ -6,7 +6,8 @@
 
 </div>
 
-Ask your agent for a datasheet, a specification, a technical note, an article, a user guide, a test report or a release note.
+Ask your agent for a datasheet, a specification, a design document, an interface control document, an integration
+manual, a technical note, an article, a user guide, a test plan, a test report, an incident report or a release note.
 It writes the document in Markdown, and the skill makes a PDF ready to send or to print: a cover page, a table
 of contents, numbered sections, figures, tables and equations, with the brand of your company if you have one.
 
@@ -71,8 +72,13 @@ Each template has a complete example. Click one to open its PDF.
   </tr>
   <tr>
     <td align="center" width="33%"><a href="examples/release/release.pdf"><img alt="The first page of the example of a release note" src="examples/release/src/preview-page.png" width="100%"></a><br><b>Release note</b><br><sub>What is new, changed and fixed in a version</sub></td>
-    <td width="33%"></td>
-    <td width="33%"></td>
+    <td align="center" width="33%"><a href="examples/integration/integration.pdf"><img alt="The first page of the example of a integration manual" src="examples/integration/src/preview-page.png" width="100%"></a><br><b>Integration manual</b><br><sub>How to put a module in a system</sub></td>
+    <td align="center" width="33%"><a href="examples/interface/interface.pdf"><img alt="The first page of the example of a interface control document" src="examples/interface/src/preview-page.png" width="100%"></a><br><b>Interface control document</b><br><sub>The contract between two sides</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="examples/plan/plan.pdf"><img alt="The first page of the example of a test plan" src="examples/plan/src/preview-page.png" width="100%"></a><br><b>Test plan</b><br><sub>Test cases to print and to fill in</sub></td>
+    <td align="center" width="33%"><a href="examples/incident/incident.pdf"><img alt="The first page of the example of a incident report" src="examples/incident/src/preview-page.png" width="100%"></a><br><b>Incident report</b><br><sub>What happened, why, and the actions</sub></td>
+    <td align="center" width="33%"><a href="examples/design/design.pdf"><img alt="The first page of the example of a design document" src="examples/design/src/preview-page.png" width="100%"></a><br><b>Design document</b><br><sub>The architecture, the options, the reasons</sub></td>
   </tr>
 </table>
 

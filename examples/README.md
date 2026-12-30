@@ -48,8 +48,13 @@ Black, white and gray. Click a page to open its PDF.
   </tr>
   <tr>
     <td align="center" width="33%"><a href="release/release.pdf"><img alt="The first page of the release note, without a brand" src="release/src/preview-page.png" width="100%"></a><br><b>Release note</b><br><sub>What is new, changed and fixed in a version</sub></td>
-    <td width="33%"></td>
-    <td width="33%"></td>
+    <td align="center" width="33%"><a href="integration/integration.pdf"><img alt="The first page of the integration manual, without a brand" src="integration/src/preview-page.png" width="100%"></a><br><b>Integration manual</b><br><sub>How to put a module in a system</sub></td>
+    <td align="center" width="33%"><a href="interface/interface.pdf"><img alt="The first page of the interface control document, without a brand" src="interface/src/preview-page.png" width="100%"></a><br><b>Interface control document</b><br><sub>The contract between two sides</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="plan/plan.pdf"><img alt="The first page of the test plan, without a brand" src="plan/src/preview-page.png" width="100%"></a><br><b>Test plan</b><br><sub>Test cases to print and to fill in</sub></td>
+    <td align="center" width="33%"><a href="incident/incident.pdf"><img alt="The first page of the incident report, without a brand" src="incident/src/preview-page.png" width="100%"></a><br><b>Incident report</b><br><sub>What happened, why, and the actions</sub></td>
+    <td align="center" width="33%"><a href="design/design.pdf"><img alt="The first page of the design document, without a brand" src="design/src/preview-page.png" width="100%"></a><br><b>Design document</b><br><sub>The architecture, the options, the reasons</sub></td>
   </tr>
 </table>
 
@@ -71,8 +76,13 @@ titles and two legal lines.
   </tr>
   <tr>
     <td align="center" width="33%"><a href="release/release-tramontane.pdf"><img alt="The first page of the release note, with the brand Tramontane" src="release/src/preview-page-tramontane.png" width="100%"></a><br><b>Release note</b><br><sub>What is new, changed and fixed in a version</sub></td>
-    <td width="33%"></td>
-    <td width="33%"></td>
+    <td align="center" width="33%"><a href="integration/integration-tramontane.pdf"><img alt="The first page of the integration manual, with the brand Tramontane" src="integration/src/preview-page-tramontane.png" width="100%"></a><br><b>Integration manual</b><br><sub>How to put a module in a system</sub></td>
+    <td align="center" width="33%"><a href="interface/interface-tramontane.pdf"><img alt="The first page of the interface control document, with the brand Tramontane" src="interface/src/preview-page-tramontane.png" width="100%"></a><br><b>Interface control document</b><br><sub>The contract between two sides</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="plan/plan-tramontane.pdf"><img alt="The first page of the test plan, with the brand Tramontane" src="plan/src/preview-page-tramontane.png" width="100%"></a><br><b>Test plan</b><br><sub>Test cases to print and to fill in</sub></td>
+    <td align="center" width="33%"><a href="incident/incident-tramontane.pdf"><img alt="The first page of the incident report, with the brand Tramontane" src="incident/src/preview-page-tramontane.png" width="100%"></a><br><b>Incident report</b><br><sub>What happened, why, and the actions</sub></td>
+    <td align="center" width="33%"><a href="design/design-tramontane.pdf"><img alt="The first page of the design document, with the brand Tramontane" src="design/src/preview-page-tramontane.png" width="100%"></a><br><b>Design document</b><br><sub>The architecture, the options, the reasons</sub></td>
   </tr>
 </table>
 
@@ -127,6 +137,11 @@ The source is [custom/src/custom.md](custom/src/custom.md), and the list of the 
 | User guide | [manual/src/manual.md](manual/src/manual.md) | [manual/manual.pdf](manual/manual.pdf) | [manual/manual-tramontane.pdf](manual/manual-tramontane.pdf) |
 | Test report | [report/src/report.md](report/src/report.md) | [report/report.pdf](report/report.pdf) | [report/report-tramontane.pdf](report/report-tramontane.pdf) |
 | Release note | [release/src/release.md](release/src/release.md) | [release/release.pdf](release/release.pdf) | [release/release-tramontane.pdf](release/release-tramontane.pdf) |
+| Integration manual | [integration/src/integration.md](integration/src/integration.md) | [integration/integration.pdf](integration/integration.pdf) | [integration/integration-tramontane.pdf](integration/integration-tramontane.pdf) |
+| Interface control document | [interface/src/interface.md](interface/src/interface.md) | [interface/interface.pdf](interface/interface.pdf) | [interface/interface-tramontane.pdf](interface/interface-tramontane.pdf) |
+| Test plan | [plan/src/plan.md](plan/src/plan.md) | [plan/plan.pdf](plan/plan.pdf) | [plan/plan-tramontane.pdf](plan/plan-tramontane.pdf) |
+| Incident report | [incident/src/incident.md](incident/src/incident.md) | [incident/incident.pdf](incident/incident.pdf) | [incident/incident-tramontane.pdf](incident/incident-tramontane.pdf) |
+| Design document | [design/src/design.md](design/src/design.md) | [design/design.pdf](design/design.pdf) | [design/design-tramontane.pdf](design/design-tramontane.pdf) |
 | Specification with settings | [custom/src/custom.md](custom/src/custom.md) | [custom/custom.pdf](custom/custom.pdf) | |
 
 Everything in these documents is fictional: the parts, the boards, the projects, the course and the companies.

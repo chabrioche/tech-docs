@@ -19,6 +19,8 @@ WORDS = {
            "contents": "Sommaire", "pass": ("conforme", "réussi", "ok", "pass"), "fail": ("non conforme", "échec", "fail"),
            "revision": "Révision", "number": "Référence", "date": "Date", "status": "Statut", "author": "De", "to": "À"},
 }
+# A short name such as TC-01, REQ-12 or A-03: capital letters, a hyphen, a number.
+NAME = re.compile(r"(?<![\w-])[A-Z][A-Z0-9]{0,5}-\d{1,5}(?![\w-])")
 SANS = "Helvetica, Arial, 'Liberation Sans', sans-serif"
 SERIF = "'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif"
 
@@ -84,6 +86,8 @@ def check(doc, source, brand_problems=(), keep_example=False):
                 add("error", line, f"a figure must be an SVG, PNG or JPEG file, not {file.suffix}")
             if not data[0]:
                 add("warning", line, "this figure has no caption: write it between the square brackets")
+    for level, line, text in names(doc):
+        add(level, line, text)
     if name in known:
         t = known[name]
         first = next((i for i, b in enumerate(doc.blocks) if b[0] == "h"), len(doc.blocks))
@@ -102,6 +106,45 @@ def check(doc, source, brand_problems=(), keep_example=False):
             if len(same) > 3:
                 add("error", same[3], f"{len(same) - 3} more paragraph(s) are still the text of the example, the next one is here")
     return sorted(problems, key=lambda p: (p[0] != "error", p[1]))
+
+
+def names(doc):
+    """The faults of the short names of a document, such as TC-01: a name is defined when it starts a row of a
+    table or a title. A name on two rows, and a name in the text that is not defined, are warnings."""
+    found, defined, used = [], set(), []
+    clean = lambda cell: cell.strip().strip("`*").strip()  # noqa: E731
+    for kind, line, data in doc.blocks:
+        if kind == "h":
+            m = NAME.match(data[1])
+            defined.update([m.group(0)] if m else [])
+            used += [(line, x) for x in NAME.findall(data[1])]
+        elif kind == "table":
+            seen = set()
+            for row in data[2]:
+                first = clean(row[0])
+                if NAME.fullmatch(first):
+                    # A table that links names, such as a requirement and its test case, can repeat one.
+                    if first in seen and not any(NAME.fullmatch(clean(c)) for c in row[1:]):
+                        found.append(("warning", line, f"`{first}` is on two rows of this table: give each row its own name"))
+                    seen.add(first)
+                used += [(line, x) for cell in row[1:] for x in NAME.findall(cell)]
+            defined |= seen
+            used += [(line, x) for x in NAME.findall(data[0] or "")]
+        elif kind in ("p", "note"):
+            used += [(line, x) for x in NAME.findall(data)]
+        elif kind == "list":
+            used += [(line, x) for item in data for x in NAME.findall(item[2])]
+    prefix = lambda x: x.rsplit("-", 1)[0]  # noqa: E731
+    families = [prefix(x) for x in defined]
+    told = set()
+    for line, x in used:
+        # Only for a family of names of this document: RS-485 or a reference of another document is not one.
+        if x not in defined and x not in told and families.count(prefix(x)) >= 2:
+            told.add(x)
+            near = ", ".join(sorted(d for d in defined if prefix(d) == prefix(x))[:4])
+            found.append(("warning", line, f"`{x}` is in the text, but no row of a table and no title starts with it. "
+                                           f"This document has {near}: correct the name, or add its row"))
+    return found
 
 
 def long_sections(doc):

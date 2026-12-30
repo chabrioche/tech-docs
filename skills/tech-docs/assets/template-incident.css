@@ -1,0 +1,19 @@
+/* An incident report: the summary and the impact in a box, a timeline, light tables, actions with their owner. */
+.mast .short { font-size: 15pt; }
+h1 { font-size: 17pt; margin: 4mm 0 1mm; }
+p.sub { font-size: 11pt; margin: 0 0 4mm; color: #555555; }
+.ctl { display: flex; border-top: 0.5pt solid #111111; border-bottom: 0.5pt solid #111111; padding: 1.5mm 0; margin-bottom: 5mm; }
+.ctl div { display: block; flex: 1; padding: 0; }
+.ctl span { display: block; width: auto; font-size: 7.5pt; font-weight: 400; padding: 0; }
+.ctl b { font-weight: 700; }
+.front { border: 1pt solid #111111; border-left: 4pt solid {{acc}}; padding: 3.5mm 4mm 1.5mm; margin-bottom: 6mm; }
+.front .blk { margin-bottom: 3mm; }
+.front p.lab { border: 0; padding: 0; margin-bottom: 1mm; }
+h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.06em; padding-bottom: 1mm; border-bottom: 1.5pt solid {{acc}}; margin-top: 8mm; }
+ol > li { margin-bottom: 1.4mm; padding-left: 1mm; }
+ol > li::marker { font-weight: 700; }
+table { border: 0; border-top: 1pt solid {{acc}}; border-bottom: 1pt solid {{acc}}; }
+th { background: none; border: 0; border-bottom: 0.5pt solid #111111; }
+td { border: 0; border-bottom: 0.25pt solid #c8c8c8; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+tbody tr:nth-child(even) td { background: none; }

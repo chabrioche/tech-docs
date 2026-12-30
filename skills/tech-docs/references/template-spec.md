@@ -2,7 +2,8 @@
 
 ## Best for
 
-A specification, a design document or a requirement document that a team reviews and keeps up to date.
+A specification or a requirement document that a team reviews and keeps up to date: what a thing must do,
+with values that can be checked. For how it is built and why, with the options that were compared, take `design`.
 
 ## Header
 

@@ -1,0 +1,18 @@
+/* An integration manual: the first page of a guide, section titles under a thick rule, cautions that stand out, check tables to fill in. */
+.mast .short { font-size: 15pt; }
+h1 { font-size: 20pt; margin: 5mm 0 2mm; }
+p.sub { font-size: 12pt; margin: 0 0 4mm; color: #555555; }
+.ctl { display: flex; border-top: 0.5pt solid #111111; border-bottom: 0.5pt solid #111111; padding: 1.5mm 0; margin-bottom: 5mm; }
+.ctl div { display: block; flex: 1; padding: 0; }
+.ctl span { display: block; width: auto; font-size: 7.5pt; font-weight: 400; padding: 0; }
+.ctl b { font-weight: 700; }
+.front { columns: 2; column-gap: 9mm; }
+.front p { text-align: justify; hyphens: auto; }
+.front .blk:last-child { break-inside: avoid; break-before: column; }
+h2 { font-size: 13pt; border-top: 2.5pt solid {{acc}}; padding-top: 1.5mm; margin-top: 8mm; }
+h3 { font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.05em; }
+ol > li { margin-bottom: 1.4mm; padding-left: 1mm; }
+ol > li::marker { font-weight: 700; }
+.note { background: {{tint}}; border-left: 3pt solid {{acc}}; padding: 2.5mm 4mm; margin: 3mm 0 4mm; }
+tr:has(td:last-child:empty) td { height: 6mm; }
+td:empty { min-width: 16mm; }

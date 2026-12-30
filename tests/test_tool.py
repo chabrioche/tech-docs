@@ -90,6 +90,21 @@ class Checks(unittest.TestCase):
             with self.subTest(fault=name):
                 self.assertTrue(any(words in e for e in self.errors(text)), self.errors(text))
 
+    def test_short_names_are_followed(self):
+        table = "| Action | What |\n| --- | --- |\n| A-01 | One |\n| A-02 | Two |\n"
+        self.assertEqual(problems(HEAD + table + "\nDo A-02 first. See RS-485 and DN-031.\n"), [])
+        found = problems(HEAD + table + "\nDo A-03 first.\n")
+        self.assertEqual([p[0] for p in found], ["warning"])
+        self.assertIn("`A-03` is in the text", found[0][2])
+        self.assertIn("A-01, A-02", found[0][2])
+        found = problems(HEAD + table + "| A-02 | Three |\n")
+        self.assertEqual([p[0] for p in found], ["warning"])
+        self.assertIn("`A-02` is on two rows", found[0][2])
+        # A title defines a name too, and a table that links two names can repeat one.
+        link = "### TC-01 One\n\n### TC-02 Two\n\n| Requirement | Test |\n| --- | --- |\n| REQ-01 | TC-01 |\n| REQ-01 | TC-02 |\n"
+        self.assertEqual(problems(HEAD + link), [])
+        self.assertIn("`TC-03` is in the text", problems(HEAD + link + "| REQ-02 | TC-03 |\n")[0][2])
+
     def test_the_text_of_the_example_is_found(self):
         example = (ASSETS / "example-note.md").read_text(encoding="utf-8")
         source = ASSETS / "example-note.md"
@@ -178,6 +193,17 @@ class Pages(unittest.TestCase):
         self.assertNotIn("h2 { break-before: page;", note)
         self.assertIn('<td class="pass">Pass</td>', self.page("report", {}))
         self.assertIn("<span>Tested by</span>", self.page("report", {}))
+
+    def test_a_plan_has_cells_to_fill_in_and_its_own_words(self):
+        plan = self.page("plan", {})
+        self.assertIn("<td></td>", plan)
+        self.assertIn('<h3 id="s4_1">4.1 TC-01 Start time</h3>', plan)
+        self.assertIn("<span>Prepared by</span>", plan)
+        incident = self.page("incident", {})
+        self.assertIn("<span>Incident</span>", incident)
+        self.assertNotIn('class="contents"', incident)
+        for name in ("integration", "interface", "design"):
+            self.assertIn('<section class="contents">', self.page(name, {}))
 
     def test_a_figure_of_the_user_gets_its_number(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -66,6 +66,46 @@ titles and two legal lines.
   </tr>
 </table>
 
+### With settings
+
+The same specification as above, with settings in its header only: another type, another cover page, a colour,
+a font, light tables, no numbers on the titles, a watermark, and its own page headers and footers.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="custom/custom.pdf"><img alt="The cover page of the customised document" src="custom/src/preview-cover.png" width="100%"></a><br><b>The cover page</b><br><sub><code>cover</code>, <code>type</code>, <code>color</code>, <code>font_title</code></sub></td>
+    <td align="center" width="33%"><a href="custom/custom.pdf"><img alt="The first page of the customised document" src="custom/src/preview-page.png" width="100%"></a><br><b>The first page</b><br><sub><code>contents</code>, <code>tables</code>, <code>numbering</code>, <code>watermark</code></sub></td>
+    <td align="center" width="33%"><a href="custom/custom.pdf"><img alt="A page of the customised document" src="custom/src/preview-page-3.png" width="100%"></a><br><b>Each page</b><br><sub><code>header_left</code>, <code>footer_right</code>, <code>margin</code>, <code>text_size</code></sub></td>
+  </tr>
+</table>
+
+```text
+---
+template: spec
+title: A thermostat with hysteresis for a greenhouse roof window
+name: Boreal Labs
+type: Design file
+cover: centered
+color: #0f766e
+font_title: ../../tramontane/SpaceGrotesk.ttf
+text_size: 10.5
+margin: 24
+justify: no
+numbering: no
+contents: yes
+tables: lines
+watermark: Draft
+confidentiality: For review
+header_left: {name}
+header_right: {number} · {status}
+footer_left: {title}
+footer_right: {page} / {pages}
+---
+```
+
+The source is [custom/src/custom.md](custom/src/custom.md), and the list of the settings is in
+[settings.md](../skills/tech-docs/references/settings.md).
+
 ### The files
 
 | Template | Source | Without a brand | With a brand |
@@ -76,8 +116,9 @@ titles and two legal lines.
 | Article | [article/src/article.md](article/src/article.md) | [article/article.pdf](article/article.pdf) | [article/article-tramontane.pdf](article/article-tramontane.pdf) |
 | User guide | [manual/src/manual.md](manual/src/manual.md) | [manual/manual.pdf](manual/manual.pdf) | [manual/manual-tramontane.pdf](manual/manual-tramontane.pdf) |
 | Test report | [report/src/report.md](report/src/report.md) | [report/report.pdf](report/report.pdf) | [report/report-tramontane.pdf](report/report-tramontane.pdf) |
+| Specification with settings | [custom/src/custom.md](custom/src/custom.md) | [custom/custom.pdf](custom/custom.pdf) | |
 
-Everything in these documents is fictional: the parts, the boards, the projects, the course and the company.
+Everything in these documents is fictional: the parts, the boards, the projects, the course and the companies.
 
 ## Make them again
 

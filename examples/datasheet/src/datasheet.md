@@ -6,6 +6,7 @@ number: TH-12
 revision: A
 date: 2026-12-30
 status: Released
+contents: yes
 ---
 
 **Features**

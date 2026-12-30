@@ -128,6 +128,17 @@ class Examples(unittest.TestCase):
                 for file in re.findall(r"(?m)^!\[.*\]\((.+?)\)$", source):
                     self.assertTrue((folder / "src" / file).is_file(), file)
 
+    def test_the_examples_show_the_contents_and_the_settings(self):
+        for name in TEMPLATES:
+            with self.subTest(template=name):
+                source = (ROOT / "examples" / name / "src" / f"{name}.md").read_text(encoding="utf-8")
+                self.assertTrue(TEMPLATES[name].get("toc") or "\ncontents: yes\n" in source, "the example has its contents")
+        folder = ROOT / "examples" / "custom"
+        self.assertEqual(sorted(f.name for f in folder.iterdir()), ["custom.pdf", "src"])
+        header = (folder / "src" / "custom.md").read_text(encoding="utf-8").split("---")[1]
+        for key in ("cover", "type", "color", "font_title", "tables", "watermark", "header_left", "footer_right"):
+            self.assertIn(f"\n{key}: ", header)
+
     def test_the_readme_files_show_files_that_exist(self):
         for readme in (ROOT / "README.md", ROOT / "examples" / "README.md"):
             text = readme.read_text(encoding="utf-8")

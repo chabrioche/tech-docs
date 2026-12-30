@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 800 200" width="800" height="200" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">From a Markdown file to a PDF</title>
+  <desc id="ts-desc">Five stages in a row. You write the first one: a Markdown file with what the document says. Your agent does the four others with the skill: the template, the layout, the brand and the PDF.</desc>
+  <style>
+    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
+    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
+    .ts-dot   { fill: #111111; }
+    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
+    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
+    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
+    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
+    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
+    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
+    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
+    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
+    .ts-text  { font-size: 14px; fill: #111111; }
+    .ts-small { font-size: 12px; fill: #111111; }
+    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
+    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
+    .ts-sub   { font-size: 70%; font-style: normal; }
+    .ts-mid   { text-anchor: middle; }
+    .ts-end   { text-anchor: end; }
+  </style>
+
+  <defs>
+    <!-- Arrow head of a dimension line or of an axis -->
+    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
+    </marker>
+  </defs>
+
+  <!-- GRID: the stages are in one row, from left to right. A stage is 130 by 60, one every 160 from x=15. -->
+  <rect class="ts-paper" x="0.5" y="0.5" width="799" height="199"/>
+
+  <!-- ARROWS: from each stage to the next one -->
+  <path class="ts-flow" d="M145,70 H175"/>
+  <path class="ts-flow" d="M305,70 H335"/>
+  <path class="ts-flow" d="M465,70 H495"/>
+  <path class="ts-flow" d="M625,70 H655"/>
+
+  <!-- STAGES: a number, a name in bold, and what the stage gives -->
+  <rect class="ts-part" x="15" y="40" width="130" height="60"/>
+  <text class="ts-name ts-mid" x="80" y="68">Markdown</text>
+  <text class="ts-small ts-mid" x="80" y="85">what you want to say</text>
+  <circle class="ts-tag" cx="15" cy="40" r="9"/><text class="ts-small ts-mid" x="15" y="44">1</text>
+  <rect class="ts-main" x="175" y="40" width="130" height="60"/>
+  <text class="ts-name ts-mid" x="240" y="68">Template</text>
+  <text class="ts-small ts-mid" x="240" y="85">structure and style</text>
+  <circle class="ts-tag" cx="175" cy="40" r="9"/><text class="ts-small ts-mid" x="175" y="44">2</text>
+  <rect class="ts-main" x="335" y="40" width="130" height="60"/>
+  <text class="ts-name ts-mid" x="400" y="68">Layout</text>
+  <text class="ts-small ts-mid" x="400" y="85">cover, contents, pages</text>
+  <circle class="ts-tag" cx="335" cy="40" r="9"/><text class="ts-small ts-mid" x="335" y="44">3</text>
+  <rect class="ts-main" x="495" y="40" width="130" height="60"/>
+  <text class="ts-name ts-mid" x="560" y="68">Brand</text>
+  <text class="ts-small ts-mid" x="560" y="85">logo, colour, fonts</text>
+  <circle class="ts-tag" cx="495" cy="40" r="9"/><text class="ts-small ts-mid" x="495" y="44">4</text>
+  <rect class="ts-main" x="655" y="40" width="130" height="60"/>
+  <text class="ts-name ts-mid" x="720" y="68">PDF</text>
+  <text class="ts-small ts-mid" x="720" y="85">ready to send</text>
+  <circle class="ts-tag" cx="655" cy="40" r="9"/><text class="ts-small ts-mid" x="655" y="44">5</text>
+
+  <!-- KEY: one sample and one to four words for each tint that has a meaning -->
+  <path class="ts-light" d="M15,150 H785"/>
+  <rect class="ts-part" x="234" y="167" width="30" height="16"/>
+  <text class="ts-text" x="272" y="180">you write</text>
+  <rect class="ts-main" x="372" y="167" width="30" height="16"/>
+  <text class="ts-text" x="410" y="180">your agent does, with the skill</text>
+</svg>

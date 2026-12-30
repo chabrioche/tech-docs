@@ -160,6 +160,15 @@ Each document has its own folder: the PDF at its root, and everything that makes
 document later, your agent changes the Markdown file in `src` and makes the PDF again. The tool keeps a copy of
 the brand in `src/brand`, so the folder still works when you move it or send it alone.
 
+The PDF carries its own record, with no file to keep next to it. Its properties hold the title, the author,
+the reference, the revision, the status, and the version of the tool that made it. One command says if a PDF
+is still up to date with its sources:
+
+```text
+$ td.py status docs/th12
+docs/th12/th12.pdf is older than its sources: the Markdown file, a figure or the brand changed. Run `td.py pdf docs/th12`
+```
+
 ### The figures
 
 The figures of the examples come from [Tech Schematics](https://github.com/chabrioche/tech-schematics), a skill

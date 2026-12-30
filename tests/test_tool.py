@@ -15,7 +15,7 @@ SCRIPTS = ROOT / "skills" / "tech-docs" / "scripts"
 ASSETS = ROOT / "skills" / "tech-docs" / "assets"
 sys.path.insert(0, str(SCRIPTS))
 import td  # noqa: E402
-from tdlib import brand as br, browser, build, md  # noqa: E402
+from tdlib import brand as br, browser, build, md, meta  # noqa: E402
 
 TEMPLATES = list(build.templates())
 HEAD = "---\ntemplate: note\ntitle: A test\n---\n\n**Summary**\n\nText.\n\n**Decisions**\n\n- One\n\n## First\n\n"
@@ -329,6 +329,35 @@ class Pdf(unittest.TestCase):
             self.assertEqual(sorted(pages), ["s1", "s2", "s3", "s4"])
             self.assertEqual(pages["s1"], 4, "after the cover page, the contents and the first page")
             self.assertEqual(browser.pages(Path(tmp) / "nothing.pdf"), {})
+
+    def test_the_pdf_has_its_metadata_and_status_follows_the_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "dn31"
+            self.assertEqual(run("new", "note", folder)[0], 0)
+            self.assertIn("no PDF yet", run("status", folder)[1])
+            self.assertEqual(run("pdf", folder, "--keep-example")[0], 0)
+            data = (folder / "dn31.pdf").read_bytes()
+            self.assertTrue(data.rstrip().endswith(b"%%EOF"))
+            for words in (b"/Creator <FEFF" + "tech-docs".encode("utf-16-be").hex().upper().encode(), b"/TDVersion (", b"/TDSource (",
+                          b"/TDNumber <FEFF", b"/Author <FEFF", b"/Prev "):
+                self.assertIn(words, data)
+            self.assertEqual(sorted(meta.read(folder / "dn31.pdf")), ["source", "version"])
+            code, text = run("status", folder)
+            self.assertEqual(code, 0, text)
+            self.assertIn("is up to date", text)
+            source = folder / "src" / "dn31.md"
+            source.write_text(source.read_text(encoding="utf-8").replace("revision:", "revision: 9"), encoding="utf-8")
+            source.write_text(source.read_text(encoding="utf-8") + "\nOne more line.\n", encoding="utf-8")
+            code, text = run("status", folder)
+            self.assertEqual(code, 1, text)
+            self.assertIn("is older than its sources", text)
+
+    def test_a_pdf_from_elsewhere_has_no_metadata_of_the_tool(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "a.pdf"
+            file.write_bytes(b"%PDF-1.4\n%%EOF\n")
+            self.assertEqual(meta.read(file), {})
+            self.assertEqual(meta.read(Path(tmp) / "nothing.pdf"), {})
 
     def test_a_pdf_with_the_brand_of_the_examples(self):
         brand = next((ROOT / "examples").glob("*/brand.json"))

@@ -3,6 +3,7 @@
 
   td.py new TEMPLATE FOLDER       make the folder of a document, with the example of a template in FOLDER/src
   td.py pdf FOLDER [-o OUT.pdf]   check the document, then write the PDF at the root of its folder
+  td.py status FOLDER             say if the PDF is up to date with its sources
   td.py brand [--name ...]        write brand.json, the brand of a company
   td.py templates                 list the templates and the cover pages
 """
@@ -13,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tdlib import brand as br, browser, build, md  # noqa: E402
+from tdlib import brand as br, browser, build, md, meta  # noqa: E402
 
 
 def cmd_new(a):
@@ -96,6 +97,10 @@ def cmd_pdf(a):
             error = browser.print_pdf(exe, file, out.resolve())
     if error:
         return fail(error)
+    settings = build.settings(doc, source, brand)
+    template = build.templates()[doc.meta["template"]]
+    kind = settings.get("type") or template["type"].get(settings.get("lang", "en"), template["type"]["en"])
+    meta.stamp(out, doc, brand, kind, meta.fingerprint(source, doc, brand))
     used = ""
     if brand and found == kept:
         used = f", brand of the copy in {source.parent / 'brand'}"
@@ -131,6 +136,29 @@ def cmd_brand(a):
     return 1 if any(p[0] == "error" for p in problems) else 0
 
 
+def cmd_status(a):
+    source, error = source_of(a.file)
+    if error:
+        return fail(error)
+    out = Path(a.output) if a.output else (source.parent.parent if source.resolve().parent.name == "src" else source.parent) / (source.stem + ".pdf")
+    if not out.is_file():
+        print(f"no PDF yet: run `td.py pdf {a.file}`")
+        return 1
+    found = meta.read(out)
+    if not found:
+        print(f"{out} was not made by this tool, or by an older version: run `td.py pdf {a.file}` to make it again")
+        return 1
+    doc = md.read(source.read_text(encoding="utf-8"))
+    kept = source.resolve().parent / "brand" / "brand.json"
+    path = br.find(source.resolve().parent) or (kept if kept.is_file() else None)
+    brand = {} if a.no_brand else br.load(Path(a.brand) if a.brand else path, [])
+    if found.get("source") == meta.fingerprint(source, doc, brand):
+        print(f"{out} is up to date with {source}, made by tech-docs {found.get('version', '?')}")
+        return 0
+    print(f"{out} is older than its sources: the Markdown file, a figure or the brand changed. Run `td.py pdf {a.file}`")
+    return 1
+
+
 def cmd_templates(a):
     for name, t in build.templates().items():
         print(f"{name:<10} {t['for']}. Cover: {t['cover']}. Start: td.py new {name} FOLDER")
@@ -164,6 +192,12 @@ def main(argv=None):
     for key in br.KEYS:
         s.add_argument("--" + key.replace("_", "-"), dest=key)
     s.set_defaults(f=cmd_brand)
+    s = sub.add_parser("status", help="say if the PDF is up to date with its sources")
+    s.add_argument("file")
+    s.add_argument("-o", "--output", help="the PDF, when it is not at its usual place")
+    s.add_argument("--brand")
+    s.add_argument("--no-brand", action="store_true")
+    s.set_defaults(f=cmd_status)
     s = sub.add_parser("templates", help="list the templates and the cover pages")
     s.set_defaults(f=cmd_templates)
     a = p.parse_args(argv)

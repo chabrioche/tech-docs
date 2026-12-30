@@ -1,0 +1,5 @@
+/* A datasheet: features and description in two columns, section titles in a band, tables with a grid. */
+.front { columns: 2; column-gap: 9mm; }
+.front p { text-align: justify; hyphens: auto; }
+.front .blk:last-child { break-inside: avoid; break-before: column; }
+h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.04em; background: {{acc}}; color: {{on_acc}}; padding: 1.2mm 2.5mm; }

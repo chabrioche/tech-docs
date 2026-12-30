@@ -1,0 +1,27 @@
+{
+  "name": "tech-docs",
+  "description": "Agent skill that turns a document in Markdown into a PDF, from a template. This file is for the OpenCode plugin.",
+  "keywords": [
+    "agent-skill",
+    "skill",
+    "markdown",
+    "pdf",
+    "markdown-to-pdf",
+    "technical-documentation",
+    "document-template",
+    "datasheet",
+    "specification",
+    "technical-note",
+    "report",
+    "cover-page",
+    "branding"
+  ],
+  "version": "0.1.0",
+  "private": true,
+  "main": "./hooks/opencode.mjs",
+  "exports": {
+    ".": "./hooks/opencode.mjs"
+  },
+  "repository": "github:chabrioche/tech-docs",
+  "license": "MIT"
+}

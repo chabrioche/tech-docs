@@ -1,0 +1,233 @@
+"""Checks of the tool td.py. Standard library only. The PDF tests need a browser, and are skipped without one."""
+
+import io
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = ROOT / "skills" / "tech-docs" / "scripts"
+ASSETS = ROOT / "skills" / "tech-docs" / "assets"
+sys.path.insert(0, str(SCRIPTS))
+import td  # noqa: E402
+from tdlib import brand as br, browser, build, md  # noqa: E402
+
+TEMPLATES = list(build.templates())
+HEAD = "---\ntemplate: note\ntitle: A test\n---\n\n**Summary**\n\nText.\n\n**Decisions**\n\n- One\n\n## First\n\n"
+
+
+def run(*args):
+    out = io.StringIO()
+    with redirect_stdout(out):
+        code = td.main([str(a) for a in args])
+    return code, out.getvalue()
+
+
+def problems(text, folder=None):
+    with tempfile.TemporaryDirectory() as tmp:
+        file = Path(folder or tmp) / "doc.md"
+        file.write_text(text, encoding="utf-8")
+        return build.check(md.read(text), file)
+
+
+class Reader(unittest.TestCase):
+    def test_header(self):
+        doc = md.read('---\ntemplate: note\ntitle: "A: b"\nnumber: X-1\n---\n\nText.\n')
+        self.assertEqual(doc.meta, {"template": "note", "title": "A: b", "number": "X-1"})
+        self.assertEqual(doc.problems, [])
+
+    def test_blocks(self):
+        doc = md.read(HEAD + "Table: A caption.\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n$$x = 1$$\n\n"
+                      "![A caption](a.svg)\n\n> A note\n\n```\ncode\n```\n\n1. one\n2. two\n")
+        self.assertEqual([b[0] for b in doc.blocks],
+                         ["label", "p", "label", "list", "h", "table", "eq", "fig", "note", "code", "list"])
+        self.assertEqual(doc.blocks[5][2], ("A caption.", ["A", "B"], [["1", "2"]]))
+        self.assertEqual(doc.blocks[7][2], ("A caption", "a.svg"))
+
+    def test_inline(self):
+        maths = []
+        out = md.inline("a **b** *c* `x<y` $R_1$ [l](https://a.example) 2 < 3", maths)
+        self.assertEqual(out, 'a <strong>b</strong> <em>c</em> <code>x&lt;y</code> <span class="tex" data-n="0"></span> '
+                              '<a href="https://a.example">l</a> 2 &lt; 3')
+        self.assertEqual(maths, ["R_1"])
+
+    def test_a_price_is_not_mathematics(self):
+        maths = []
+        md.inline("It costs $ 5 and $ 6.", maths)
+        self.assertEqual(maths, [])
+
+
+class Checks(unittest.TestCase):
+    def errors(self, text):
+        return [p[2] for p in problems(text) if p[0] == "error"]
+
+    def test_a_good_document_has_no_fault(self):
+        self.assertEqual(problems(HEAD + "Text.\n"), [])
+
+    def test_each_fault_is_found(self):
+        cases = {
+            "no header": ("## A\n\nText.\n", "must start with a header"),
+            "no template": (HEAD.replace("template: note\n", ""), "needs a `template` key"),
+            "unknown template": (HEAD.replace("note", "book"), "unknown template"),
+            "no title": (HEAD.replace("title: A test\n", ""), "needs a `title` key"),
+            "unknown cover": (HEAD.replace("title", "cover: big\ntitle"), "unknown cover"),
+            "unknown lang": (HEAD.replace("title", "lang: de\ntitle"), "unknown lang"),
+            "title line": (HEAD + "# Title\n", "no `# Title` line"),
+            "missing figure": (HEAD + "![A caption](nothing.svg)\n", "no file nothing.svg"),
+            "figure on the web": (HEAD + "![A caption](https://a.example/a.png)\n", "not a web address"),
+            "html": (HEAD + "<div>text</div>\n", "HTML is not read"),
+            "open code": (HEAD + "```\ncode\n", "no closing ```"),
+            "open equation": (HEAD + "$$x = 1\n", "no closing `$$`"),
+            "no front": ("---\ntemplate: note\ntitle: A\n---\n\n## A\n\nText.\n", "labelled blocks"),
+            "no section": ("---\ntemplate: note\ntitle: A\n---\n\n**Summary**\n\nA\n\n**Decisions**\n\nB\n", "at least 1 section"),
+        }
+        for name, (text, words) in cases.items():
+            with self.subTest(fault=name):
+                self.assertTrue(any(words in e for e in self.errors(text)), self.errors(text))
+
+    def test_the_text_of_the_example_is_found(self):
+        example = (ASSETS / "example-note.md").read_text(encoding="utf-8")
+        source = ASSETS / "example-note.md"
+        self.assertEqual(build.check(md.read(example), source), [], "the example itself is good")
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "a.md"
+            self.assertEqual(run("new", "note", copy)[0], 0)
+            found = build.check(md.read(copy.read_text(encoding="utf-8")), copy)
+        self.assertTrue(found and all("still the text of the example" in p[2] for p in found), found)
+
+
+class Brand(unittest.TestCase):
+    def test_colours(self):
+        self.assertEqual(br.on("#111111"), "#ffffff")
+        self.assertEqual(br.on("#ffd800"), "#111111")
+        self.assertEqual(br.tint("#000000", 0.2), "#cccccc")
+
+    def test_faults_of_a_brand_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "brand.json"
+            file.write_text(json.dumps({"name": "A", "color": "red", "logo": "no.svg", "paper": "A3", "size": 1}))
+            found = []
+            brand = br.load(file, found)
+            self.assertEqual(brand, {"name": "A"})
+            text = " ".join(p[2] for p in found)
+            for words in ("`color`", "no file no.svg", "`paper`", "unknown key `size`"):
+                self.assertIn(words, text)
+
+    def test_the_brand_is_found_in_a_folder_above(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "a" / "b").mkdir(parents=True)
+            (Path(tmp) / "brand.json").write_text("{}")
+            self.assertEqual(br.find(Path(tmp) / "a" / "b"), (Path(tmp) / "brand.json").resolve())
+
+    def test_the_command_writes_and_keeps_the_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "brand.json"
+            self.assertEqual(run("brand", "--file", file, "--name", "A", "--color", "#fa500f")[0], 0)
+            self.assertEqual(run("brand", "--file", file, "--footer", "B")[0], 0)
+            self.assertEqual(json.loads(file.read_text()), {"name": "A", "color": "#fa500f", "footer": "B"})
+            self.assertEqual(run("brand", "--file", Path(tmp) / "other.json")[0], 1, "no value, no file")
+            self.assertFalse((Path(tmp) / "other.json").exists())
+
+
+class Pages(unittest.TestCase):
+    def page(self, name, brand):
+        source = ASSETS / f"example-{name}.md"
+        doc = md.read(source.read_text(encoding="utf-8"))
+        self.assertEqual(build.check(doc, source), [])
+        return build.page(doc, source, brand)
+
+    def test_each_example_makes_a_page(self):
+        for name in TEMPLATES:
+            with self.subTest(template=name):
+                page = self.page(name, {})
+                self.assertNotIn("{{", page)
+                self.assertIn('class="cover cv-', page)
+                self.assertNotIn("#fa500f", page)
+                self.assertNotRegex(page, r'(src|href)="https?://')
+
+    def test_the_brand_changes_the_colour_and_the_lines_only(self):
+        brand = {"name": "Tramontane", "color": "#fa500f", "confidentiality": "Internal", "footer": "A legal line",
+                 "font_title": "Some Font", "paper": "Letter"}
+        plain, page = self.page("datasheet", {}), self.page("datasheet", brand)
+        for words in ("#fa500f", "Tramontane", "Internal", "A legal line", "'Some Font'", "size: Letter"):
+            self.assertIn(words, page)
+        body = lambda p: p.split("</section>", 1)[1]  # noqa: E731
+        self.assertEqual(body(plain), body(page), "the text after the cover page is the same")
+
+    def test_numbers_are_added(self):
+        page = self.page("datasheet", {})
+        for words in ("<h2>1. Description</h2>", "<strong>Figure 1.</strong>", "<strong>Table 1.</strong>", '<span class="eqn">(1)</span>'):
+            self.assertIn(words, page)
+
+    def test_french_words(self):
+        source = ASSETS / "example-note.md"
+        doc = md.read(source.read_text(encoding="utf-8"))
+        doc.meta["lang"] = "fr"
+        page = build.page(doc, source, {})
+        self.assertIn('" sur " counter(pages)', page)
+        self.assertIn("Note technique", page)
+
+
+class Commands(unittest.TestCase):
+    def test_new_copies_the_example_and_its_figures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "docs" / "a.md"
+            code, out = run("new", "datasheet", file)
+            self.assertEqual(code, 0, out)
+            self.assertTrue(file.is_file())
+            self.assertTrue((file.parent / "example-datasheet-pinout.svg").is_file())
+            self.assertEqual(run("new", "datasheet", file)[0], 1, "it does not write over a file")
+            self.assertEqual(run("new", "book", Path(tmp) / "b.md")[0], 1)
+
+    def test_pdf_stops_on_an_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "a.md"
+            file.write_text(HEAD + "![A caption](nothing.svg)\n")
+            code, out = run("pdf", file)
+            self.assertEqual(code, 1)
+            self.assertIn("error: line 16: no file nothing.svg", out)
+            self.assertIn("no PDF", out)
+            self.assertFalse(file.with_suffix(".pdf").exists())
+
+    def test_templates(self):
+        code, out = run("templates")
+        self.assertEqual(code, 0)
+        for name in TEMPLATES:
+            self.assertIn(name, out)
+
+    def test_the_tool_runs_from_a_shell(self):
+        done = subprocess.run([sys.executable, str(SCRIPTS / "td.py"), "templates"], capture_output=True, text=True)
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+
+
+@unittest.skipUnless(browser.find(), "needs Chrome, Chromium or Edge")
+class Pdf(unittest.TestCase):
+    def test_each_example_makes_a_pdf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in TEMPLATES:
+                with self.subTest(template=name):
+                    out = Path(tmp) / f"{name}.pdf"
+                    code, text = run("pdf", ASSETS / f"example-{name}.md", "-o", out, "--no-brand")
+                    self.assertEqual(code, 0, text)
+                    self.assertEqual(out.read_bytes()[:5], b"%PDF-")
+                    self.assertGreater(out.stat().st_size, 20000)
+
+    def test_a_pdf_with_the_brand_of_the_examples(self):
+        brand = next((ROOT / "examples").glob("*/brand.json"))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "a.pdf"
+            code, text = run("pdf", ASSETS / "example-note.md", "-o", out, "--brand", brand)
+            self.assertEqual(code, 0, text)
+            self.assertIn("brand of", text)
+            if shutil.which("pdffonts"):
+                fonts = subprocess.run(["pdffonts", str(out)], capture_output=True, text=True).stdout
+                self.assertIn("SpaceGrotesk", fonts.replace(" ", ""))
+
+
+if __name__ == "__main__":
+    unittest.main()

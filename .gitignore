@@ -1,0 +1,14 @@
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Pages made while a document is built
+*.preview.png
+_page.html
+
+# Editors and systems
+.DS_Store
+.idea/
+.vscode/

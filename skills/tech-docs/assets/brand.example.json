@@ -1,0 +1,11 @@
+{
+  "name": "Acme Instruments",
+  "logo": "logo.svg",
+  "color": "#0b5fff",
+  "font_title": "Archivo",
+  "font_text": "Inter",
+  "confidentiality": "Internal document",
+  "footer": "© 2026 Acme Instruments",
+  "contact": "acme.example",
+  "paper": "A4"
+}

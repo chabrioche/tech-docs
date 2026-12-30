@@ -1,0 +1,19 @@
+/* A technical note: the head of a memo with its fields, text with serifs, light tables. */
+html { font: 10.3pt/1.42 {{serif}}; }
+.mast { border-bottom: 0.75pt solid {{acc}}; align-items: center; }
+.mast .short { font: 700 9pt {{sans}}; letter-spacing: 0.08em; border: 1pt solid {{acc}}; padding: 1mm 2.5mm; }
+.mast .doc { font-family: {{sans}}; }
+h1 { font: 700 19pt/1.2 {{serif}}; margin: 6mm 0 4mm; }
+.front { border-bottom: 0.75pt solid {{acc}}; padding-bottom: 2mm; margin-bottom: 6mm; }
+.front .blk { margin-bottom: 3.5mm; }
+.front p.lab { border: 0; font-family: {{sans}}; font-size: 8pt; margin-bottom: 1mm; padding: 0; }
+h2 { font: 700 12.5pt {{serif}}; margin: 6mm 0 2mm; }
+h3 { font: 700 10.5pt {{serif}}; }
+p { text-align: justify; hyphens: auto; }
+figcaption, .tab p { font-size: 9pt; text-align: left; }
+table { font: 8.5pt/1.3 {{sans}}; border: 0; border-top: 1pt solid {{acc}}; border-bottom: 1pt solid {{acc}}; }
+th { background: none; border: 0; border-bottom: 0.5pt solid #111111; }
+td { border: 0; border-bottom: 0.25pt solid #c8c8c8; }
+tbody tr:nth-child(even) td { background: none; }
+pre { background: none; border-left: 0; border-top: 0.5pt solid #111111; border-bottom: 0.5pt solid #111111; }
+.c-t, .c-s { font-family: {{serif}}; }

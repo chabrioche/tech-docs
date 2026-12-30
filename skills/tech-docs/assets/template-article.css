@@ -1,0 +1,26 @@
+/* An article: a centred title, a summary, text with serifs, tables with three rules. */
+@page { margin: 22mm 24mm 22mm 24mm;
+  @top-left { content: none; border: 0; }
+  @top-right { content: {{head_left}}; font: italic 8pt {{serif}}; color: #444444; border: 0; }
+  @bottom-left { content: {{foot_left}}; font: 8pt {{serif}}; border: 0; }
+  @bottom-right { content: counter(page); font: 9pt {{serif}}; border: 0; } }
+html { font: 10.5pt/1.42 {{serif}}; }
+body { text-align: justify; hyphens: auto; }
+.mast { display: none; }
+h1 { font-size: 17pt; line-height: 1.2; text-align: center; margin: 2mm 8mm 3mm; hyphens: none; }
+p.sub { font-size: 9pt; text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin: 0 0 5mm; }
+.front { margin: 0 12mm 6mm; font-size: 9.3pt; line-height: 1.4; }
+.front p { text-align: justify; }
+.front p.lab { border: 0; padding: 0; margin: 0 0 0.5mm; font-size: 9.3pt; text-transform: none; letter-spacing: 0; }
+h2 { font-size: 11.5pt; margin: 6mm 0 2mm; text-align: left; }
+h3 { font-size: 10.5pt; text-align: left; }
+code { font-size: 8.6pt; }
+pre { background: none; border-left: 0; border-top: 0.5pt solid #111111; border-bottom: 0.5pt solid #111111; text-align: left; }
+.note { background: none; }
+figcaption { font-size: 9pt; text-align: justify; margin: 2mm 10mm 0; }
+.tab p { font-size: 9pt; margin: 0 10mm 1.5mm; }
+table { width: auto; margin: 0 auto; font-size: 9pt; hyphens: none; border: 0; border-top: 1pt solid {{acc}}; border-bottom: 1pt solid {{acc}}; }
+th { background: none; border: 0; border-bottom: 0.5pt solid #111111; padding: 1.3mm 3mm; }
+td { border: 0; padding: 1mm 3mm; }
+tbody tr:nth-child(even) td { background: none; }
+.c-t, .c-s { font-family: {{serif}}; }

@@ -1,0 +1,35 @@
+name: New template
+description: A kind of technical document that the skill does not make yet.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your help! Simple English is fine.
+        Read "Adding a template" in CONTRIBUTING.md first.
+  - type: input
+    id: template
+    attributes:
+      label: Which template?
+      placeholder: Test report
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What would you write with it?
+      description: One or two real examples, and the sections that such a document always has.
+    validations:
+      required: true
+  - type: textarea
+    id: conventions
+    attributes:
+      label: Which conventions should it follow?
+      description: A standard, the style of a kind of document, or a public example that is laid out well.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I can write the reference of the template
+        - label: I can write the example

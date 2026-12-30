@@ -1,0 +1,31 @@
+{
+  "name": "tech-docs",
+  "owner": {
+    "name": "Pierre",
+    "url": "https://github.com/chabrioche"
+  },
+  "description": "Tech Docs: an agent skill that turns a document in Markdown into a PDF, from a template.",
+  "plugins": [
+    {
+      "name": "tech-docs",
+      "source": "./",
+      "description": "Agent skill that turns a technical document written in Markdown into a clean PDF, from a template: a datasheet, a specification, a technical note or an article, each with a cover page, and with the logo, the colour and the fonts of a company when you give them.",
+      "category": "productivity",
+      "keywords": [
+        "agent-skill",
+        "skill",
+        "markdown",
+        "pdf",
+        "markdown-to-pdf",
+        "technical-documentation",
+        "document-template",
+        "datasheet",
+        "specification",
+        "technical-note",
+        "report",
+        "cover-page",
+        "branding"
+      ]
+    }
+  ]
+}

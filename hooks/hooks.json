@@ -1,0 +1,15 @@
+{
+  "description": "Tells the agent, at the start of a session, to make the PDF of a technical document with the skill.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/DOCS.md\""
+          }
+        ]
+      }
+    ]
+  }
+}

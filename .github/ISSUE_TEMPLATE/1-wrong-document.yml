@@ -1,0 +1,45 @@
+name: Wrong document
+description: A PDF is badly laid out, the tool refuses a good document, or an example is wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your help! Simple English is fine.
+        This page is public: do not share a private document, a password or private information.
+  - type: dropdown
+    id: template
+    attributes:
+      label: Which template?
+      options:
+        - datasheet
+        - spec
+        - note
+        - article
+        - The cover page or the brand
+        - Another part of the skill
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Say what you see, and add an image of the page if you can. Add the Markdown that shows the fault, and the messages of the tool.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Which system and which browser?
+      placeholder: macOS 26, Chrome 150
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent and which model wrote the document?
+      placeholder: OpenCode with mistral-5-flash

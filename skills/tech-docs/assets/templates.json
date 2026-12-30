@@ -1,0 +1,73 @@
+{
+  "datasheet": {
+    "for": "A part, a module or a product",
+    "type": {
+      "en": "Datasheet",
+      "fr": "Fiche technique"
+    },
+    "cover": "band",
+    "numbered": true,
+    "meta": [],
+    "front": [
+      "Features",
+      "Description"
+    ],
+    "sections": 1
+  },
+  "spec": {
+    "for": "A specification or a design document",
+    "type": {
+      "en": "Specification",
+      "fr": "Spécification"
+    },
+    "cover": "classic",
+    "numbered": true,
+    "meta": [
+      "number",
+      "revision",
+      "date",
+      "status",
+      "author"
+    ],
+    "front": [
+      "Purpose",
+      "Revision history"
+    ],
+    "sections": 1
+  },
+  "note": {
+    "for": "A technical note or a proposal to review",
+    "type": {
+      "en": "Technical note",
+      "fr": "Note technique"
+    },
+    "cover": "bottom",
+    "numbered": true,
+    "meta": [
+      "number",
+      "author",
+      "to",
+      "date",
+      "status"
+    ],
+    "front": [
+      "Summary",
+      "Decisions"
+    ],
+    "sections": 1
+  },
+  "article": {
+    "for": "A lesson, a scientific report, a sheet of mathematics or physics",
+    "type": {
+      "en": "Article",
+      "fr": "Article"
+    },
+    "cover": "centered",
+    "numbered": true,
+    "meta": [],
+    "front": [
+      "Summary"
+    ],
+    "sections": 1
+  }
+}

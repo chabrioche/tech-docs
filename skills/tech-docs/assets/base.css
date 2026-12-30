@@ -1,0 +1,106 @@
+/* The style that all templates share. A value between two pairs of braces is set by td.py. */
+@page { size: {{paper}}; margin: 24mm 18mm 20mm 18mm;
+  @top-left { content: {{head_left}}; font: 700 9pt {{sans}}; color: #111111; border-bottom: 1.5pt solid {{acc}}; padding-bottom: 1.5mm; vertical-align: bottom; margin-bottom: 5mm; }
+  @top-right { content: {{head_right}}; font: 8.5pt {{sans}}; color: #111111; border-bottom: 1.5pt solid {{acc}}; padding-bottom: 1.5mm; vertical-align: bottom; margin-bottom: 5mm; }
+  @bottom-left { content: {{foot_left}}; font: 8pt {{sans}}; color: #555555; border-top: 0.5pt solid #111111; padding-top: 1.5mm; vertical-align: top; margin-top: 5mm; }
+  @bottom-right { content: {{page_label}}; font: 8pt {{sans}}; color: #111111; border-top: 0.5pt solid #111111; padding-top: 1.5mm; vertical-align: top; margin-top: 5mm; } }
+@page cover { margin: 0;
+  @top-left { content: none; border: 0; } @top-right { content: none; border: 0; }
+  @bottom-left { content: none; border: 0; } @bottom-right { content: none; border: 0; } }
+html { font: 9.5pt/1.4 {{sans}}; color: #111111; }
+body { margin: 0; }
+
+/* The first page of the text. */
+.mast { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3pt solid {{acc}}; padding-bottom: 2.5mm; }
+.mast .short { font-size: 26pt; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
+.mast .doc { text-align: right; font-size: 9pt; line-height: 1.35; }
+.mast .doc b { display: block; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.06em; }
+h1 { font-size: 13.5pt; line-height: 1.25; font-weight: 700; margin: 3mm 0 5mm; }
+p.sub { font-size: 11pt; margin: -3mm 0 5mm; }
+.front { margin-bottom: 5mm; }
+.front p { margin: 0 0 1.5mm; }
+.front p.lab { font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 0.5pt solid {{acc}}; padding-bottom: 0.8mm; margin-bottom: 1.8mm; text-align: left; }
+.front ul { margin: 0; padding-left: 4.5mm; }
+.front li { margin-bottom: 0.7mm; }
+.ctl { font-size: 9.5pt; margin-bottom: 5mm; }
+.ctl div { display: flex; padding: 0.5mm 0; }
+.ctl span { width: 26mm; font: 700 8pt {{sans}}; text-transform: uppercase; letter-spacing: 0.06em; color: #555555; padding-top: 0.4mm; }
+.ctl b { font-weight: 400; }
+
+/* The text. */
+h2 { font-size: 12pt; font-weight: 700; margin: 6mm 0 3mm; break-after: avoid; }
+h3 { font-size: 10pt; font-weight: 700; margin: 4mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.2mm; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 6mm; }
+li { margin-bottom: 0.8mm; }
+a { color: inherit; }
+code { font: 8.4pt 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+pre { background: #f2f2f2; border-left: 2pt solid {{acc}}; padding: 2mm 3mm; margin: 2mm 0 3mm; break-inside: avoid; white-space: pre-wrap; }
+.note { border-left: 2pt solid {{acc}}; padding: 1.5mm 3mm; margin: 2mm 0 3mm; background: #f6f6f6; break-inside: avoid; }
+.note p { margin: 0; }
+.break { break-after: page; }
+.katex { font-size: 1.04em; }
+.eq { display: flex; align-items: center; margin: 2.5mm 0 3mm; break-inside: avoid; }
+.eq .tex { flex: 1; text-align: center; }
+.eq .katex-display { margin: 0; }
+.eq .eqn { width: 12mm; text-align: right; }
+.eq::before { content: ""; width: 12mm; }
+figure { margin: 4mm 0 4mm; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; height: auto; }
+figcaption { font-size: 8.5pt; line-height: 1.35; margin: 2mm 8mm 0; }
+.tab { break-inside: avoid; margin: 3mm 0 4mm; }
+.tab p { font-size: 8.5pt; line-height: 1.35; margin: 0 0 1.5mm; }
+table { border-collapse: collapse; width: 100%; font-size: 8.5pt; line-height: 1.3; text-align: left; border: 0.75pt solid #111111; }
+th { font-weight: 700; background: {{tint}}; border: 0.5pt solid #111111; padding: 1.2mm 2mm; vertical-align: bottom; }
+td { border: 0.5pt solid #9a9a9a; border-left-color: #111111; border-right-color: #111111; padding: 1mm 2mm; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f6f6f6; }
+tr { break-inside: avoid; }
+
+/* The cover page: white, with text only. Four layouts. */
+.cover { page: cover; width: {{page_w}}; height: calc({{page_h}} - 0.5mm); position: relative; overflow: hidden; break-after: page; font-family: {{sans}}; color: #111111; }
+.cover p { margin: 0; text-align: left; hyphens: none; }
+.c-bar, .c-r, .c-m, .c-g { display: none; }
+.c-top { position: absolute; left: 18mm; right: 18mm; top: 16mm; display: flex; justify-content: space-between; align-items: center; min-height: 9mm; }
+.c-top .logo { max-height: 11mm; max-width: 60mm; }
+.c-top b { font-size: 12pt; }
+.c-top span { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; }
+.c-foot { position: absolute; left: 18mm; right: 18mm; bottom: 14mm; font-size: 8.5pt; color: #555555; }
+.c-mid { position: absolute; left: 18mm; right: 18mm; top: 92mm; }
+.c-k { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #555555; }
+.c-t { font-size: 44pt; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; margin-top: 5mm !important; }
+.c-long .c-t { font-size: 28pt; line-height: 1.18; }
+.c-s { font-size: 16pt; line-height: 1.3; margin-top: 3mm !important; max-width: 140mm; }
+.c-g { grid-template-columns: repeat(4, 1fr); }
+.c-g span { display: block; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.08em; color: #555555; margin-bottom: 1mm; }
+.c-g b { font-size: 11pt; }
+.c-m { font-size: 10pt; color: #555555; }
+
+/* classic: the name on the left, a rule, the fields. */
+.cv-classic .c-g { display: grid; border-top: 2pt solid {{acc}}; padding-top: 4mm; margin-top: 18mm; }
+
+/* band: a thick rule at the top, a large name, the fields at the bottom of the page. */
+.cv-band .c-bar { display: block; position: absolute; left: 18mm; right: 18mm; top: 14mm; border-top: 4pt solid {{acc}}; }
+.cv-band .c-top { top: 19mm; }
+.cv-band .c-mid { top: 44mm; bottom: 26mm; }
+.cv-band .c-t { font-size: 64pt; line-height: 1; letter-spacing: -0.02em; margin-top: 7mm !important; }
+.cv-band.c-long .c-t { font-size: 34pt; line-height: 1.12; letter-spacing: -0.01em; }
+.cv-band .c-s { font-size: 18pt; margin-top: 5mm !important; }
+.cv-band .c-g { display: grid; position: absolute; left: 0; right: 0; bottom: 0; border-top: 0.75pt solid #111111; padding-top: 4mm; }
+
+/* bottom: the name at the bottom of the page, under a rule. */
+.cv-bottom .c-mid { top: auto; bottom: 40mm; border-top: 2pt solid {{acc}}; padding-top: 6mm; }
+.cv-bottom .c-t { font-size: 56pt; line-height: 1.05; margin-top: 6mm !important; }
+.cv-bottom.c-long .c-t { font-size: 32pt; line-height: 1.15; }
+.cv-bottom .c-s { font-size: 17pt; margin-top: 4mm !important; }
+.cv-bottom .c-m { display: block; margin-top: 8mm !important; }
+
+/* centered: in the middle, with serifs, as on an article or a report. */
+.cv-centered .c-mid { left: 30mm; right: 30mm; top: 95mm; font-family: {{serif}}; }
+.cv-centered .c-mid p { text-align: center; }
+.cv-centered .c-k { font-family: {{sans}}; }
+.cv-centered .c-r { display: block; border-top: 0.75pt solid {{acc}}; margin: 8mm 25mm; }
+.cv-centered .c-t { font-size: 40pt; margin-top: 0 !important; }
+.cv-centered.c-long .c-t { font-size: 26pt; }
+.cv-centered .c-s { font-size: 16pt; font-style: italic; margin: 4mm auto 0 !important; }
+.cv-centered .c-m { display: block; font-size: 11pt; font-variant: small-caps; letter-spacing: 0.05em; color: #111111; }
+.cv-centered .c-foot { text-align: center; }

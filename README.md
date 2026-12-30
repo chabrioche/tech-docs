@@ -1,0 +1,130 @@
+<div align="center">
+
+<h1><img alt="Tech Docs" src="docs/images/banner.svg" width="100%"></h1>
+
+**A skill that turns a technical document in Markdown into a clean PDF**
+
+</div>
+
+## What it does
+
+<table>
+  <tr>
+    <th width="80">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+    <th align="left">You want to</th>
+    <th align="left">How it helps</th>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/feature-markdown.svg" width="80"></td>
+    <td><b>Write in Markdown</b></td>
+    <td>Your agent copies the complete example of a template and replaces its text. Plain Markdown, with a small header for the title, the reference and the revision. No HTML, no LaTeX, no style to write.</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/feature-pdf.svg" width="80"></td>
+    <td><b>Get a clean PDF</b></td>
+    <td>One command checks the document and makes the PDF: a cover page with the name of the document, page headers, and the numbers of the sections, figures, tables and equations. It needs Python and the browser that your machine already has. Nothing to install.</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/feature-brand.svg" width="80"></td>
+    <td><b>Add your brand</b></td>
+    <td>One optional file, <code>brand.json</code>, gives the logo, one colour, the fonts and the legal lines of a company. Without it, the document is black, white and gray. The brand never changes the layout.</td>
+  </tr>
+</table>
+
+### The templates
+
+Each template has a complete example. Click one to open its PDF.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="examples/no-brand/datasheet.pdf"><img alt="The first page of the example of a datasheet" src="examples/previews/no-brand-datasheet-page.png" width="100%"></a><br><b>Datasheet</b><br><sub>A part, a module or a product</sub></td>
+    <td align="center" width="25%"><a href="examples/no-brand/spec.pdf"><img alt="The first page of the example of a spec" src="examples/previews/no-brand-spec-page.png" width="100%"></a><br><b>Specification</b><br><sub>A design that a team reviews and keeps</sub></td>
+    <td align="center" width="25%"><a href="examples/no-brand/note.pdf"><img alt="The first page of the example of a note" src="examples/previews/no-brand-note-page.png" width="100%"></a><br><b>Technical note</b><br><sub>A proposal or a decision to review</sub></td>
+    <td align="center" width="25%"><a href="examples/no-brand/article.pdf"><img alt="The first page of the example of a article" src="examples/previews/no-brand-article-page.png" width="100%"></a><br><b>Article</b><br><sub>A lesson or a scientific report</sub></td>
+  </tr>
+</table>
+
+### The cover pages
+
+Every document starts with a sober cover page. Each template has its own, and one key of the header changes it.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="examples/tramontane/datasheet.pdf"><img alt="The cover page band, with a brand" src="examples/previews/tramontane-datasheet-cover.png" width="100%"></a><br><b><code>band</code></b><br><sub>A thick rule and a very large title</sub></td>
+    <td align="center" width="25%"><a href="examples/tramontane/spec.pdf"><img alt="The cover page classic, with a brand" src="examples/previews/tramontane-spec-cover.png" width="100%"></a><br><b><code>classic</code></b><br><sub>The title, a rule, the fields</sub></td>
+    <td align="center" width="25%"><a href="examples/tramontane/note.pdf"><img alt="The cover page bottom, with a brand" src="examples/previews/tramontane-note-cover.png" width="100%"></a><br><b><code>bottom</code></b><br><sub>The title at the bottom of the page</sub></td>
+    <td align="center" width="25%"><a href="examples/tramontane/article.pdf"><img alt="The cover page centered, with a brand" src="examples/previews/tramontane-article-cover.png" width="100%"></a><br><b><code>centered</code></b><br><sub>In the middle, with serifs</sub></td>
+  </tr>
+</table>
+
+### The brand
+
+The same datasheet, without a brand and with the brand of a fictional company, Tramontane.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="examples/no-brand/datasheet.pdf"><img alt="A cover page without a brand" src="examples/previews/no-brand-datasheet-cover.png" width="100%"></a><br><b>No brand</b><br><sub>Black, white and gray</sub></td>
+    <td align="center" width="25%"><a href="examples/no-brand/datasheet.pdf"><img alt="A page without a brand" src="examples/previews/no-brand-datasheet-page.png" width="100%"></a><br><b>No brand</b><br><sub>The same text</sub></td>
+    <td align="center" width="25%"><a href="examples/tramontane/datasheet.pdf"><img alt="A cover page with the brand Tramontane" src="examples/previews/tramontane-datasheet-cover.png" width="100%"></a><br><b>With <code>brand.json</code></b><br><sub>The logo and the legal line</sub></td>
+    <td align="center" width="25%"><a href="examples/tramontane/datasheet.pdf"><img alt="A page with the brand Tramontane" src="examples/previews/tramontane-datasheet-page.png" width="100%"></a><br><b>With <code>brand.json</code></b><br><sub>One colour and the font of the titles</sub></td>
+  </tr>
+</table>
+
+```json
+{
+  "name": "Tramontane",
+  "logo": "logo.svg",
+  "color": "#fa500f",
+  "font_title": "SpaceGrotesk.ttf",
+  "confidentiality": "Internal document",
+  "footer": "© 2026 Tramontane, a fictional company"
+}
+```
+
+### The figures
+
+The figures of the examples come from [Tech Schematics](https://github.com/chabrioche/tech-schematics), a skill
+that draws technical diagrams as SVG files. The two skills work alone, and they work well together: one draws
+the figure, the other makes the document.
+
+## Install
+
+With any agent, one command copies the skill into your project. It asks which agents you use:
+
+```sh
+npx skills add chabrioche/tech-docs
+```
+
+Or install it as a plugin of your agent, to get the updates:
+
+| Agent | Install |
+| --- | --- |
+| Claude Code | `/plugin install tech-docs --marketplace chabrioche/tech-docs` |
+| Codex | `codex plugin marketplace add chabrioche/tech-docs`<br>`codex plugin add tech-docs@tech-docs` |
+| Copilot CLI | `copilot plugin marketplace add chabrioche/tech-docs`<br>`copilot plugin install tech-docs@tech-docs` |
+| Gemini CLI | `gemini extensions install https://github.com/chabrioche/tech-docs --auto-update` |
+| Mistral Vibe | `git clone https://github.com/chabrioche/tech-docs ~/.vibe/plugins/tech-docs` |
+| OpenCode | `{ "plugins": ["github:chabrioche/tech-docs#main"] }` in `opencode.json` |
+
+Then start a new session and ask for a document as a PDF. See [the install guide](docs/install.md) for Claude on
+the web, Cursor and the other agents, for what the skill needs, and for how to update and remove it.
+
+## Learn more
+
+- [The skill](skills/tech-docs/SKILL.md): what your agent reads first
+- [Examples](examples/README.md): the PDF of each template, without a brand and with one
+- [Install guide](docs/install.md): every agent, and how to update and remove the skill
+- [The tool](skills/tech-docs/scripts/td.py): the commands that copy an example, make the PDF and write the brand
+- [The Markdown](skills/tech-docs/references/markdown.md): what the tool reads
+- [The brand](skills/tech-docs/references/brand.md): the keys of `brand.json`
+- [The cover pages](skills/tech-docs/references/covers.md): the four layouts
+- [Contributing](CONTRIBUTING.md): the principles, the layout, and how to add a template
+- [Code of conduct](CODE_OF_CONDUCT.md)
+
+## License
+
+[MIT](LICENSE). The skill includes [KaTeX](https://katex.org) to draw the equations, under the MIT license. The
+font of the fictional brand in `examples/` is [Space Grotesk](https://github.com/floriankarsten/space-grotesk),
+under the SIL Open Font License.
+
+<p><img alt="" src="docs/images/footer.svg" width="100%"></p>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img" aria-labelledby="hw-title hw-desc">
+  <title id="hw-title">From a Markdown file to a PDF</title>
+  <desc id="hw-desc">On the left, a Markdown file with a small header, a title, a table and a figure: this is what you write. In the middle, an arrow: your agent, with Tech Docs. On the right, three pages of the PDF: a cover page, a table of contents and a page with a table.</desc>
+  <style>
+    .s { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .m { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 12.5px; }
+    .b { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13px; }
+  </style>
+  <rect width="800" height="340" rx="10" fill="#111111"/>
+
+  <!-- What you write: one Markdown file -->
+  <rect x="40" y="48" width="270" height="232" rx="6" fill="#5c1a66"/>
+  <rect x="40" y="48" width="270" height="30" rx="6" fill="#ffb37a"/>
+  <rect x="40" y="66" width="270" height="12" fill="#ffb37a"/>
+  <text x="58" y="68" class="m" fill="#111111" font-weight="700">th12/src/th12.md</text>
+  <text x="58" y="104" class="m" fill="#ffb37a">---</text><text x="58" y="121" class="m" fill="#ffffff">template: datasheet</text><text x="58" y="138" class="m" fill="#ffffff">title: TH-12</text><text x="58" y="155" class="m" fill="#ffffff">revision: A</text><text x="58" y="172" class="m" fill="#ffb37a">---</text><text x="58" y="206" class="m" fill="#ffb37a">## Pins</text><text x="58" y="240" class="m" fill="#ffffff">| Pin | Name | Function |</text><text x="58" y="257" class="m" fill="#ffffff">![The pins](pinout.svg)</text>
+  <text x="175" y="308" class="s c" fill="#ffffff" text-anchor="middle">You write what the document says</text>
+
+  <!-- What your agent does with the skill -->
+  <text x="400" y="128" class="s b" fill="#ffffff" text-anchor="middle">Your agent</text>
+  <path d="M338,164 H440" stroke="#ffb37a" stroke-width="12"/>
+  <path d="M436,142 L468,164 L436,186 Z" fill="#ffb37a"/>
+  <text x="400" y="212" class="s c" fill="#ffb37a" text-anchor="middle">with Tech Docs</text>
+
+  <!-- What you get: the pages of the PDF -->
+  <g transform="translate(676,84) scale(0.8)"><rect width="132" height="186" rx="3" fill="#ffffff"/><rect x="12" y="12" width="40" height="4" fill="#111111"/><rect x="12" y="20" width="108" height="2" fill="#ffb37a"/><rect x="12" y="32" width="108" height="11" fill="#5c1a66"/><rect x="12" y="51" width="108" height="4" fill="#9a9a9a"/><rect x="12" y="59" width="108" height="4" fill="#9a9a9a"/><rect x="12" y="67" width="96" height="4" fill="#9a9a9a"/><rect x="12" y="75" width="108" height="4" fill="#9a9a9a"/><rect x="12" y="83" width="70" height="4" fill="#9a9a9a"/><rect x="12" y="98" width="108" height="10" fill="#ffb37a"/><rect x="12" y="108" width="108" height="10" fill="none" stroke="#111111" stroke-width="0.75"/><rect x="12" y="118" width="108" height="10" fill="none" stroke="#111111" stroke-width="0.75"/><rect x="12" y="128" width="108" height="10" fill="none" stroke="#111111" stroke-width="0.75"/><rect x="12" y="138" width="108" height="10" fill="none" stroke="#111111" stroke-width="0.75"/><path d="M48,98 V148 M84,98 V148" stroke="#111111" stroke-width="0.75"/><rect x="12" y="160" width="108" height="4" fill="#9a9a9a"/><rect x="12" y="168" width="80" height="4" fill="#9a9a9a"/></g>
+  <g transform="translate(580,104) scale(0.8)"><rect width="132" height="186" rx="3" fill="#ffffff"/><rect x="12" y="16" width="52" height="9" fill="#111111"/><rect x="12" y="31" width="108" height="3" fill="#5c1a66"/><rect x="12" y="46" width="46" height="5" fill="#111111"/><path d="M62,50 H108" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="2 3"/><rect x="112" y="46" width="8" height="5" fill="#111111"/><rect x="12" y="64" width="30" height="5" fill="#111111"/><path d="M46,68 H108" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="2 3"/><rect x="112" y="64" width="8" height="5" fill="#111111"/><rect x="12" y="82" width="64" height="5" fill="#111111"/><path d="M80,86 H108" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="2 3"/><rect x="112" y="82" width="8" height="5" fill="#111111"/><rect x="12" y="100" width="38" height="5" fill="#111111"/><path d="M54,104 H108" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="2 3"/><rect x="112" y="100" width="8" height="5" fill="#111111"/><rect x="12" y="118" width="54" height="5" fill="#111111"/><path d="M70,122 H108" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="2 3"/><rect x="112" y="118" width="8" height="5" fill="#111111"/><rect x="12" y="136" width="34" height="5" fill="#111111"/><path d="M50,140 H108" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="2 3"/><rect x="112" y="136" width="8" height="5" fill="#111111"/></g>
+  <g transform="translate(484,124) scale(0.8)"><rect width="132" height="186" rx="3" fill="#ffffff"/><rect x="12" y="14" width="108" height="5" fill="#5c1a66"/><rect x="12" y="30" width="34" height="5" fill="#9a9a9a"/><rect x="12" y="44" width="78" height="15" fill="#111111"/><rect x="12" y="66" width="96" height="5" fill="#9a9a9a"/><rect x="12" y="150" width="108" height="1.5" fill="#111111"/><rect x="12" y="158" width="20" height="4" fill="#9a9a9a"/><rect x="12" y="166" width="14" height="5" fill="#111111"/><rect x="40" y="158" width="20" height="4" fill="#9a9a9a"/><rect x="40" y="166" width="14" height="5" fill="#111111"/><rect x="68" y="158" width="20" height="4" fill="#9a9a9a"/><rect x="68" y="166" width="14" height="5" fill="#111111"/><rect x="96" y="158" width="20" height="4" fill="#9a9a9a"/><rect x="96" y="166" width="14" height="5" fill="#111111"/></g>
+  <text x="633" y="308" class="s c" fill="#ffffff" text-anchor="middle">You get a PDF, ready to send</text>
+</svg>

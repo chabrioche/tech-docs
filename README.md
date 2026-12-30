@@ -13,6 +13,12 @@ Ask your agent for a datasheet, a specification, a technical note, an article, a
 
 It writes the document in Markdown, and the skill makes a PDF ready to send or to print: a cover page, a table
 of contents, numbered sections, figures, tables and equations, with the brand of your company if you have one.
+
+<p align="center"><img alt="On the left, a Markdown file: what you write. In the middle, your agent with Tech Docs. On the right, the pages of the PDF: a cover page, a table of contents and a page with a table" src="docs/images/how-it-works.svg" width="800"></p>
+
+A Markdown file with what you want to say is all that the document needs. Your agent does the rest with the
+skill: it chooses the template, lays out the pages, puts your brand on them and makes the PDF.
+
 Each document comes in its own folder, with the PDF at its root and its sources in `src`:
 
 ```text

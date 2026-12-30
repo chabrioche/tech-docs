@@ -6,7 +6,7 @@ A specification, a design document or a requirement document that a team reviews
 
 ## Header
 
-Give `number`, `revision`, `date`, `status` and `author`: they make the title block of the first page. `author` is the team that owns the document.
+Give `number`, `revision`, `date`, `status` and `author`: they make the title block of the first page. `author` is the team that owns the document. Leave out a key that the user did not give: do not invent it.
 
 ## Structure
 

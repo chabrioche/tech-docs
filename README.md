@@ -177,7 +177,7 @@ The details of each setting are in [settings.md](skills/tech-docs/references/set
 ### The contents and the pages
 
 A long document gets a table of contents on its own page, with the page of each title, and each line is a link.
-Each section starts on a new page, so the document has air. Two settings, `contents` and `new_page`, turn this
+Each section starts on a new page when the sections are long, so the document has air, and a short document has no page that is almost empty. Two settings, `contents` and `new_page`, turn this
 on or off in any template.
 
 <table>

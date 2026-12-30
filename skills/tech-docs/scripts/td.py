@@ -13,6 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # the tool writes nothing in the folder of the skill
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tdlib import brand as br, browser, build, md, meta  # noqa: E402
 
@@ -29,7 +30,7 @@ def cmd_new(a):
     out = folder / "src" / (folder.name + ".md")
     out.parent.mkdir(parents=True)
     out.write_text((build.ASSETS / f"example-{a.template}.md").read_text(encoding="utf-8"), encoding="utf-8")
-    print(f"wrote {out}: the example of a {a.template}")
+    print(f"wrote {out}: the example of the template `{a.template}`")
     print(f"next: replace its text with yours and keep its structure, then run `td.py pdf {folder}`")
     print(f"the PDF will be {folder / (folder.name + '.pdf')}. Figures go in {out.parent}, next to the Markdown file")
     return 0

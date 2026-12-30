@@ -27,7 +27,7 @@ footer_right: {page} / {pages}
 | `color` | `#rrggbb` | The accent colour: the rules, the bands of the titles, the head of the tables. The default is black |
 | `font_title` | A file or a name | The font of the titles and subtitles, cover page included |
 | `font_text` | A file or a name | The font of the text |
-| `text_size` | 8 to 12 | The size of the text, in points |
+| `text_size` | 8 to 12 | The size of the text, in points. The default is 9.5 to 10.5, by the template: `11` is a bit larger, `9` a bit smaller |
 | `justify` | `yes` or `no` | Lines of the same width, or lines that end where the words end |
 | `paper` | `A4` or `Letter` | The size of the page. The default is `A4` |
 | `margin` | 10 to 30 | The left and right margins of the page, in mm. The default is 18 |
@@ -37,7 +37,7 @@ footer_right: {page} / {pages}
 | `numbering` | `yes` or `no` | The numbers in front of the section titles |
 | `contents` | `yes`, `short` or `no` | `yes`: a table of contents on its own page, after the cover page, with the page of each title. Each line is a link. `short`: a small list on the first page. `yes` by default in `spec`, `manual` and `report` |
 | `contents_depth` | 1 to 5 | How many levels of titles the table of contents shows. The default is 2: sections and subsections |
-| `new_page` | `yes` or `no` | Each section with a `##` title starts on a new page, to give the document air. `yes` by default in `datasheet`, `spec`, `manual` and `report` |
+| `new_page` | `yes` or `no` | Each section with a `##` title starts on a new page, to give the document air. With no value, the tool chooses: a new page in `datasheet`, `spec`, `manual` and `report` when the sections are long, and no new page when they are short, so that a short document has no page that is almost empty |
 | `tables` | `grid`, `lines`, `plain` | All the lines of the table, only the horizontal lines, or only a line under the head |
 | `header_left`, `header_right` | Text | The top of each page |
 | `footer_left`, `footer_right` | Text | The bottom of each page |

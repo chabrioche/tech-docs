@@ -6,7 +6,8 @@ A user guide, an installation guide or a procedure: steps that somebody follows 
 
 ## Header
 
-`title` is the name of the product and `subtitle` is the kind of guide. Give `number`, `revision` and `date`.
+`title` is the name of the product and `subtitle` is the kind of guide. Give `number`, `revision` and `date` when you know them.
+The cover page says "User guide". For another kind of guide, add a `type` line, such as `type: Installation guide`.
 
 ## Structure
 

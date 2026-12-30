@@ -99,7 +99,20 @@ def check(doc, source, brand_problems=(), keep_example=False):
             same = [b[1] for b in doc.blocks if b[0] == "p" and b[2] in old]
             for line in same[:3]:
                 add("error", line, "this paragraph is still the text of the example: write your own")
+            if len(same) > 3:
+                add("error", same[3], f"{len(same) - 3} more paragraph(s) are still the text of the example, the next one is here")
     return sorted(problems, key=lambda p: (p[0] != "error", p[1]))
+
+
+def long_sections(doc):
+    """True when the sections are long enough to start each one on a new page: a third of a page on average."""
+    sizes = []
+    for block in doc.blocks:
+        if block[0] == "h" and block[2][0] == 2:
+            sizes.append(0)
+        elif sizes:
+            sizes[-1] += 14 if block[0] == "fig" else 2 + len(str(block[2])) // 90
+    return bool(sizes) and sum(sizes) / len(sizes) >= 12
 
 
 def cssq(text):
@@ -186,7 +199,7 @@ def page(doc, source, brand, pages=None):
                 out.append(f'<figure><img alt="" src="{br.data_uri(file)}"{style}>{cap}</figure>')
             elif kind_ == "table":
                 cap, head, body = data
-                count["tab"] += 1
+                count["tab"] += 1 if cap else 0  # a table with no caption has no number
                 c = f"<p><strong>{w['table']} {count['tab']}.</strong> {il(cap)}</p>" if cap else ""
                 rows = "".join("<tr>" + "".join(f"<td{verdict(x)}>{il(x)}</td>" for x in r) + "</tr>" for r in body)
                 out.append(f'<div class="tab">{c}<table><thead><tr>' + "".join(f"<th>{il(x)}</th>" for x in head)
@@ -254,7 +267,7 @@ def page(doc, source, brand, pages=None):
     if "justify" in brand:
         how = "justify; hyphens: auto" if brand["justify"] == "yes" else "left; hyphens: manual"
         extra += f"body p, body li {{ text-align: {how}; }}\n"
-    if (brand.get("new_page") or ("yes" if t.get("new_page") else "no")) == "yes":
+    if (brand.get("new_page") or ("yes" if t.get("new_page") and long_sections(doc) else "no")) == "yes":
         extra += "h2 { break-before: page; margin-top: 0; }\n"
     if "tables" in brand:
         extra += TABLES[brand["tables"]] + "\n"

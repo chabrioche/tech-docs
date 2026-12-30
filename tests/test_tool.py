@@ -168,7 +168,10 @@ class Pages(unittest.TestCase):
         manual = self.page("manual", {})
         self.assertIn('<section class="contents">', manual)
         self.assertIn('<a href="#s4"><span>4. Troubleshooting</span><i></i><b></b></a>', manual)
-        self.assertIn("h2 { break-before: page;", manual)
+        self.assertNotIn("h2 { break-before: page;", manual, "short sections: no page that is almost empty")
+        self.assertIn("h2 { break-before: page;", self.page("manual", {"new_page": "yes"}))
+        long = md.read((ROOT / "examples" / "manual" / "src" / "manual.md").read_text(encoding="utf-8"))
+        self.assertTrue(build.long_sections(long), "long sections: each one starts on a new page")
         self.assertIn('<h2 id="s4">4. Troubleshooting</h2>', manual)
         note = self.page("note", {})
         self.assertNotIn('class="contents"', note)
@@ -327,7 +330,8 @@ class Pdf(unittest.TestCase):
             self.assertEqual(run("pdf", ASSETS / "example-manual.md", "-o", out, "--no-brand")[0], 0)
             pages = browser.pages(out)
             self.assertEqual(sorted(pages), ["s1", "s2", "s3", "s4"])
-            self.assertEqual(pages["s1"], 4, "after the cover page, the contents and the first page")
+            self.assertEqual(pages["s1"], 3, "after the cover page and the contents")
+            self.assertEqual(pages["s4"], 4, "the sections are short: they follow each other")
             self.assertEqual(browser.pages(Path(tmp) / "nothing.pdf"), {})
 
     def test_the_pdf_has_its_metadata_and_status_follows_the_sources(self):

@@ -194,6 +194,17 @@ class Pages(unittest.TestCase):
         self.assertIn('<td class="pass">Pass</td>', self.page("report", {}))
         self.assertIn("<span>Tested by</span>", self.page("report", {}))
 
+    def test_a_plan_has_cells_to_fill_in_and_its_own_words(self):
+        plan = self.page("plan", {})
+        self.assertIn("<td></td>", plan)
+        self.assertIn('<h3 id="s4_1">4.1 TC-01 Start time</h3>', plan)
+        self.assertIn("<span>Prepared by</span>", plan)
+        incident = self.page("incident", {})
+        self.assertIn("<span>Incident</span>", incident)
+        self.assertNotIn('class="contents"', incident)
+        for name in ("integration", "interface", "design"):
+            self.assertIn('<section class="contents">', self.page(name, {}))
+
     def test_a_figure_of_the_user_gets_its_number(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "a.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="50"/>')

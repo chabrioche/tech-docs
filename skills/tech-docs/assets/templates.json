@@ -16,7 +16,7 @@
     "new_page": true
   },
   "spec": {
-    "for": "A specification or a design document",
+    "for": "A specification or a requirement document",
     "type": {
       "en": "Specification",
       "fr": "Spécification"
@@ -147,5 +147,134 @@
         "fr": "Publié par"
       }
     }
+  },
+  "integration": {
+    "for": "An integration manual, to put a module, a board or a library in a system",
+    "type": {
+      "en": "Integration manual",
+      "fr": "Manuel d'intégration"
+    },
+    "cover": "band",
+    "numbered": true,
+    "toc": true,
+    "meta": [
+      "number",
+      "revision",
+      "date",
+      "status"
+    ],
+    "front": [
+      "Scope",
+      "Before you start"
+    ],
+    "sections": 2,
+    "new_page": true
+  },
+  "interface": {
+    "for": "An interface control document between two systems or two teams",
+    "type": {
+      "en": "Interface control document",
+      "fr": "Document de contrôle d'interface"
+    },
+    "cover": "classic",
+    "numbered": true,
+    "toc": true,
+    "meta": [
+      "number",
+      "revision",
+      "date",
+      "status",
+      "author"
+    ],
+    "front": [
+      "Purpose",
+      "Parties",
+      "Revision history"
+    ],
+    "sections": 2,
+    "new_page": true
+  },
+  "plan": {
+    "for": "A test plan or a test procedure, with test cases to fill in",
+    "type": {
+      "en": "Test plan",
+      "fr": "Plan d'essai"
+    },
+    "cover": "classic",
+    "numbered": true,
+    "toc": true,
+    "meta": [
+      "number",
+      "revision",
+      "date",
+      "status",
+      "author"
+    ],
+    "front": [
+      "Purpose",
+      "Pass criteria"
+    ],
+    "sections": 2,
+    "words": {
+      "author": {
+        "en": "Prepared by",
+        "fr": "Préparé par"
+      }
+    },
+    "new_page": true
+  },
+  "incident": {
+    "for": "An incident report or a root cause analysis, after a failure",
+    "type": {
+      "en": "Incident report",
+      "fr": "Rapport d'incident"
+    },
+    "cover": "classic",
+    "numbered": true,
+    "meta": [
+      "number",
+      "date",
+      "status",
+      "author"
+    ],
+    "front": [
+      "Summary",
+      "Impact"
+    ],
+    "sections": 2,
+    "words": {
+      "number": {
+        "en": "Incident",
+        "fr": "Incident"
+      },
+      "author": {
+        "en": "Written by",
+        "fr": "Rédigé par"
+      }
+    }
+  },
+  "design": {
+    "for": "A design document, with the architecture, the choices and their reasons",
+    "type": {
+      "en": "Design document",
+      "fr": "Dossier de conception"
+    },
+    "cover": "bottom",
+    "numbered": true,
+    "toc": true,
+    "meta": [
+      "number",
+      "revision",
+      "date",
+      "status",
+      "author"
+    ],
+    "front": [
+      "Context",
+      "Goals",
+      "Revision history"
+    ],
+    "sections": 2,
+    "new_page": true
   }
 }

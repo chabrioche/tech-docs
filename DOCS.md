@@ -1,6 +1,6 @@
 ## Technical documents as PDF
 
-When the user asks for a technical document as a PDF, or for a document to send or to print (a datasheet, a specification, a design document, a technical note, a report, a release note, a lesson), do these steps:
+When the user asks for a technical document as a PDF, or for a document to send or to print (a datasheet, a specification, a design document, an interface document, an integration manual, a technical note, a test plan, a report, an incident report, a release note, a lesson), do these steps:
 
 1. Load the `tech-docs` skill before you write.
 2. Write the document in Markdown from the example of its template, then make the PDF with the tool of the skill.

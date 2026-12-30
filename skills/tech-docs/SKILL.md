@@ -1,6 +1,6 @@
 ---
 name: tech-docs
-description: Turns a technical document written in Markdown into a clean PDF with a cover page, from a template. Use it every time the user asks for a technical document as a PDF, or for a document to send or to print, such as a datasheet, a specification, a design document, a technical note, a user guide, a test report, a release note, a lesson or an article. Use it also to put the logo, the colour and the fonts of a company on such a document. Use it instead of HTML, LaTeX or a Word file written from an empty file. Not for a README or a page that stays in Markdown, not for slides, and not for a diagram alone, which is the job of the tech-schematics skill.
+description: Turns a technical document written in Markdown into a clean PDF with a cover page, from a template. Use it every time the user asks for a technical document as a PDF, or for a document to send or to print, such as a datasheet, a specification, a design document, an interface control document, an integration manual, a technical note, a user guide, a test plan, a test report, an incident report, a release note, a lesson or an article. Use it also to put the logo, the colour and the fonts of a company on such a document. Use it instead of HTML, LaTeX or a Word file written from an empty file. Not for a README or a page that stays in Markdown, not for slides, and not for a diagram alone, which is the job of the tech-schematics skill.
 ---
 
 # Tech docs
@@ -20,15 +20,19 @@ Edge on the machine to write the PDF. It installs nothing. Below, `td.py` means
 | The user wants | Template | Read | Cover page |
 | --- | --- | --- | --- |
 | The datasheet of a part, a module or a product | `datasheet` | [template-datasheet.md](references/template-datasheet.md) | `band` |
-| A specification or a design document, with its revisions | `spec` | [template-spec.md](references/template-spec.md) | `classic` |
+| A specification or a requirement document, with its revisions | `spec` | [template-spec.md](references/template-spec.md) | `classic` |
 | A technical note, a proposal or a decision to review | `note` | [template-note.md](references/template-note.md) | `bottom` |
 | A lesson, a scientific report, a sheet of mathematics or physics | `article` | [template-article.md](references/template-article.md) | `centered` |
 | A user guide or an installation guide, with steps to follow | `manual` | [template-manual.md](references/template-manual.md) | `bottom` |
 | A test report or a measurement report, with a result | `report` | [template-report.md](references/template-report.md) | `classic` |
 | A release note or a change log of a version | `release` | [template-release.md](references/template-release.md) | `band` |
+| An integration manual, to put a module, a board or a library in a system | `integration` | [template-integration.md](references/template-integration.md) | `band` |
+| An interface control document: signals, frames and registers between two sides | `interface` | [template-interface.md](references/template-interface.md) | `classic` |
+| A test plan or a test procedure, with test cases to fill in | `plan` | [template-plan.md](references/template-plan.md) | `classic` |
+| An incident report, a post-mortem or a root cause analysis | `incident` | [template-incident.md](references/template-incident.md) | `classic` |
+| A design document: the architecture, the options compared and the reasons | `design` | [template-design.md](references/template-design.md) | `bottom` |
 
-Read the reference of the template before you write. If no template fits, take `note` for a short document and
-`spec` for a long one.
+Read the reference of the template before you write. If no template fits, take `note` for a short document and `spec` for a long one.
 
 ## 2. Make the folder of the document
 
@@ -36,8 +40,7 @@ Read the reference of the template before you write. If no template fits, take `
 td.py new datasheet docs/th12
 ```
 
-The folder is a path from the folder where you run the command. Each document has its own folder, with the name of the document. The PDF is at its root, and everything that
-makes it is in `src`:
+The folder is a path from the folder where you run the command. Each document has its own folder, with the name of the document. The PDF is at its root, and everything that makes it is in `src`:
 
 ```text
 docs/th12/
@@ -55,7 +58,7 @@ The file starts with a header between two `---` lines. One `key: value` per line
 
 | Key | What it is | Needed |
 | --- | --- | --- |
-| `template` | `datasheet`, `spec`, `note`, `article`, `manual`, `report` or `release` | Yes |
+| `template` | The name of a template of step 1, such as `datasheet` | Yes |
 | `title` | The name of the document, in large letters on the cover page | Yes |
 | `subtitle` | One line under the title | No |
 | `number` | The reference of the document, such as `TH-12` or `DN-031` | No |

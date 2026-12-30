@@ -162,9 +162,9 @@ def cmd_status(a):
 
 def cmd_templates(a):
     for name, t in build.templates().items():
-        print(f"{name:<10} {t['for']}. Cover: {t['cover']}. Start: td.py new {name} FOLDER")
-    print("covers     " + ", ".join(build.COVERS) + ", none. Choose with the `cover` key of the header")
-    print("settings   " + ", ".join(br.KEYS) + ". In brand.json for every document, or in the header for one")
+        print(f"{name:<11} {t['for']}. Cover: {t['cover']}. Start: td.py new {name} FOLDER")
+    print("covers      " + ", ".join(build.COVERS) + ", none. Choose with the `cover` key of the header")
+    print("settings    " + ", ".join(br.KEYS) + ". In brand.json for every document, or in the header for one")
     return 0
 
 

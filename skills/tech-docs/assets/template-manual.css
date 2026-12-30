@@ -1,0 +1,14 @@
+/* A manual: large steps, notes that stand out, a table of contents on the first page. */
+html { font-size: 10.5pt; line-height: 1.45; }
+.mast .short { font-size: 15pt; }
+h1 { font-size: 20pt; margin: 5mm 0 2mm; }
+p.sub { font-size: 12pt; margin: 0 0 6mm; color: #555555; }
+.front { columns: 2; column-gap: 9mm; }
+.front .blk { break-inside: avoid; }
+.toc { border-top: 0.5pt solid #111111; border-bottom: 0.5pt solid #111111; padding: 2.5mm 0 1.5mm; margin-bottom: 4mm; }
+h2 { font-size: 14pt; border-bottom: 1.5pt solid {{acc}}; padding-bottom: 1mm; margin-top: 8mm; }
+ol { padding-left: 7mm; }
+ol > li { margin-bottom: 1.6mm; padding-left: 1mm; }
+ol > li::marker { font-weight: 700; }
+.note { background: {{tint}}; border-left: 3pt solid {{acc}}; padding: 2.5mm 4mm; margin: 3mm 0 4mm; }
+table, figcaption, .tab p { font-size: 9pt; }

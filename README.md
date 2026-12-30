@@ -37,10 +37,14 @@ Each template has a complete example. Click one to open its PDF.
 
 <table>
   <tr>
-    <td align="center" width="25%"><a href="examples/no-brand/datasheet.pdf"><img alt="The first page of the example of a datasheet" src="examples/previews/no-brand-datasheet-page.png" width="100%"></a><br><b>Datasheet</b><br><sub>A part, a module or a product</sub></td>
-    <td align="center" width="25%"><a href="examples/no-brand/spec.pdf"><img alt="The first page of the example of a spec" src="examples/previews/no-brand-spec-page.png" width="100%"></a><br><b>Specification</b><br><sub>A design that a team reviews and keeps</sub></td>
-    <td align="center" width="25%"><a href="examples/no-brand/note.pdf"><img alt="The first page of the example of a note" src="examples/previews/no-brand-note-page.png" width="100%"></a><br><b>Technical note</b><br><sub>A proposal or a decision to review</sub></td>
-    <td align="center" width="25%"><a href="examples/no-brand/article.pdf"><img alt="The first page of the example of a article" src="examples/previews/no-brand-article-page.png" width="100%"></a><br><b>Article</b><br><sub>A lesson or a scientific report</sub></td>
+    <td align="center" width="33%"><a href="examples/datasheet/datasheet.pdf"><img alt="The first page of the example of a datasheet" src="examples/datasheet/src/preview-page.png" width="100%"></a><br><b>Datasheet</b><br><sub>A part, a module or a product</sub></td>
+    <td align="center" width="33%"><a href="examples/spec/spec.pdf"><img alt="The first page of the example of a specification" src="examples/spec/src/preview-page.png" width="100%"></a><br><b>Specification</b><br><sub>A design that a team reviews and keeps</sub></td>
+    <td align="center" width="33%"><a href="examples/note/note.pdf"><img alt="The first page of the example of a technical note" src="examples/note/src/preview-page.png" width="100%"></a><br><b>Technical note</b><br><sub>A proposal or a decision to review</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="examples/article/article.pdf"><img alt="The first page of the example of a article" src="examples/article/src/preview-page.png" width="100%"></a><br><b>Article</b><br><sub>A lesson or a scientific report</sub></td>
+    <td align="center" width="33%"><a href="examples/manual/manual.pdf"><img alt="The first page of the example of a user guide" src="examples/manual/src/preview-page.png" width="100%"></a><br><b>User guide</b><br><sub>How to install or use a product</sub></td>
+    <td align="center" width="33%"><a href="examples/report/report.pdf"><img alt="The first page of the example of a test report" src="examples/report/src/preview-page.png" width="100%"></a><br><b>Test report</b><br><sub>What was measured, and the result</sub></td>
   </tr>
 </table>
 
@@ -50,10 +54,10 @@ Every document starts with a sober cover page. Each template has its own, and on
 
 <table>
   <tr>
-    <td align="center" width="25%"><a href="examples/tramontane/datasheet.pdf"><img alt="The cover page band, with a brand" src="examples/previews/tramontane-datasheet-cover.png" width="100%"></a><br><b><code>band</code></b><br><sub>A thick rule and a very large title</sub></td>
-    <td align="center" width="25%"><a href="examples/tramontane/spec.pdf"><img alt="The cover page classic, with a brand" src="examples/previews/tramontane-spec-cover.png" width="100%"></a><br><b><code>classic</code></b><br><sub>The title, a rule, the fields</sub></td>
-    <td align="center" width="25%"><a href="examples/tramontane/note.pdf"><img alt="The cover page bottom, with a brand" src="examples/previews/tramontane-note-cover.png" width="100%"></a><br><b><code>bottom</code></b><br><sub>The title at the bottom of the page</sub></td>
-    <td align="center" width="25%"><a href="examples/tramontane/article.pdf"><img alt="The cover page centered, with a brand" src="examples/previews/tramontane-article-cover.png" width="100%"></a><br><b><code>centered</code></b><br><sub>In the middle, with serifs</sub></td>
+    <td align="center" width="25%"><a href="examples/datasheet/datasheet-tramontane.pdf"><img alt="The cover page band, with a brand" src="examples/datasheet/src/preview-cover-tramontane.png" width="100%"></a><br><b><code>band</code></b><br><sub>A thick rule and a very large title</sub></td>
+    <td align="center" width="25%"><a href="examples/spec/spec-tramontane.pdf"><img alt="The cover page classic, with a brand" src="examples/spec/src/preview-cover-tramontane.png" width="100%"></a><br><b><code>classic</code></b><br><sub>The title, a rule, the fields</sub></td>
+    <td align="center" width="25%"><a href="examples/note/note-tramontane.pdf"><img alt="The cover page bottom, with a brand" src="examples/note/src/preview-cover-tramontane.png" width="100%"></a><br><b><code>bottom</code></b><br><sub>The title at the bottom of the page</sub></td>
+    <td align="center" width="25%"><a href="examples/article/article-tramontane.pdf"><img alt="The cover page centered, with a brand" src="examples/article/src/preview-cover-tramontane.png" width="100%"></a><br><b><code>centered</code></b><br><sub>In the middle, with serifs</sub></td>
   </tr>
 </table>
 
@@ -63,10 +67,10 @@ The same datasheet, without a brand and with the brand of a fictional company, T
 
 <table>
   <tr>
-    <td align="center" width="25%"><a href="examples/no-brand/datasheet.pdf"><img alt="A cover page without a brand" src="examples/previews/no-brand-datasheet-cover.png" width="100%"></a><br><b>No brand</b><br><sub>Black, white and gray</sub></td>
-    <td align="center" width="25%"><a href="examples/no-brand/datasheet.pdf"><img alt="A page without a brand" src="examples/previews/no-brand-datasheet-page.png" width="100%"></a><br><b>No brand</b><br><sub>The same text</sub></td>
-    <td align="center" width="25%"><a href="examples/tramontane/datasheet.pdf"><img alt="A cover page with the brand Tramontane" src="examples/previews/tramontane-datasheet-cover.png" width="100%"></a><br><b>With <code>brand.json</code></b><br><sub>The logo and the legal line</sub></td>
-    <td align="center" width="25%"><a href="examples/tramontane/datasheet.pdf"><img alt="A page with the brand Tramontane" src="examples/previews/tramontane-datasheet-page.png" width="100%"></a><br><b>With <code>brand.json</code></b><br><sub>One colour and the font of the titles</sub></td>
+    <td align="center" width="25%"><a href="examples/datasheet/datasheet.pdf"><img alt="A cover page without a brand" src="examples/datasheet/src/preview-cover.png" width="100%"></a><br><b>No brand</b><br><sub>Black, white and gray</sub></td>
+    <td align="center" width="25%"><a href="examples/datasheet/datasheet.pdf"><img alt="A page without a brand" src="examples/datasheet/src/preview-page.png" width="100%"></a><br><b>No brand</b><br><sub>The same text</sub></td>
+    <td align="center" width="25%"><a href="examples/datasheet/datasheet-tramontane.pdf"><img alt="A cover page with the brand Tramontane" src="examples/datasheet/src/preview-cover-tramontane.png" width="100%"></a><br><b>With <code>brand.json</code></b><br><sub>The logo and the legal line</sub></td>
+    <td align="center" width="25%"><a href="examples/datasheet/datasheet-tramontane.pdf"><img alt="A page with the brand Tramontane" src="examples/datasheet/src/preview-page-tramontane.png" width="100%"></a><br><b>With <code>brand.json</code></b><br><sub>One colour and the font of the titles</sub></td>
   </tr>
 </table>
 

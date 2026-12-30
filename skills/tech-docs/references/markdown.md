@@ -24,6 +24,7 @@ The file starts with `---`, then one `key: value` per line, then `---`. The keys
 | `$ ... $` in a sentence | Mathematics in the text |
 | ```` ``` ```` before and after lines | A block of code |
 | `> text` | A note in a box |
+| `Pass` or `Fail` alone in a cell of a table | A result that stands out |
 | `---` alone on its line, in the text | A new page |
 
 ## What is not read

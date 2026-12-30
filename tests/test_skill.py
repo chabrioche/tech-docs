@@ -101,5 +101,29 @@ class Templates(unittest.TestCase):
         self.assertTrue((katex / "LICENSE").is_file())
 
 
+class Examples(unittest.TestCase):
+    """examples/<template>/ has its PDF files at the root, and everything else in src/."""
+
+    def test_each_template_has_its_example_folder(self):
+        brand = next((ROOT / "examples").glob("*/brand.json")).parent.name
+        for name in TEMPLATES:
+            with self.subTest(template=name):
+                folder = ROOT / "examples" / name
+                self.assertEqual(sorted(f.name for f in folder.iterdir()), sorted([f"{name}.pdf", f"{name}-{brand}.pdf", "src"]))
+                source = (folder / "src" / f"{name}.md").read_text(encoding="utf-8")
+                self.assertEqual(source, (ASSETS / f"example-{name}.md").read_text(encoding="utf-8"),
+                                 "the source is a copy of the example of the skill")
+                for file in re.findall(r"(?m)^!\[.*\]\((.+?)\)$", source):
+                    self.assertTrue((folder / "src" / file).is_file(), file)
+
+    def test_the_readme_files_show_files_that_exist(self):
+        for readme in (ROOT / "README.md", ROOT / "examples" / "README.md"):
+            text = readme.read_text(encoding="utf-8")
+            for link in re.findall(r'(?:src|href)="([^"]+)"', text) + re.findall(r"\]\(([^)]+)\)", text):
+                if not link.startswith(("http", "#")):
+                    with self.subTest(link=link):
+                        self.assertTrue((readme.parent / link).exists(), link)
+
+
 if __name__ == "__main__":
     unittest.main()

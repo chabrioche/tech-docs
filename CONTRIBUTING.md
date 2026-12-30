@@ -40,7 +40,8 @@ skills/tech-docs/              # The skill: this folder alone is enough for an a
   scripts/
     td.py                      # The tool: new, pdf, brand, templates
     tdlib/                     # Its code: the Markdown reader, the checks, the page, the brand, the browser
-examples/                      # The PDF of each example, without a brand and with a fictional brand
+examples/<template>/           # The PDF of each example at the root, without and with a brand; the rest in src/
+examples/tramontane/           # The brand of a fictional company: brand.json, a logo, a font
 plugin.json                    # The plugin, in the Agent Plugins format: Codex, Cursor, Copilot, Mistral Vibe
 .claude-plugin/                # The plugin and its marketplace for Claude Code
 .agents/plugins/               # The marketplace for Codex

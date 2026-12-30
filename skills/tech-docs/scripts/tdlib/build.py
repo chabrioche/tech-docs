@@ -13,8 +13,10 @@ COVERS = ("band", "bottom", "centered", "classic")
 PAPER = {"a4": ("A4", "210mm", "297mm"), "letter": ("Letter", "215.9mm", "279.4mm")}
 WORDS = {
     "en": {"figure": "Figure", "table": "Table", "page": '"Page " counter(page) " of " counter(pages)',
+           "contents": "Contents", "pass": ("pass", "passed", "ok"), "fail": ("fail", "failed"),
            "revision": "Revision", "number": "Document", "date": "Date", "status": "Status", "author": "From", "to": "To"},
     "fr": {"figure": "Figure", "table": "Tableau", "page": '"Page " counter(page) " sur " counter(pages)',
+           "contents": "Sommaire", "pass": ("conforme", "réussi", "ok", "pass"), "fail": ("non conforme", "échec", "fail"),
            "revision": "Révision", "number": "Référence", "date": "Date", "status": "Statut", "author": "De", "to": "À"},
 }
 SANS = "Helvetica, Arial, 'Liberation Sans', sans-serif"
@@ -96,6 +98,13 @@ def page(doc, source, brand):
     count = {"h2": 0, "h3": 0, "fig": 0, "tab": 0, "eq": 0}
     first = next((i for i, b in enumerate(doc.blocks) if b[0] == "h"), len(doc.blocks))
 
+    def verdict(cell):
+        """A cell that says only Pass or Fail gets its class, so that the result stands out."""
+        word = cell.strip().lower()
+        return ' class="pass"' if word in w["pass"] else ' class="fail"' if word in w["fail"] else ""
+
+    toc = []
+
     def render(blocks, front=False):
         out = []
         open_blk = False
@@ -119,6 +128,8 @@ def page(doc, source, brand):
                     num = f"{count['h2']}.{count['h3']} "
                 if not t["numbered"] or re.match(r"\d", text):
                     num = ""
+                if level == 2:
+                    toc.append(f"{num}{il(text)}")
                 out.append(f"<h{level}>{num}{il(text)}</h{level}>")
             elif kind_ == "list":
                 out.append(_list(data, il))
@@ -145,7 +156,7 @@ def page(doc, source, brand):
                 cap, head, body = data
                 count["tab"] += 1
                 c = f"<p><strong>{w['table']} {count['tab']}.</strong> {il(cap)}</p>" if cap else ""
-                rows = "".join("<tr>" + "".join(f"<td>{il(x)}</td>" for x in r) + "</tr>" for r in body)
+                rows = "".join("<tr>" + "".join(f"<td{verdict(x)}>{il(x)}</td>" for x in r) + "</tr>" for r in body)
                 out.append(f'<div class="tab">{c}<table><thead><tr>' + "".join(f"<th>{il(x)}</th>" for x in head)
                            + f"</tr></thead><tbody>{rows}</tbody></table></div>")
             elif kind_ == "note":
@@ -168,6 +179,9 @@ def page(doc, source, brand):
     rows = "".join(f"<div><span>{e(w[k])}</span><b>{il(meta[k])}</b></div>" for k in t["meta"] if meta.get(k))
     ctl = f'<div class="ctl">{rows}</div>' if rows else ""
     front = f'<div class="front">{front}</div>' if front else ""
+    if t.get("toc") and toc:
+        front += (f'<div class="toc"><p class="lab">{e(w["contents"])}</p><ul>'
+                  + "".join(f"<li>{x}</li>" for x in toc) + "</ul></div>")
     # The cover page.
     cover = meta.get("cover") or t["cover"]
     name = brand.get("name", "")

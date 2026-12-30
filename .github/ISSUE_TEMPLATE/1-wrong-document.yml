@@ -16,6 +16,8 @@ body:
         - spec
         - note
         - article
+        - manual
+        - report
         - The cover page or the brand
         - Another part of the skill
     validations:

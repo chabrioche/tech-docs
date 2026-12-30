@@ -9,8 +9,8 @@ Each template has its cover page. Change it with the `cover` key of the header.
 | `cover` | What it looks like | Default of |
 | --- | --- | --- |
 | `band` | A thick rule at the top, a very large title, the fields at the bottom of the page | `datasheet` |
-| `classic` | The title on the left at one third of the page, a rule, the fields under it | `spec` |
-| `bottom` | The title at the bottom of the page under a rule, a lot of white above | `note` |
+| `classic` | The title on the left at one third of the page, a rule, the fields under it | `spec`, `report` |
+| `bottom` | The title at the bottom of the page under a rule, a lot of white above | `note`, `manual` |
 | `centered` | Everything in the middle, with serifs, as on an article or a report | `article` |
 | `none` | No cover page | |
 

@@ -15,9 +15,6 @@ of contents, numbered sections, figures, tables and equations, with the brand of
 A Markdown file with what you want to say is all that the document needs. Your agent does the rest with the
 skill: it chooses the template, lays out the pages, puts your brand on them and makes the PDF.
 
-> [!NOTE]
-> Feel free to copy the skill and customize all the template for your personal branding.
-
 Each document comes in its own folder, with the PDF at its root and its sources in `src`:
 
 ```text
@@ -28,6 +25,9 @@ docs/th12/
     pinout.svg      its figures
     brand/          a copy of your brand, made by the tool
 ```
+
+> [!NOTE]
+> Feel free to copy the skill and customize all the template for your personal branding.
 
 ## What it does
 

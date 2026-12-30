@@ -85,6 +85,46 @@ The same datasheet, without a brand and with the brand of a fictional company, T
 }
 ```
 
+### The settings
+
+The same specification as above, with settings in its header only: another type, another cover page, a colour,
+a font, light tables, no numbers on the titles, a watermark, and its own page headers and footers.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="examples/custom/custom.pdf"><img alt="The cover page of the customised document" src="examples/custom/src/preview-cover.png" width="100%"></a><br><b>The cover page</b><br><sub><code>cover</code>, <code>type</code>, <code>color</code>, <code>font_title</code></sub></td>
+    <td align="center" width="33%"><a href="examples/custom/custom.pdf"><img alt="The first page of the customised document" src="examples/custom/src/preview-page.png" width="100%"></a><br><b>The first page</b><br><sub><code>contents</code>, <code>tables</code>, <code>numbering</code>, <code>watermark</code></sub></td>
+    <td align="center" width="33%"><a href="examples/custom/custom.pdf"><img alt="A page of the customised document" src="examples/custom/src/preview-page-3.png" width="100%"></a><br><b>Each page</b><br><sub><code>header_left</code>, <code>footer_right</code>, <code>margin</code>, <code>text_size</code></sub></td>
+  </tr>
+</table>
+
+```text
+---
+template: spec
+title: A thermostat with hysteresis for a greenhouse roof window
+name: Boreal Labs
+type: Design file
+cover: centered
+color: #0f766e
+font_title: ../../tramontane/SpaceGrotesk.ttf
+text_size: 10.5
+margin: 24
+justify: no
+numbering: no
+contents: yes
+tables: lines
+watermark: Draft
+confidentiality: For review
+header_left: {name}
+header_right: {number} · {status}
+footer_left: {title}
+footer_right: {page} / {pages}
+---
+```
+
+The list of the settings is in [settings.md](skills/tech-docs/references/settings.md). A setting in `brand.json`
+works for every document of a folder, and a setting in the header works for one document.
+
 ### The figures
 
 The figures of the examples come from [Tech Schematics](https://github.com/chabrioche/tech-schematics), a skill

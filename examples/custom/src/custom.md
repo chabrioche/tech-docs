@@ -1,0 +1,83 @@
+---
+template: spec
+title: A thermostat with hysteresis for a greenhouse roof window
+number: GH-FW-012
+revision: 1.2
+date: 2026-11-12
+status: Approved
+author: Firmware team
+name: Boreal Labs
+type: Design file
+cover: centered
+color: #0f766e
+font_title: ../../tramontane/SpaceGrotesk.ttf
+text_size: 10.5
+margin: 24
+justify: no
+numbering: no
+contents: yes
+tables: lines
+watermark: Draft
+confidentiality: For review
+header_left: {name}
+header_right: {number} · {status}
+footer_left: {title}
+footer_right: {page} / {pages}
+---
+
+**Purpose**
+
+The controller opens the roof window of a greenhouse above an open limit and closes it under a
+close limit. The gap of 4 K between the two limits is a hysteresis: it keeps the motor at rest while the
+temperature moves by less than this gap. This document gives the structure of the firmware, its memory map,
+the state machine of the window with its transition table, and the Modbus registers of the supervisor.
+
+**Key points**
+
+- Opens the roof window above 28 °C, closes it under 24 °C
+- Hysteresis of 4 K: the noise of the probe cannot move the motor
+- Moore machine with four states and two limit switches
+- Modbus server on RS-485: one input register, two holding registers
+- 256 KB of flash memory: bootloader, application, settings
+- The settings stay after an update
+- Tests of the state machine run on a computer
+
+**Revision history**
+
+| Version | Date | Change |
+| --- | --- | --- |
+| 1.0 | 2026-09-03 | First issue |
+| 1.1 | 2026-10-08 | Settings region in the flash memory |
+| 1.2 | 2026-11-12 | Modbus holding registers for the two limits |
+
+## Principle
+
+Let $T$ be the temperature in the greenhouse, $T_\text{open}$ the open limit and $T_\text{close}$ the close
+limit. The window opens when $T > T_\text{open}$ and closes when $T < T_\text{close}$. Between the two limits it
+stays as it is. The width of this band is
+
+$$\Delta T = T_\text{open} - T_\text{close}$$
+
+With the limits of the factory, $T_\text{open}$ = 28 °C and $T_\text{close}$ = 24 °C, so $\Delta T$ = 4 K. The
+probe has a noise under 0.1 K, far under $\Delta T$: the noise alone cannot move the window.
+
+## Structure
+
+![The layers of the firmware. Each layer uses only the layers under it. White parts are our code, gray parts are libraries, and the light gray part is the hardware.](layers.svg)
+
+![The files of the project. A folder is in bold. The text at the right says what a line holds.](files.svg)
+
+## Flash memory
+
+The microcontroller has 256 KB of flash memory from 0x0800 0000 (figure 3). The three regions fill it:
+16 + 224 + 16 = 256 KB.
+
+![The flash memory. The highest address is at the top, and the heights are not to scale.](flash-map.svg)
+
+Table: Regions of the flash memory. The size of a region is the next start address less its own.
+
+| Region | Start | End | Size | Content |
+| --- | --- | --- | --- | --- |
+| Bootloader | 0x0800 0000 | 0x0800 3FFF | 16 KB | Starts or updates the application. Never changes. |
+| Application | 0x0800 4000 | 0x0803 BFFF | 224 KB | The firmware. An update writes this region only. |
+| Settings | 0x0803 C000 | 0x0803 FFFF | 16 KB | The two limits and the Modbus address. They stay after an update. |

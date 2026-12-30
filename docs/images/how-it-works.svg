@@ -1,75 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="ts" viewBox="0 0 800 200" width="800" height="200" role="img" aria-labelledby="ts-title ts-desc">
-  <title id="ts-title">From a Markdown file to a PDF</title>
-  <desc id="ts-desc">Five stages in a row. You write the first one: a Markdown file with what the document says. Your agent does the four others with the skill: the template, the layout, the brand and the PDF.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img" aria-labelledby="hw-title hw-desc">
+  <title id="hw-title">From a Markdown file to a PDF</title>
+  <desc id="hw-desc">On the left, a Markdown file with a small header, a title, a table and a figure: this is what you write. In the middle, an arrow: your agent, with Tech Docs. On the right, three pages of the PDF: a cover page, a table of contents and a page with a table.</desc>
   <style>
-    /* STYLE: the same block in every schematic. Change the look here, not in the drawing. */
-    .ts       { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
-    .ts-paper { fill: #ffffff; stroke: #c4c4c4; stroke-width: 1; }
-    .ts-wire  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
-    .ts-part  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
-    .ts-main  { fill: #d6d6d6; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
-    .ts-tool  { fill: #f2f2f2; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
-    .ts-tag   { fill: #ffffff; stroke: #111111; stroke-width: 0.75; }
-    .ts-dot   { fill: #111111; }
-    .ts-thin  { fill: none; stroke: #111111; stroke-width: 0.75; }
-    .ts-light { fill: none; stroke: #c4c4c4; stroke-width: 1; }
-    .ts-ref   { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 5 3; }
-    .ts-guide { fill: none; stroke: #111111; stroke-width: 0.75; stroke-dasharray: 1.5 3; }
-    .ts-dim   { fill: none; stroke: #111111; stroke-width: 0.75; marker-start: url(#ts-arrow); marker-end: url(#ts-arrow); }
-    .ts-flow  { fill: none; stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; marker-end: url(#ts-arrow); }
-    .ts-hatch { fill: url(#ts-hatch); stroke: #111111; stroke-width: 1.5; stroke-linejoin: miter; }
-    .ts-name  { font-size: 16px; font-weight: 700; fill: #111111; }
-    .ts-text  { font-size: 14px; fill: #111111; }
-    .ts-small { font-size: 12px; fill: #111111; }
-    .ts-code  { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #111111; }
-    .ts-var   { font-family: 'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif; font-style: italic; font-size: 110%; }
-    .ts-sub   { font-size: 70%; font-style: normal; }
-    .ts-mid   { text-anchor: middle; }
-    .ts-end   { text-anchor: end; }
+    .s { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; }
+    .m { font-family: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 12.5px; }
+    .b { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13px; }
   </style>
+  <rect width="800" height="340" rx="10" fill="#111111"/>
 
-  <defs>
-    <!-- Arrow head of a dimension line or of an axis -->
-    <marker id="ts-arrow" viewBox="0 0 10 7" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-      <path class="ts-dot" d="M0,0 L10,3.5 L0,7 L2,3.5 Z"/>
-    </marker>
-  </defs>
+  <!-- What you write: one Markdown file -->
+  <rect x="40" y="48" width="270" height="232" rx="6" fill="#5c1a66"/>
+  <rect x="40" y="48" width="270" height="30" rx="6" fill="#ffb37a"/>
+  <rect x="40" y="66" width="270" height="12" fill="#ffb37a"/>
+  <text x="58" y="68" class="m" fill="#111111" font-weight="700">th12/src/th12.md</text>
+  <text x="58" y="104" class="m" fill="#ffb37a">---</text><text x="58" y="121" class="m" fill="#ffffff">template: datasheet</text><text x="58" y="138" class="m" fill="#ffffff">title: TH-12</text><text x="58" y="155" class="m" fill="#ffffff">revision: A</text><text x="58" y="172" class="m" fill="#ffb37a">---</text><text x="58" y="206" class="m" fill="#ffb37a">## Pins</text><text x="58" y="240" class="m" fill="#ffffff">| Pin | Name | Function |</text><text x="58" y="257" class="m" fill="#ffffff">![The pins](pinout.svg)</text>
+  <text x="175" y="308" class="s c" fill="#ffffff" text-anchor="middle">You write what the document says</text>
 
-  <!-- GRID: the stages are in one row, from left to right. A stage is 130 by 60, one every 160 from x=15. -->
-  <rect class="ts-paper" x="0.5" y="0.5" width="799" height="199"/>
+  <!-- What your agent does with the skill -->
+  <text x="400" y="128" class="s b" fill="#ffffff" text-anchor="middle">Your agent</text>
+  <path d="M338,164 H440" stroke="#ffb37a" stroke-width="12"/>
+  <path d="M436,142 L468,164 L436,186 Z" fill="#ffb37a"/>
+  <text x="400" y="212" class="s c" fill="#ffb37a" text-anchor="middle">with Tech Docs</text>
 
-  <!-- ARROWS: from each stage to the next one -->
-  <path class="ts-flow" d="M145,70 H175"/>
-  <path class="ts-flow" d="M305,70 H335"/>
-  <path class="ts-flow" d="M465,70 H495"/>
-  <path class="ts-flow" d="M625,70 H655"/>
-
-  <!-- STAGES: a number, a name in bold, and what the stage gives -->
-  <rect class="ts-part" x="15" y="40" width="130" height="60"/>
-  <text class="ts-name ts-mid" x="80" y="68">Markdown</text>
-  <text class="ts-small ts-mid" x="80" y="85">what you want to say</text>
-  <circle class="ts-tag" cx="15" cy="40" r="9"/><text class="ts-small ts-mid" x="15" y="44">1</text>
-  <rect class="ts-main" x="175" y="40" width="130" height="60"/>
-  <text class="ts-name ts-mid" x="240" y="68">Template</text>
-  <text class="ts-small ts-mid" x="240" y="85">structure and style</text>
-  <circle class="ts-tag" cx="175" cy="40" r="9"/><text class="ts-small ts-mid" x="175" y="44">2</text>
-  <rect class="ts-main" x="335" y="40" width="130" height="60"/>
-  <text class="ts-name ts-mid" x="400" y="68">Layout</text>
-  <text class="ts-small ts-mid" x="400" y="85">cover, contents, pages</text>
-  <circle class="ts-tag" cx="335" cy="40" r="9"/><text class="ts-small ts-mid" x="335" y="44">3</text>
-  <rect class="ts-main" x="495" y="40" width="130" height="60"/>
-  <text class="ts-name ts-mid" x="560" y="68">Brand</text>
-  <text class="ts-small ts-mid" x="560" y="85">logo, colour, fonts</text>
-  <circle class="ts-tag" cx="495" cy="40" r="9"/><text class="ts-small ts-mid" x="495" y="44">4</text>
-  <rect class="ts-main" x="655" y="40" width="130" height="60"/>
-  <text class="ts-name ts-mid" x="720" y="68">PDF</text>
-  <text class="ts-small ts-mid" x="720" y="85">ready to send</text>
-  <circle class="ts-tag" cx="655" cy="40" r="9"/><text class="ts-small ts-mid" x="655" y="44">5</text>
-
-  <!-- KEY: one sample and one to four words for each tint that has a meaning -->
-  <path class="ts-light" d="M15,150 H785"/>
-  <rect class="ts-part" x="234" y="167" width="30" height="16"/>
-  <text class="ts-text" x="272" y="180">you write</text>
-  <rect class="ts-main" x="372" y="167" width="30" height="16"/>
-  <text class="ts-text" x="410" y="180">your agent does, with the skill</text>
+  <!-- What you get: the pages of the PDF -->
+  <g transform="translate(676,84) scale(0.8)"><rect width="132" height="186" rx="3" fill="#ffffff"/><rect x="12" y="12" width="40" height="4" fill="#111111"/><rect x="12" y="20" width="108" height="2" fill="#ffb37a"/><rect x="12" y="32" width="108" height="11" fill="#5c1a66"/><rect x="12" y="51" width="108" height="4" fill="#9a9a9a"/><rect x="12" y="59" width="108" height="4" fill="#9a9a9a"/><rect x="12" y="67" width="96" height="4" fill="#9a9a9a"/><rect x="12" y="75" width="108" height="4" fill="#9a9a9a"/><rect x="12" y="83" width="70" height="4" fill="#9a9a9a"/><rect x="12" y="98" width="108" height="10" fill="#ffb37a"/><rect x="12" y="108" width="108" height="10" fill="none" stroke="#111111" stroke-width="0.75"/><rect x="12" y="118" width="108" height="10" fill="none" stroke="#111111" stroke-width="0.75"/><rect x="12" y="128" width="108" height="10" fill="none" stroke="#111111" stroke-width="0.75"/><rect x="12" y="138" width="108" height="10" fill="none" stroke="#111111" stroke-width="0.75"/><path d="M48,98 V148 M84,98 V148" stroke="#111111" stroke-width="0.75"/><rect x="12" y="160" width="108" height="4" fill="#9a9a9a"/><rect x="12" y="168" width="80" height="4" fill="#9a9a9a"/></g>
+  <g transform="translate(580,104) scale(0.8)"><rect width="132" height="186" rx="3" fill="#ffffff"/><rect x="12" y="16" width="52" height="9" fill="#111111"/><rect x="12" y="31" width="108" height="3" fill="#5c1a66"/><rect x="12" y="46" width="46" height="5" fill="#111111"/><path d="M62,50 H108" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="2 3"/><rect x="112" y="46" width="8" height="5" fill="#111111"/><rect x="12" y="64" width="30" height="5" fill="#111111"/><path d="M46,68 H108" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="2 3"/><rect x="112" y="64" width="8" height="5" fill="#111111"/><rect x="12" y="82" width="64" height="5" fill="#111111"/><path d="M80,86 H108" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="2 3"/><rect x="112" y="82" width="8" height="5" fill="#111111"/><rect x="12" y="100" width="38" height="5" fill="#111111"/><path d="M54,104 H108" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="2 3"/><rect x="112" y="100" width="8" height="5" fill="#111111"/><rect x="12" y="118" width="54" height="5" fill="#111111"/><path d="M70,122 H108" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="2 3"/><rect x="112" y="118" width="8" height="5" fill="#111111"/><rect x="12" y="136" width="34" height="5" fill="#111111"/><path d="M50,140 H108" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="2 3"/><rect x="112" y="136" width="8" height="5" fill="#111111"/></g>
+  <g transform="translate(484,124) scale(0.8)"><rect width="132" height="186" rx="3" fill="#ffffff"/><rect x="12" y="14" width="108" height="5" fill="#5c1a66"/><rect x="12" y="30" width="34" height="5" fill="#9a9a9a"/><rect x="12" y="44" width="78" height="15" fill="#111111"/><rect x="12" y="66" width="96" height="5" fill="#9a9a9a"/><rect x="12" y="150" width="108" height="1.5" fill="#111111"/><rect x="12" y="158" width="20" height="4" fill="#9a9a9a"/><rect x="12" y="166" width="14" height="5" fill="#111111"/><rect x="40" y="158" width="20" height="4" fill="#9a9a9a"/><rect x="40" y="166" width="14" height="5" fill="#111111"/><rect x="68" y="158" width="20" height="4" fill="#9a9a9a"/><rect x="68" y="166" width="14" height="5" fill="#111111"/><rect x="96" y="158" width="20" height="4" fill="#9a9a9a"/><rect x="96" y="166" width="14" height="5" fill="#111111"/></g>
+  <text x="633" y="308" class="s c" fill="#ffffff" text-anchor="middle">You get a PDF, ready to send</text>
 </svg>

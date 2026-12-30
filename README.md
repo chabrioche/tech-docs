@@ -6,7 +6,7 @@
 
 </div>
 
-Ask your agent for a datasheet, a specification, a technical note, an article, a user guide or a test report.
+Ask your agent for a datasheet, a specification, a technical note, an article, a user guide, a test report or a release note.
 It writes the document in Markdown, and the skill makes a PDF ready to send or to print: a cover page, a table
 of contents, numbered sections, figures, tables and equations, with the brand of your company if you have one.
 
@@ -68,6 +68,11 @@ Each template has a complete example. Click one to open its PDF.
     <td align="center" width="33%"><a href="examples/article/article.pdf"><img alt="The first page of the example of a article" src="examples/article/src/preview-page.png" width="100%"></a><br><b>Article</b><br><sub>A lesson or a scientific report</sub></td>
     <td align="center" width="33%"><a href="examples/manual/manual.pdf"><img alt="The first page of the example of a user guide" src="examples/manual/src/preview-page.png" width="100%"></a><br><b>User guide</b><br><sub>How to install or use a product</sub></td>
     <td align="center" width="33%"><a href="examples/report/report.pdf"><img alt="The first page of the example of a test report" src="examples/report/src/preview-page.png" width="100%"></a><br><b>Test report</b><br><sub>What was measured, and the result</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="examples/release/release.pdf"><img alt="The first page of the example of a release note" src="examples/release/src/preview-page.png" width="100%"></a><br><b>Release note</b><br><sub>What is new, changed and fixed in a version</sub></td>
+    <td width="33%"></td>
+    <td width="33%"></td>
   </tr>
 </table>
 

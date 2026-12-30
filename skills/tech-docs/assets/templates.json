@@ -117,5 +117,35 @@
     },
     "toc": true,
     "new_page": true
+  },
+  "release": {
+    "for": "The release note of a version of a product, a firmware or a software",
+    "type": {
+      "en": "Release note",
+      "fr": "Note de version"
+    },
+    "cover": "band",
+    "numbered": false,
+    "meta": [
+      "revision",
+      "date",
+      "status",
+      "author"
+    ],
+    "front": [
+      "Summary",
+      "Highlights"
+    ],
+    "sections": 2,
+    "words": {
+      "revision": {
+        "en": "Version",
+        "fr": "Version"
+      },
+      "author": {
+        "en": "Released by",
+        "fr": "Publié par"
+      }
+    }
   }
 }

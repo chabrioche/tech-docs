@@ -1,0 +1,16 @@
+/* A release note: the version in the head, the highlights first, then one section per kind of change. */
+.mast .short { font-size: 15pt; }
+h1 { font-size: 18pt; margin: 4mm 0 1mm; }
+p.sub { font-size: 12pt; margin: 0 0 4mm; color: #555555; }
+.ctl { display: flex; border-top: 0.5pt solid #111111; border-bottom: 0.5pt solid #111111; padding: 1.5mm 0; margin-bottom: 5mm; }
+.ctl div { display: block; flex: 1; padding: 0; }
+.ctl span { display: block; width: auto; font-size: 7.5pt; font-weight: 400; padding: 0; }
+.ctl b { font-weight: 700; }
+.front { border-bottom: 0.5pt solid #111111; padding-bottom: 2mm; margin-bottom: 6mm; }
+.front .blk { margin-bottom: 3.5mm; }
+h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.06em; padding-bottom: 1mm; border-bottom: 1.5pt solid {{acc}}; margin-top: 8mm; }
+li { margin-bottom: 1.4mm; }
+table { border: 0; border-top: 1pt solid {{acc}}; border-bottom: 1pt solid {{acc}}; }
+th { background: none; border: 0; border-bottom: 0.5pt solid #111111; }
+td { border: 0; border-bottom: 0.25pt solid #c8c8c8; }
+tbody tr:nth-child(even) td { background: none; }

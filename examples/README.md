@@ -46,6 +46,11 @@ Black, white and gray. Click a page to open its PDF.
     <td align="center" width="33%"><a href="manual/manual.pdf"><img alt="The first page of the user guide, without a brand" src="manual/src/preview-page.png" width="100%"></a><br><b>User guide</b><br><sub>How to install or use a product</sub></td>
     <td align="center" width="33%"><a href="report/report.pdf"><img alt="The first page of the test report, without a brand" src="report/src/preview-page.png" width="100%"></a><br><b>Test report</b><br><sub>What was measured, and the result</sub></td>
   </tr>
+  <tr>
+    <td align="center" width="33%"><a href="release/release.pdf"><img alt="The first page of the release note, without a brand" src="release/src/preview-page.png" width="100%"></a><br><b>Release note</b><br><sub>What is new, changed and fixed in a version</sub></td>
+    <td width="33%"></td>
+    <td width="33%"></td>
+  </tr>
 </table>
 
 ### With a brand
@@ -63,6 +68,11 @@ titles and two legal lines.
     <td align="center" width="33%"><a href="article/article-tramontane.pdf"><img alt="The first page of the article, with the brand Tramontane" src="article/src/preview-page-tramontane.png" width="100%"></a><br><b>Article</b><br><sub>A lesson or a scientific report</sub></td>
     <td align="center" width="33%"><a href="manual/manual-tramontane.pdf"><img alt="The first page of the user guide, with the brand Tramontane" src="manual/src/preview-page-tramontane.png" width="100%"></a><br><b>User guide</b><br><sub>How to install or use a product</sub></td>
     <td align="center" width="33%"><a href="report/report-tramontane.pdf"><img alt="The first page of the test report, with the brand Tramontane" src="report/src/preview-page-tramontane.png" width="100%"></a><br><b>Test report</b><br><sub>What was measured, and the result</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="release/release-tramontane.pdf"><img alt="The first page of the release note, with the brand Tramontane" src="release/src/preview-page-tramontane.png" width="100%"></a><br><b>Release note</b><br><sub>What is new, changed and fixed in a version</sub></td>
+    <td width="33%"></td>
+    <td width="33%"></td>
   </tr>
 </table>
 
@@ -116,6 +126,7 @@ The source is [custom/src/custom.md](custom/src/custom.md), and the list of the 
 | Article | [article/src/article.md](article/src/article.md) | [article/article.pdf](article/article.pdf) | [article/article-tramontane.pdf](article/article-tramontane.pdf) |
 | User guide | [manual/src/manual.md](manual/src/manual.md) | [manual/manual.pdf](manual/manual.pdf) | [manual/manual-tramontane.pdf](manual/manual-tramontane.pdf) |
 | Test report | [report/src/report.md](report/src/report.md) | [report/report.pdf](report/report.pdf) | [report/report-tramontane.pdf](report/report-tramontane.pdf) |
+| Release note | [release/src/release.md](release/src/release.md) | [release/release.pdf](release/release.pdf) | [release/release-tramontane.pdf](release/release-tramontane.pdf) |
 | Specification with settings | [custom/src/custom.md](custom/src/custom.md) | [custom/custom.pdf](custom/custom.pdf) | |
 
 Everything in these documents is fictional: the parts, the boards, the projects, the course and the companies.

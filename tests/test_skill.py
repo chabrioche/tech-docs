@@ -2,6 +2,7 @@
 
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -138,6 +139,15 @@ class Examples(unittest.TestCase):
         header = (folder / "src" / "custom.md").read_text(encoding="utf-8").split("---")[1]
         for key in ("cover", "type", "color", "font_title", "tables", "watermark", "header_left", "footer_right"):
             self.assertIn(f"\n{key}: ", header)
+
+    def test_the_readme_lists_every_setting(self):
+        sys.path.insert(0, str(SKILL / "scripts"))
+        from tdlib import brand
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        for key in brand.KEYS:
+            with self.subTest(setting=key):
+                self.assertIn(f"`{key}`", text)
+                self.assertIn(f"`{key}`", (REFERENCES / "settings.md").read_text(encoding="utf-8"))
 
     def test_the_readme_files_show_files_that_exist(self):
         for readme in (ROOT / "README.md", ROOT / "examples" / "README.md"):

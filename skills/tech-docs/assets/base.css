@@ -27,6 +27,10 @@ p.sub { font-size: 11pt; margin: -3mm 0 5mm; }
 .ctl span { width: 26mm; font: 700 8pt {{sans}}; text-transform: uppercase; letter-spacing: 0.06em; color: #555555; padding-top: 0.4mm; }
 .ctl b { font-weight: 400; }
 
+.toc p.lab { font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 1.5mm; }
+.toc ul { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 9mm; }
+.toc li { margin-bottom: 1mm; }
+
 /* The text. */
 h2 { font-size: 12pt; font-weight: 700; margin: 6mm 0 3mm; break-after: avoid; }
 h3 { font-size: 10pt; font-weight: 700; margin: 4mm 0 1.5mm; break-after: avoid; }

@@ -164,6 +164,13 @@ class Pages(unittest.TestCase):
         for words in ("<h2>1. Description</h2>", "<strong>Figure 1.</strong>", "<strong>Table 1.</strong>", '<span class="eqn">(1)</span>'):
             self.assertIn(words, page)
 
+    def test_a_manual_has_its_contents_and_a_report_its_results(self):
+        manual = self.page("manual", {})
+        self.assertIn('<div class="toc">', manual)
+        self.assertIn("<li>4. Troubleshooting</li>", manual)
+        self.assertNotIn('<div class="toc">', self.page("note", {}))
+        self.assertIn('<td class="pass">Pass</td>', self.page("report", {}))
+
     def test_french_words(self):
         source = ASSETS / "example-note.md"
         doc = md.read(source.read_text(encoding="utf-8"))

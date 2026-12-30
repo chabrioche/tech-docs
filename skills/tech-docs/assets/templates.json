@@ -69,5 +69,47 @@
       "Summary"
     ],
     "sections": 1
+  },
+  "manual": {
+    "for": "A user guide or an installation guide",
+    "type": {
+      "en": "User guide",
+      "fr": "Guide d'utilisation"
+    },
+    "cover": "bottom",
+    "numbered": true,
+    "toc": true,
+    "meta": [],
+    "front": [
+      "Before you start"
+    ],
+    "sections": 2
+  },
+  "report": {
+    "for": "A test report or a measurement report",
+    "type": {
+      "en": "Test report",
+      "fr": "Rapport d'essai"
+    },
+    "cover": "classic",
+    "numbered": true,
+    "meta": [
+      "number",
+      "revision",
+      "date",
+      "status",
+      "author"
+    ],
+    "front": [
+      "Summary",
+      "Conclusion"
+    ],
+    "sections": 2,
+    "words": {
+      "author": {
+        "en": "Tested by",
+        "fr": "Essai par"
+      }
+    }
   }
 }

@@ -1,0 +1,14 @@
+/* A test report: the head with its fields, the conclusion first, tables with a grid and a clear result. */
+.mast .short { font-size: 15pt; }
+h1 { font-size: 16pt; margin: 4mm 0 1mm; }
+p.sub { font-size: 11pt; margin: 0 0 4mm; color: #555555; }
+.ctl { display: flex; border-top: 0.5pt solid #111111; border-bottom: 0.5pt solid #111111; padding: 1.5mm 0; margin-bottom: 5mm; }
+.ctl div { display: block; flex: 1; padding: 0; }
+.ctl span { display: block; width: auto; font-size: 7.5pt; font-weight: 400; padding: 0; }
+.ctl b { font-weight: 700; }
+.front { columns: 2; column-gap: 9mm; }
+.front p { text-align: justify; hyphens: auto; }
+.front .blk:last-child { break-inside: avoid; break-before: column; }
+h2 { padding-bottom: 1mm; border-bottom: 1pt solid {{acc}}; }
+td.pass { font-weight: 700; }
+td.fail { font-weight: 700; background: #111111 !important; color: #ffffff; }

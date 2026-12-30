@@ -1,6 +1,6 @@
 ---
 name: tech-docs
-description: Turns a technical document written in Markdown into a clean PDF with a cover page, from a template. Use it every time the user asks for a technical document as a PDF, or for a document to send or to print, such as a datasheet, a specification, a design document, a technical note, a report, a lesson or an article. Use it also to put the logo, the colour and the fonts of a company on such a document. Use it instead of HTML, LaTeX or a Word file written from an empty file. Not for a README or a page that stays in Markdown, not for slides, and not for a diagram alone, which is the job of the tech-schematics skill.
+description: Turns a technical document written in Markdown into a clean PDF with a cover page, from a template. Use it every time the user asks for a technical document as a PDF, or for a document to send or to print, such as a datasheet, a specification, a design document, a technical note, a user guide, a test report, a lesson or an article. Use it also to put the logo, the colour and the fonts of a company on such a document. Use it instead of HTML, LaTeX or a Word file written from an empty file. Not for a README or a page that stays in Markdown, not for slides, and not for a diagram alone, which is the job of the tech-schematics skill.
 ---
 
 # Tech docs
@@ -23,6 +23,8 @@ Edge on the machine to write the PDF. It installs nothing. Below, `td.py` means
 | A specification or a design document, with its revisions | `spec` | [template-spec.md](references/template-spec.md) | `classic` |
 | A technical note, a proposal or a decision to review | `note` | [template-note.md](references/template-note.md) | `bottom` |
 | A lesson, a scientific report, a sheet of mathematics or physics | `article` | [template-article.md](references/template-article.md) | `centered` |
+| A user guide or an installation guide, with steps to follow | `manual` | [template-manual.md](references/template-manual.md) | `bottom` |
+| A test report or a measurement report, with a result | `report` | [template-report.md](references/template-report.md) | `classic` |
 
 Read the reference of the template before you write. If no template fits, take `note` for a short document and
 `spec` for a long one.
@@ -42,7 +44,7 @@ The file starts with a header between two `---` lines. One `key: value` per line
 
 | Key | What it is | Needed |
 | --- | --- | --- |
-| `template` | `datasheet`, `spec`, `note` or `article` | Yes |
+| `template` | `datasheet`, `spec`, `note`, `article`, `manual` or `report` | Yes |
 | `title` | The name of the document, in large letters on the cover page | Yes |
 | `subtitle` | One line under the title | No |
 | `number` | The reference of the document, such as `TH-12` or `DN-031` | No |

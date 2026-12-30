@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tech-docs",
-  "version": "0.1.0",
-  "description": "Agent skill that turns a technical document written in Markdown into a clean PDF, from a template: a datasheet, a specification, a technical note or an article, each with a cover page, and with the logo, the colour and the fonts of a company when you give them.",
+  "version": "0.2.0",
+  "description": "Agent skill that turns a technical document written in Markdown into a clean PDF, from a template: a datasheet, a specification, a technical note, an article, a user guide or a test report, each with a cover page, and with the logo, the colour and the fonts of a company when you give them.",
   "author": {
     "name": "Pierre",
     "url": "https://github.com/chabrioche"

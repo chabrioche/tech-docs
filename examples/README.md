@@ -17,7 +17,7 @@
   <tr>
     <td width="80"><img alt="" src="../docs/images/feature-markdown.svg" width="80"></td>
     <td><b>See a source</b></td>
-    <td>Each PDF comes from one Markdown file of the skill, the example of its template. Open it to see what an agent writes: a small header, then plain text.</td>
+    <td>Each PDF comes from one Markdown file, in the <code>src</code> folder of its example. Open it to see what an agent writes: a small header, then plain text.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="../docs/images/feature-pdf.svg" width="80"></td>
@@ -37,10 +37,14 @@ Black, white and gray. Click a page to open its PDF.
 
 <table>
   <tr>
-    <td align="center" width="25%"><a href="no-brand/datasheet.pdf"><img alt="The first page of the datasheet, without a brand" src="previews/no-brand-datasheet-page.png" width="100%"></a><br><b>Datasheet</b><br><sub>A part, a module or a product</sub></td>
-    <td align="center" width="25%"><a href="no-brand/spec.pdf"><img alt="The first page of the spec, without a brand" src="previews/no-brand-spec-page.png" width="100%"></a><br><b>Specification</b><br><sub>A design that a team reviews and keeps</sub></td>
-    <td align="center" width="25%"><a href="no-brand/note.pdf"><img alt="The first page of the note, without a brand" src="previews/no-brand-note-page.png" width="100%"></a><br><b>Technical note</b><br><sub>A proposal or a decision to review</sub></td>
-    <td align="center" width="25%"><a href="no-brand/article.pdf"><img alt="The first page of the article, without a brand" src="previews/no-brand-article-page.png" width="100%"></a><br><b>Article</b><br><sub>A lesson or a scientific report</sub></td>
+    <td align="center" width="33%"><a href="datasheet/datasheet.pdf"><img alt="The first page of the datasheet, without a brand" src="datasheet/src/preview-page.png" width="100%"></a><br><b>Datasheet</b><br><sub>A part, a module or a product</sub></td>
+    <td align="center" width="33%"><a href="spec/spec.pdf"><img alt="The first page of the specification, without a brand" src="spec/src/preview-page.png" width="100%"></a><br><b>Specification</b><br><sub>A design that a team reviews and keeps</sub></td>
+    <td align="center" width="33%"><a href="note/note.pdf"><img alt="The first page of the technical note, without a brand" src="note/src/preview-page.png" width="100%"></a><br><b>Technical note</b><br><sub>A proposal or a decision to review</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="article/article.pdf"><img alt="The first page of the article, without a brand" src="article/src/preview-page.png" width="100%"></a><br><b>Article</b><br><sub>A lesson or a scientific report</sub></td>
+    <td align="center" width="33%"><a href="manual/manual.pdf"><img alt="The first page of the user guide, without a brand" src="manual/src/preview-page.png" width="100%"></a><br><b>User guide</b><br><sub>How to install or use a product</sub></td>
+    <td align="center" width="33%"><a href="report/report.pdf"><img alt="The first page of the test report, without a brand" src="report/src/preview-page.png" width="100%"></a><br><b>Test report</b><br><sub>What was measured, and the result</sub></td>
   </tr>
 </table>
 
@@ -51,10 +55,14 @@ titles and two legal lines.
 
 <table>
   <tr>
-    <td align="center" width="25%"><a href="tramontane/datasheet.pdf"><img alt="The first page of the datasheet, with the brand Tramontane" src="previews/tramontane-datasheet-page.png" width="100%"></a><br><b>Datasheet</b><br><sub>A part, a module or a product</sub></td>
-    <td align="center" width="25%"><a href="tramontane/spec.pdf"><img alt="The first page of the spec, with the brand Tramontane" src="previews/tramontane-spec-page.png" width="100%"></a><br><b>Specification</b><br><sub>A design that a team reviews and keeps</sub></td>
-    <td align="center" width="25%"><a href="tramontane/note.pdf"><img alt="The first page of the note, with the brand Tramontane" src="previews/tramontane-note-page.png" width="100%"></a><br><b>Technical note</b><br><sub>A proposal or a decision to review</sub></td>
-    <td align="center" width="25%"><a href="tramontane/article.pdf"><img alt="The first page of the article, with the brand Tramontane" src="previews/tramontane-article-page.png" width="100%"></a><br><b>Article</b><br><sub>A lesson or a scientific report</sub></td>
+    <td align="center" width="33%"><a href="datasheet/datasheet-tramontane.pdf"><img alt="The first page of the datasheet, with the brand Tramontane" src="datasheet/src/preview-page-tramontane.png" width="100%"></a><br><b>Datasheet</b><br><sub>A part, a module or a product</sub></td>
+    <td align="center" width="33%"><a href="spec/spec-tramontane.pdf"><img alt="The first page of the specification, with the brand Tramontane" src="spec/src/preview-page-tramontane.png" width="100%"></a><br><b>Specification</b><br><sub>A design that a team reviews and keeps</sub></td>
+    <td align="center" width="33%"><a href="note/note-tramontane.pdf"><img alt="The first page of the technical note, with the brand Tramontane" src="note/src/preview-page-tramontane.png" width="100%"></a><br><b>Technical note</b><br><sub>A proposal or a decision to review</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="article/article-tramontane.pdf"><img alt="The first page of the article, with the brand Tramontane" src="article/src/preview-page-tramontane.png" width="100%"></a><br><b>Article</b><br><sub>A lesson or a scientific report</sub></td>
+    <td align="center" width="33%"><a href="manual/manual-tramontane.pdf"><img alt="The first page of the user guide, with the brand Tramontane" src="manual/src/preview-page-tramontane.png" width="100%"></a><br><b>User guide</b><br><sub>How to install or use a product</sub></td>
+    <td align="center" width="33%"><a href="report/report-tramontane.pdf"><img alt="The first page of the test report, with the brand Tramontane" src="report/src/preview-page-tramontane.png" width="100%"></a><br><b>Test report</b><br><sub>What was measured, and the result</sub></td>
   </tr>
 </table>
 
@@ -62,18 +70,23 @@ titles and two legal lines.
 
 | Template | Source | Without a brand | With a brand |
 | --- | --- | --- | --- |
-| Datasheet | [example-datasheet.md](../skills/tech-docs/assets/example-datasheet.md) | [no-brand/datasheet.pdf](no-brand/datasheet.pdf) | [tramontane/datasheet.pdf](tramontane/datasheet.pdf) |
-| Specification | [example-spec.md](../skills/tech-docs/assets/example-spec.md) | [no-brand/spec.pdf](no-brand/spec.pdf) | [tramontane/spec.pdf](tramontane/spec.pdf) |
-| Technical note | [example-note.md](../skills/tech-docs/assets/example-note.md) | [no-brand/note.pdf](no-brand/note.pdf) | [tramontane/note.pdf](tramontane/note.pdf) |
-| Article | [example-article.md](../skills/tech-docs/assets/example-article.md) | [no-brand/article.pdf](no-brand/article.pdf) | [tramontane/article.pdf](tramontane/article.pdf) |
+| Datasheet | [datasheet/src/datasheet.md](datasheet/src/datasheet.md) | [datasheet/datasheet.pdf](datasheet/datasheet.pdf) | [datasheet/datasheet-tramontane.pdf](datasheet/datasheet-tramontane.pdf) |
+| Specification | [spec/src/spec.md](spec/src/spec.md) | [spec/spec.pdf](spec/spec.pdf) | [spec/spec-tramontane.pdf](spec/spec-tramontane.pdf) |
+| Technical note | [note/src/note.md](note/src/note.md) | [note/note.pdf](note/note.pdf) | [note/note-tramontane.pdf](note/note-tramontane.pdf) |
+| Article | [article/src/article.md](article/src/article.md) | [article/article.pdf](article/article.pdf) | [article/article-tramontane.pdf](article/article-tramontane.pdf) |
+| User guide | [manual/src/manual.md](manual/src/manual.md) | [manual/manual.pdf](manual/manual.pdf) | [manual/manual-tramontane.pdf](manual/manual-tramontane.pdf) |
+| Test report | [report/src/report.md](report/src/report.md) | [report/report.pdf](report/report.pdf) | [report/report-tramontane.pdf](report/report-tramontane.pdf) |
 
-Everything in these documents is fictional: the parts, the projects, the course and the company.
+Everything in these documents is fictional: the parts, the boards, the projects, the course and the company.
 
 ## Make them again
 
+Each folder has its PDF files at its root, and everything else in `src`: the Markdown, its figures and the
+images of the pages. The Markdown is a copy of the example of the skill, so the commands start from the skill:
+
 ```sh
-python3 skills/tech-docs/scripts/td.py pdf skills/tech-docs/assets/example-note.md --no-brand -o examples/no-brand/note.pdf
-python3 skills/tech-docs/scripts/td.py pdf skills/tech-docs/assets/example-note.md --brand examples/tramontane/brand.json -o examples/tramontane/note.pdf
+python3 skills/tech-docs/scripts/td.py pdf skills/tech-docs/assets/example-note.md --no-brand -o examples/note/note.pdf
+python3 skills/tech-docs/scripts/td.py pdf skills/tech-docs/assets/example-note.md --brand examples/tramontane/brand.json -o examples/note/note-tramontane.pdf
 ```
 
 ## Learn more

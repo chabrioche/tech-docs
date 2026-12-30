@@ -35,7 +35,7 @@ Read the reference of the template before you write. If no template fits, take `
 td.py new datasheet docs/th12
 ```
 
-Each document has its own folder, with the name of the document. The PDF is at its root, and everything that
+The folder is a path from the folder where you run the command. Each document has its own folder, with the name of the document. The PDF is at its root, and everything that
 makes it is in `src`:
 
 ```text
@@ -149,8 +149,8 @@ then run `td.py pdf` on each document.
 ## Rules for every document
 
 - The text of the example is fictional. Replace all of it: the tool refuses a paragraph that is still the example.
-- Write what you know. Do not invent a value, a part number or a result to fill a table. Ask the user, or leave
-  the row out.
+- Write what you know. Do not invent a value, a part number, a result or a claim to fill a table or a section.
+  Ask the user, or leave the row or the key out. A section of the template with nothing to say is left out.
 - One idea per section, short paragraphs, and a table when values have the same shape.
 - Quantities have a value, a space and a unit: `3.3 V`, `10 kΩ`, `−40 °C`.
 - Do not write HTML in the document, and do not change the files of this skill.

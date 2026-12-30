@@ -19,7 +19,7 @@ The file starts with `---`, then one `key: value` per line, then `---`. The keys
 | `**Label**` alone on its line | The label of a block, at the top of the first page |
 | `- item` or `1. item` | A list. Two spaces before the mark make a second level |
 | A table with `\|` and a `\| --- \|` line | A table |
-| `Table: caption` just before a table | Its caption, with its number |
+| `Table: caption` just before a table | Its caption, with its number. A blank line after it is fine. A table with no caption has no number |
 | `![caption](file.svg)` alone on its line | A figure, with its number and its caption |
 | `$$ ... $$` on its own line | An equation, with its number |
 | `$ ... $` in a sentence | Mathematics in the text |

@@ -6,7 +6,7 @@ A part, a module or a product that somebody will choose, connect and use. One do
 
 ## Header
 
-`title` is the part number and `subtitle` says what the part is in one line. Give `number`, `revision`, `date` and `status`.
+`title` is the part number and `subtitle` says what the part is in one line. Give `number`, `revision`, `date` and `status` when the user gives them.
 
 ## Structure
 

@@ -1,6 +1,6 @@
 /* An article: a centred title, a summary, text with serifs, tables with three rules. */
 @page { margin: 22mm 24mm 22mm 24mm;
-  @top-left { content: none; border: 0; }
+  @top-left { content: none; font: italic 8pt {{serif}}; color: #444444; border: 0; }
   @top-right { content: {{head_left}}; font: italic 8pt {{serif}}; color: #444444; border: 0; }
   @bottom-left { content: {{foot_left}}; font: 8pt {{serif}}; border: 0; }
   @bottom-right { content: counter(page); font: 9pt {{serif}}; border: 0; } }

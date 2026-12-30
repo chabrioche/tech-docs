@@ -24,7 +24,7 @@ status: Released
 
 The board is 100 mm by 60 mm and has four mounting holes (figure 1).
 
-![Outline of the board with its four mounting holes. Dimensions in mm.](example-manual-board-outline.svg)
+![Outline of the board with its four mounting holes. Dimensions in mm.](board-outline.svg)
 
 1. Drill four holes of 3.2 mm in the support, 90 mm apart in width and 50 mm apart in height.
 2. Put one spacer on each hole.
@@ -38,7 +38,7 @@ The board is 100 mm by 60 mm and has four mounting holes (figure 1).
 The cable W1 goes from the connector J1 of the board to the connector J2 of the sensor (figure 2). The pins of
 J2 are not in the order of J1, so the wires cross in pairs.
 
-![Cable W1 between the board and the sensor. The wires cross in pairs.](example-manual-sensor-cable.svg)
+![Cable W1 between the board and the sensor. The wires cross in pairs.](sensor-cable.svg)
 
 Table: Wires of the cable W1.
 

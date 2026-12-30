@@ -35,7 +35,7 @@ Read the reference of the template before you write. If no template fits, take `
 td.py new datasheet docs/th12.md
 ```
 
-This writes a complete document, with its figures, next to each other in the same folder. Keep its structure:
+This writes a complete document. Keep its structure:
 the header, the labelled blocks at the top, then the sections.
 
 ## 3. Write the document
@@ -52,6 +52,7 @@ The file starts with a header between two `---` lines. One `key: value` per line
 | `author`, `to` | Who writes, who reads | No |
 | `cover` | `band`, `bottom`, `centered`, `classic` or `none`, to change the cover page of the template. See [covers.md](references/covers.md) | No |
 | `lang` | `en` or `fr`, for the fixed words such as "Page 2 of 6". The default is `en` | No |
+| Any setting | `color`, `tables`, `watermark` and the others of step 5, for this document only | No |
 
 Then the text, in plain Markdown. The rules that differ from what you may know:
 
@@ -70,22 +71,32 @@ Then the text, in plain Markdown. The rules that differ from what you may know:
 
 ## 4. Figures
 
-A technical document needs figures. If the `tech-schematics` skill is installed, draw each figure with it, as an
-SVG file next to the document. Otherwise use the images that the user gives. Do not draw a figure in ASCII or in
-Mermaid.
+This skill does not draw, and it holds no figure. A figure is a file that the user gives, or that another
+skill makes, such as `tech-schematics`: an SVG, PNG or JPEG file next to the document. Do not draw a figure in
+ASCII or in Mermaid. With no figure, write the document without one.
 
-## 5. The brand of a company
+## 5. Settings and the brand of a company
 
-The brand is one file, `brand.json`, in the folder of the document or in a folder above it. Every key is
-optional. With no file, the document is black, white and gray.
+With no setting, the document is sober: black, white and gray. The user controls the rest with settings.
+
+| The user wants to change | Setting |
+| --- | --- |
+| The logo, the name, the colour | `logo`, `logo_size`, `name`, `color` |
+| The fonts and the text | `font_title`, `font_text`, `text_size`, `justify` |
+| The page | `paper`, `margin`, `cover`, `watermark` |
+| The top and the bottom of each page | `header_left`, `header_right`, `footer_left`, `footer_right`, `confidentiality`, `footer` |
+| The titles and the tables | `type`, `numbering`, `contents`, `tables` |
+
+A setting goes in one of two places. For one document, add a line to its header, such as `tables: lines`. For
+every document of a company, put it in `brand.json`, in the folder of the documents or in a folder above it:
 
 ```sh
 td.py brand --name "Tramontane" --logo logo.svg --color "#fa500f"
 ```
 
-If the user asks for the brand of a company and there is no `brand.json`, ask for the name, the logo file and
-the colour, then run this command. Read [brand.md](references/brand.md) for the fonts and the other keys. The
-brand changes the logo, the colour, the fonts and the legal lines. It never changes the layout.
+Read [settings.md](references/settings.md) for the values of each setting, and [brand.md](references/brand.md)
+for the brand. Change only what the user asks for. If the user asks for the brand of a company and there is no
+`brand.json`, ask for the name, the logo file and the colour: do not invent them.
 
 ## 6. Make the PDF
 
@@ -120,7 +131,7 @@ and say that the PDF needs Chrome, Chromium or Edge on the machine.
 
 - [ ] The header has `template` and `title`, and the keys that the reference of the template asks for
 - [ ] No `# Title` line, no section number by hand, no `\tag`
-- [ ] Every figure is a file next to the document, with a caption between its square brackets
+- [ ] Every figure is a file of the user, next to the document, with a caption between its square brackets
 - [ ] Every table has a `Table:` line before it
 - [ ] No text of the example is left
 - [ ] `td.py pdf` says `wrote`, with no error

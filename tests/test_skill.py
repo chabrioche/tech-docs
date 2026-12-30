@@ -101,6 +101,19 @@ class Templates(unittest.TestCase):
         self.assertTrue((katex / "LICENSE").is_file())
 
 
+class NoFigure(unittest.TestCase):
+    """A figure is not the job of this skill: it holds no drawing, and its examples show none."""
+
+    def test_the_skill_has_no_image(self):
+        images = [f.name for f in SKILL.rglob("*") if f.suffix.lower() in (".svg", ".png", ".jpg", ".jpeg", ".gif")]
+        self.assertEqual(images, [])
+
+    def test_the_examples_have_no_figure(self):
+        for file in ASSETS.glob("example-*.md"):
+            with self.subTest(file=file.name):
+                self.assertNotRegex(file.read_text(encoding="utf-8"), r"(?m)^!\[")
+
+
 class Examples(unittest.TestCase):
     """examples/<template>/ has its PDF files at the root, and everything else in src/."""
 
@@ -111,8 +124,7 @@ class Examples(unittest.TestCase):
                 folder = ROOT / "examples" / name
                 self.assertEqual(sorted(f.name for f in folder.iterdir()), sorted([f"{name}.pdf", f"{name}-{brand}.pdf", "src"]))
                 source = (folder / "src" / f"{name}.md").read_text(encoding="utf-8")
-                self.assertEqual(source, (ASSETS / f"example-{name}.md").read_text(encoding="utf-8"),
-                                 "the source is a copy of the example of the skill")
+                self.assertIn(f"template: {name}\n", source)
                 for file in re.findall(r"(?m)^!\[.*\]\((.+?)\)$", source):
                     self.assertTrue((folder / "src" / file).is_file(), file)
 

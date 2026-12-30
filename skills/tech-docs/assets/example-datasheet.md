@@ -29,7 +29,7 @@ measurement and 0.3 µA in shutdown, from 1.8 V to 3.6 V.
 
 ## Description
 
-A sensor feeds a converter of 16 bits (figure 1). The average of $N$ samples goes to the TEMP register, and a
+A sensor feeds a converter of 16 bits. The average of $N$ samples goes to the TEMP register, and a
 comparator turns the INT pin on when this average is above the LIMIT register. The temperature follows from
 the signed value $D$ of the TEMP register:
 
@@ -37,11 +37,7 @@ $$T = \frac{D}{128}\ \text{°C}$$
 
 For example, $D$ = 0x0BC0 = 3008 gives $T$ = 23.5 °C, and $D$ = 0xF600 = −2560 gives $T$ = −20 °C.
 
-![Block diagram. The measurement goes from left to right, in gray. The SPI port reads and writes the registers, and the comparator drives the INT pin.](example-datasheet-block-diagram.svg)
-
 ## Pins
-
-![The pins of the SOIC-8 package, seen from the top. A bar above a name says that the pin is active low.](example-datasheet-pinout.svg)
 
 Table: Function of each pin.
 

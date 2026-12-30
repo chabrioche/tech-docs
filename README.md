@@ -26,8 +26,8 @@
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/feature-brand.svg" width="80"></td>
-    <td><b>Add your brand</b></td>
-    <td>One optional file, <code>brand.json</code>, gives the logo, one colour, the fonts and the legal lines of a company. Without it, the document is black, white and gray. The brand never changes the layout.</td>
+    <td><b>Make it yours</b></td>
+    <td>More than twenty settings: the logo, the colour, the fonts, the cover page, the tables, the margins, the top and the bottom of each page, a watermark. Put them in <code>brand.json</code> for every document of a company, or in the header of one document. With no setting, the document is black, white and gray.</td>
   </tr>
 </table>
 
@@ -88,8 +88,8 @@ The same datasheet, without a brand and with the brand of a fictional company, T
 ### The figures
 
 The figures of the examples come from [Tech Schematics](https://github.com/chabrioche/tech-schematics), a skill
-that draws technical diagrams as SVG files. The two skills work alone, and they work well together: one draws
-the figure, the other makes the document.
+that draws technical diagrams as SVG files. Tech Docs does not draw and holds no figure: it puts your figures
+in the document, with their numbers and their captions. One skill draws the figure, the other makes the document.
 
 ## Install
 

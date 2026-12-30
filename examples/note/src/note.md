@@ -30,7 +30,7 @@ reminder in ten thousand is lost, and a member waits 14 s at most.
 `LoanService` knows the interface `Notifier` only (figure 1). The new class `SmsNotifier` implements it, as
 `EmailNotifier` does, so a setting chooses the notifier and nothing else changes.
 
-![The classes of the notifications. `LoanService.remindLate()` finds the late loans and calls `send` for each member.](example-note-notifier-classes.svg)
+![The classes of the notifications. `LoanService.remindLate()` finds the late loans and calls `send` for each member.](notifier-classes.svg)
 
 ## Retries
 

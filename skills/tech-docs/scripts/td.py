@@ -28,11 +28,7 @@ def cmd_new(a):
     out.parent.mkdir(parents=True, exist_ok=True)
     text = (build.ASSETS / f"example-{a.template}.md").read_text(encoding="utf-8")
     out.write_text(text, encoding="utf-8")
-    figures = [b[2][1] for b in md.read(text).blocks if b[0] == "fig"]
-    for name in figures:
-        if not (out.parent / name).exists():
-            (out.parent / name).write_bytes((build.ASSETS / name).read_bytes())
-    print(f"wrote {out}: the example of a {a.template}, with its {len(figures)} figure(s)")
+    print(f"wrote {out}: the example of a {a.template}")
     print("next: replace its text with yours and keep its structure, then run `td.py pdf` on it")
     return 0
 
@@ -47,7 +43,7 @@ def cmd_pdf(a):
     if a.brand and not found.is_file():
         return fail(f"no file {found}")
     brand = {} if a.no_brand else br.load(found, problems)
-    problems = build.check(doc, source, problems)
+    problems = build.check(doc, source, problems, a.keep_example)
     for level, line, text in problems:
         print(f"{level}: " + (f"line {line}: " if line else "") + text)
     errors = sum(1 for p in problems if p[0] == "error")
@@ -101,6 +97,7 @@ def cmd_templates(a):
     for name, t in build.templates().items():
         print(f"{name:<10} {t['for']}. Cover: {t['cover']}. Copy: td.py new {name} FILE.md")
     print("covers     " + ", ".join(build.COVERS) + ", none. Choose with the `cover` key of the header")
+    print("settings   " + ", ".join(br.KEYS) + ". In brand.json for every document, or in the header for one")
     return 0
 
 
@@ -122,6 +119,7 @@ def main(argv=None):
     s.add_argument("--brand", help="a brand.json file, in place of the one found near the document")
     s.add_argument("--no-brand", action="store_true", help="ignore brand.json")
     s.add_argument("--html", help=argparse.SUPPRESS)
+    s.add_argument("--keep-example", action="store_true", help=argparse.SUPPRESS)
     s.set_defaults(f=cmd_pdf)
     s = sub.add_parser("brand", help="write brand.json")
     s.add_argument("--file", default="brand.json")

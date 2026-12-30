@@ -82,12 +82,15 @@ Everything in these documents is fictional: the parts, the boards, the projects,
 ## Make them again
 
 Each folder has its PDF files at its root, and everything else in `src`: the Markdown, its figures and the
-images of the pages. The Markdown is a copy of the example of the skill, so the commands start from the skill:
+images of the pages. The figures are not in the skill: they were drawn with Tech Schematics.
 
 ```sh
-python3 skills/tech-docs/scripts/td.py pdf skills/tech-docs/assets/example-note.md --no-brand -o examples/note/note.pdf
-python3 skills/tech-docs/scripts/td.py pdf skills/tech-docs/assets/example-note.md --brand examples/tramontane/brand.json -o examples/note/note-tramontane.pdf
+python3 skills/tech-docs/scripts/td.py pdf examples/note/src/note.md --no-brand -o examples/note/note.pdf
+python3 skills/tech-docs/scripts/td.py pdf examples/note/src/note.md --brand examples/tramontane/brand.json -o examples/note/note-tramontane.pdf
 ```
+
+The tool refuses a document that still has the text of an example of the skill. These documents do, so add
+`--keep-example` to the two commands.
 
 ## Learn more
 

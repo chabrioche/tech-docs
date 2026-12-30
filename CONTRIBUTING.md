@@ -32,7 +32,7 @@ skills/tech-docs/              # The skill: this folder alone is enough for an a
     covers.md                  # The four cover pages
   assets/
     templates.json             # The list of templates: type, cover page, what the check asks for
-    example-<name>.md          # One complete document for each template, with its figures as .svg files
+    example-<name>.md          # One complete document for each template, with no figure
     base.css                   # The style that all templates share, and the cover pages
     template-<name>.css        # What one template changes
     brand.example.json         # A brand file to copy
@@ -96,7 +96,7 @@ Open an issue first, with the form "New template", to agree on what it covers. A
 
 1. One entry in `assets/templates.json`.
 2. `assets/template-<name>.css`, with only what differs from `base.css`.
-3. One complete and fictional example, `assets/example-<name>.md`, with its figures.
+3. One complete and fictional example, `assets/example-<name>.md`, with no figure: the skill holds no drawing.
 4. `references/template-<name>.md`, with the same sections as the other templates: best for, header,
    structure, how to write, anti-patterns, check list, example.
 5. One row in the table of `SKILL.md`, one cell in the table of templates of the README, and its PDF files in

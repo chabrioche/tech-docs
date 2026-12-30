@@ -17,22 +17,14 @@ document under it takes the brand. Every key is optional.
 }
 ```
 
-| Key | What it changes |
-| --- | --- |
-| `name` | The name in the page headers, and on the cover page when there is no logo |
-| `logo` | The logo at the top of the cover page. An SVG, PNG or JPEG file. The path starts at the folder of `brand.json` |
-| `color` | One accent colour, as `#rrggbb`: the rules, the bands of the titles, the head of the tables. Without it, they stay black |
-| `font_title` | The font of the titles and subtitles, cover page included |
-| `font_text` | The font of the text |
-| `confidentiality` | A line at the top of the cover page and at the bottom of each page, such as `Internal document` |
-| `footer` | The legal line at the bottom of each page |
-| `contact` | A site or an address at the bottom of the cover page |
-| `paper` | `A4` or `Letter`. The default is `A4` |
+`brand.json` takes every setting of [settings.md](settings.md): the name, the logo, the colour and the fonts,
+and also the cover page, the tables, the margins, the top and the bottom of each page. A setting in the header
+of a document wins over the same setting in `brand.json`.
 
 ## Rules
 
-- **The brand never changes the layout.** It changes the logo, the colour, the fonts and the legal lines. To
-  change where things are, choose another template or another cover page.
+- **The brand never moves the blocks of a template.** It changes the logo, the colour, the fonts, the lines
+  and the other settings. To change where things are, choose another template or another cover page.
 - **One colour.** The tool chooses black or white for the text on it. A pale colour gives a warning, because a
   rule in a pale colour is hard to see on white.
 - **A font is a file or a name.** A file is a `.woff2`, `.woff`, `.ttf` or `.otf` file next to `brand.json`: it

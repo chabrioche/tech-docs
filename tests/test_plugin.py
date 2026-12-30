@@ -49,6 +49,8 @@ class Manifests(unittest.TestCase):
     def test_versions_are_the_same(self):
         versions = {name: load(name)["version"] for name in ("plugin.json", "gemini-extension.json", "package.json")}
         self.assertEqual(len(set(versions.values())), 1, versions)
+        tool = (ROOT / "skills" / "tech-docs" / "scripts" / "tdlib" / "__init__.py").read_text(encoding="utf-8")
+        self.assertIn(f'VERSION = "{versions["plugin.json"]}"', tool, "the tool writes this version in each PDF")
         # Claude Code follows the commits when its manifest has no version.
         self.assertNotIn("version", load(".claude-plugin/plugin.json"))
 

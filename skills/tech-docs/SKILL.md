@@ -126,6 +126,9 @@ Correct every `error` and run the command again, until it says `wrote docs/th12/
 stop the PDF: read it, and correct it if it is right. Then give the PDF to the user, and keep the folder: its
 `src` is what makes the document again.
 
+The tool writes the title, the author, the reference, the revision and its own version in the properties of the
+PDF. You have nothing to do for this.
+
 If the tool says `no browser found`, do not try another way to make a PDF. Give the Markdown file to the user,
 and say that the PDF needs Chrome, Chromium or Edge on the machine.
 
@@ -133,7 +136,8 @@ and say that the PDF needs Chrome, Chromium or Edge on the machine.
 
 Do not start again, and never change the PDF itself. The PDF is made from `src`.
 
-1. Find the folder of the document, and open `src/<name>.md`.
+1. Find the folder of the document, and open `src/<name>.md`. `td.py status <folder>` says if its PDF is up to
+   date with its sources.
 2. Change only what the user asks for. Keep the rest of the text as it is.
 3. If the header has `revision` or `date`, update them. A `spec` has a revision history: add a row.
 4. Run `td.py pdf` on the folder again. The numbers and the table of contents follow.

@@ -140,8 +140,33 @@ footer_right: {page} / {pages}
 ---
 ```
 
-The list of the settings is in [settings.md](skills/tech-docs/references/settings.md). A setting in `brand.json`
-works for every document of a folder, and a setting in the header works for one document.
+Here is what you can change in every template. A setting in `brand.json` works for every document of a folder,
+and a setting in the header works for one document.
+
+| You can change | Setting | Values |
+| --- | --- | --- |
+| The name of the company | `name` | Text |
+| The logo and its size | `logo`, `logo_size` | An SVG, PNG or JPEG file, 5 to 30 mm |
+| The accent colour | `color` | `#rrggbb`. Black by default |
+| The font of the titles and of the text | `font_title`, `font_text` | A font file or the name of a font |
+| The size of the text | `text_size` | 8 to 12 points |
+| Justified text or not | `justify` | `yes`, `no` |
+| The size of the paper | `paper` | `A4`, `Letter` |
+| The left and right margins | `margin` | 10 to 30 mm |
+| The cover page | `cover` | `band`, `bottom`, `centered`, `classic`, `none` |
+| The kind of document that is shown | `type` | Text, such as `Application note` |
+| The language of the fixed words | `lang` | `en`, `fr` |
+| The numbers of the titles | `numbering` | `yes`, `no` |
+| The table of contents and its depth | `contents`, `contents_depth` | `yes`, `short`, `no`, and 1 to 5 levels |
+| A new page for each section | `new_page` | `yes`, `no` |
+| The look of the tables | `tables` | `grid`, `lines`, `plain` |
+| The top of each page | `header_left`, `header_right` | Text, with fields such as `{number}` |
+| The bottom of each page | `footer_left`, `footer_right` | Text, with fields such as `{page}` and `{pages}` |
+| A confidentiality line | `confidentiality` | Text, such as `Internal document` |
+| A legal line and a contact | `footer`, `contact` | Text |
+| A watermark across each page | `watermark` | Text, such as `Draft` |
+
+The details of each setting are in [settings.md](skills/tech-docs/references/settings.md).
 
 ### The contents and the pages
 
@@ -163,6 +188,15 @@ on or off in any template.
 Each document has its own folder: the PDF at its root, and everything that makes it in `src`. To change a
 document later, your agent changes the Markdown file in `src` and makes the PDF again. The tool keeps a copy of
 the brand in `src/brand`, so the folder still works when you move it or send it alone.
+
+The PDF carries its own record, with no file to keep next to it. Its properties hold the title, the author,
+the reference, the revision, the status, and the version of the tool that made it. One command says if a PDF
+is still up to date with its sources:
+
+```text
+$ td.py status docs/th12
+docs/th12/th12.pdf is older than its sources: the Markdown file, a figure or the brand changed. Run `td.py pdf docs/th12`
+```
 
 ### The figures
 

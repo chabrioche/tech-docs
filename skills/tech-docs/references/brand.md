@@ -31,11 +31,17 @@ of a document wins over the same setting in `brand.json`.
   works on every machine. A name, such as `Inter`, works only where this font is installed. Prefer a file.
 - **Only what the user gives.** Do not invent a logo, a colour or a legal line for a real company. Ask for them.
 
+## The copy of the brand
+
+When `td.py pdf` makes a document with a brand, it copies `brand.json`, the logo and the font files into
+`src/brand`, in the folder of the document. A `brand.json` in a folder above always wins. The copy is used only
+when there is none, for example after the folder was moved or sent alone. Do not change the copy by hand.
+
 ## Commands
 
 ```sh
 td.py brand --name "Tramontane" --logo logo.svg --color "#fa500f"     # Write brand.json here
 td.py brand --font-title SpaceGrotesk.ttf                              # Add or change one key
-td.py pdf doc.md --no-brand                                            # One PDF without the brand
-td.py pdf doc.md --brand ../other/brand.json                           # One PDF with another brand
+td.py pdf docs/th12 --no-brand                                         # One PDF without the brand
+td.py pdf docs/th12 --brand other/brand.json                           # One PDF with another brand
 ```

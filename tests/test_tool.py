@@ -95,8 +95,8 @@ class Checks(unittest.TestCase):
         source = ASSETS / "example-note.md"
         self.assertEqual(build.check(md.read(example), source), [], "the example itself is good")
         with tempfile.TemporaryDirectory() as tmp:
-            copy = Path(tmp) / "a.md"
-            self.assertEqual(run("new", "note", copy)[0], 0)
+            copy = Path(tmp) / "a" / "src" / "a.md"
+            self.assertEqual(run("new", "note", Path(tmp) / "a")[0], 0)
             found = build.check(md.read(copy.read_text(encoding="utf-8")), copy)
         self.assertTrue(found and all("still the text of the example" in p[2] for p in found), found)
 
@@ -166,10 +166,13 @@ class Pages(unittest.TestCase):
 
     def test_a_manual_has_its_contents_and_a_report_its_results(self):
         manual = self.page("manual", {})
-        self.assertIn('<div class="toc">', manual)
-        self.assertIn('<li><a href="#s4">4. Troubleshooting</a></li>', manual)
+        self.assertIn('<section class="contents">', manual)
+        self.assertIn('<a href="#s4"><span>4. Troubleshooting</span><i></i><b></b></a>', manual)
+        self.assertIn("h2 { break-before: page;", manual)
         self.assertIn('<h2 id="s4">4. Troubleshooting</h2>', manual)
-        self.assertNotIn('<div class="toc">', self.page("note", {}))
+        note = self.page("note", {})
+        self.assertNotIn('class="contents"', note)
+        self.assertNotIn("h2 { break-before: page;", note)
         self.assertIn('<td class="pass">Pass</td>', self.page("report", {}))
         self.assertIn("<span>Tested by</span>", self.page("report", {}))
 
@@ -190,7 +193,7 @@ class Pages(unittest.TestCase):
 
     def test_the_settings_of_the_header(self):
         page = self.settings("cover: none\ntype: Qualification report\ntext_size: 11\nmargin: 25\nnumbering: no\n"
-                             "contents: yes\njustify: no\ntables: plain\nwatermark: Draft\n"
+                             "contents: short\nnew_page: no\njustify: no\ntables: plain\nwatermark: Draft\n"
                              "header_left: {number} for {name}\nfooter_right: {page} / {pages}\nfooter_left: none\n")
         for words in ("Qualification report", "html { font-size: 11pt; }", "margin-left: 25mm", '<div class="toc">',
                       '<h2 id="s3">Results</h2>', "text-align: left", "td { border: 0; }", '<div class="wm"><span>Draft</span>',
@@ -198,6 +201,15 @@ class Pages(unittest.TestCase):
                       '@bottom-left { content: ""; }'):
             self.assertIn(words, page)
         self.assertNotIn('class="cover', page)
+        self.assertNotIn("h2 { break-before: page;", page)
+
+    def test_the_contents_get_the_page_of_each_title(self):
+        source = ASSETS / "example-report.md"
+        doc = md.read(source.read_text(encoding="utf-8"))
+        page = build.page(doc, source, {}, {"s3": 4, "s3_1": 5})
+        self.assertIn('<a href="#s3"><span>3. Results</span><i></i><b>4</b></a>', page)
+        self.assertIn('<li class="l3"><a href="#s3_1"><span>3.1 Output voltage</span><i></i><b>5</b></a>', page)
+        self.assertIn('<h3 id="s3_1">3.1 Output voltage</h3>', page)
 
     def test_the_header_wins_over_the_brand(self):
         brand = {"color": "#fa500f", "cover": "band", "tables": "lines"}
@@ -225,15 +237,18 @@ class Pages(unittest.TestCase):
 
 
 class Commands(unittest.TestCase):
-    def test_new_copies_the_example(self):
+    def test_new_makes_the_folder_of_the_document(self):
         with tempfile.TemporaryDirectory() as tmp:
-            file = Path(tmp) / "docs" / "a.md"
-            code, out = run("new", "datasheet", file)
+            folder = Path(tmp) / "docs" / "th12"
+            code, out = run("new", "datasheet", folder)
             self.assertEqual(code, 0, out)
-            self.assertTrue(file.is_file())
-            self.assertEqual([f.name for f in file.parent.iterdir()], ["a.md"])
-            self.assertEqual(run("new", "datasheet", file)[0], 1, "it does not write over a file")
-            self.assertEqual(run("new", "book", Path(tmp) / "b.md")[0], 1)
+            self.assertEqual([f.name for f in folder.iterdir()], ["src"])
+            self.assertEqual([f.name for f in (folder / "src").iterdir()], ["th12.md"])
+            self.assertEqual(run("new", "datasheet", folder)[0], 1, "it does not write over a folder")
+            self.assertEqual(run("new", "book", Path(tmp) / "b")[0], 1)
+            self.assertEqual(td.source_of(folder), (folder / "src" / "th12.md", None))
+            self.assertEqual(td.source_of(folder / "src" / "th12.md")[0], folder / "src" / "th12.md")
+            self.assertIn("no file or folder", td.source_of(Path(tmp) / "nothing")[1])
 
     def test_pdf_stops_on_an_error(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -267,6 +282,38 @@ class Pdf(unittest.TestCase):
                     self.assertEqual(code, 0, text)
                     self.assertEqual(out.read_bytes()[:5], b"%PDF-")
                     self.assertGreater(out.stat().st_size, 20000)
+
+    def test_the_pdf_goes_to_the_root_of_the_folder_and_the_brand_stays_with_it(self):
+        brand = next((ROOT / "examples").glob("*/brand.json"))
+        with tempfile.TemporaryDirectory() as tmp:
+            company = Path(tmp) / "company"
+            folder = company / "docs" / "dn31"
+            self.assertEqual(run("new", "note", folder)[0], 0)
+            for file in brand.parent.iterdir():
+                (company / file.name).write_bytes(file.read_bytes())
+            code, text = run("pdf", folder, "--keep-example")
+            self.assertEqual(code, 0, text)
+            self.assertEqual(sorted(f.name for f in folder.iterdir()), ["dn31.pdf", "src"])
+            self.assertEqual((folder / "dn31.pdf").read_bytes()[:5], b"%PDF-")
+            kept = folder / "src" / "brand"
+            self.assertTrue((kept / "brand.json").is_file() and (kept / "logo.svg").is_file())
+            # The folder moves alone: the copy of the brand is used.
+            moved = Path(tmp) / "moved"
+            folder.rename(moved)
+            code, text = run("pdf", moved / "src" / "dn31.md", "--keep-example")
+            self.assertEqual(code, 0, text)
+            self.assertIn("brand of the copy", text)
+            self.assertNotIn("error", text)
+            self.assertTrue((moved / "dn31.pdf").is_file())
+
+    def test_the_pages_of_the_titles_are_read_from_the_pdf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "a.pdf"
+            self.assertEqual(run("pdf", ASSETS / "example-manual.md", "-o", out, "--no-brand")[0], 0)
+            pages = browser.pages(out)
+            self.assertEqual(sorted(pages), ["s1", "s2", "s3", "s4"])
+            self.assertEqual(pages["s1"], 4, "after the cover page, the contents and the first page")
+            self.assertEqual(browser.pages(Path(tmp) / "nothing.pdf"), {})
 
     def test_a_pdf_with_the_brand_of_the_examples(self):
         brand = next((ROOT / "examples").glob("*/brand.json"))

@@ -40,4 +40,4 @@ A user guide, an installation guide or a procedure: steps that somebody follows 
 
 ## Example
 
-[example-manual.md](../assets/example-manual.md): The installation guide of a fictional sensor board. Copy it with `td.py new manual FILE.md`.
+[example-manual.md](../assets/example-manual.md): The installation guide of a fictional sensor board. Copy it with `td.py new manual FOLDER`.

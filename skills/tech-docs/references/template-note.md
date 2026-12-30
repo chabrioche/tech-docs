@@ -36,4 +36,4 @@ Give `number`, `author`, `to`, `date` and `status`: they make the head of the me
 
 ## Example
 
-[example-note.md](../assets/example-note.md): A fictional design note about reminders by SMS for a library. Copy it with `td.py new note FILE.md`.
+[example-note.md](../assets/example-note.md): A fictional design note about reminders by SMS for a library. Copy it with `td.py new note FOLDER`.

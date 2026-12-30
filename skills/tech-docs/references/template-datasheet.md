@@ -40,4 +40,4 @@ A part, a module or a product that somebody will choose, connect and use. One do
 
 ## Example
 
-[example-datasheet.md](../assets/example-datasheet.md): The TH-12, a fictional temperature sensor with an SPI bus. Copy it with `td.py new datasheet FILE.md`.
+[example-datasheet.md](../assets/example-datasheet.md): The TH-12, a fictional temperature sensor with an SPI bus. Copy it with `td.py new datasheet FOLDER`.

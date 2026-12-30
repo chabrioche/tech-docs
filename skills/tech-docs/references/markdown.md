@@ -31,7 +31,7 @@ The file starts with `---`, then one `key: value` per line, then `---`. The keys
 
 - `# Title`: the title is the `title` key of the header.
 - HTML tags. The tool stops with an error.
-- An image from a web address. A figure is an SVG, PNG or JPEG file next to the document.
+- An image from a web address. A figure is an SVG, PNG or JPEG file in `src`, next to the Markdown file.
 - Footnotes, definition lists, task lists, a table inside a list, a third level of list.
 - A `|` inside a cell of a table. Write the word "or", or put the mathematics in an equation.
 

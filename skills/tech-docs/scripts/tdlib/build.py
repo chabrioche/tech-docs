@@ -106,14 +106,14 @@ def cssq(text):
     return '"' + str(text).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ") + '"'
 
 
-def page(doc, source, brand):
+def page(doc, source, brand, pages=None):
     """The whole HTML page of a checked document."""
     meta = doc.meta
     brand = settings(doc, source, brand)
     t = dict(templates()[meta["template"]])
-    for key, name_ in (("numbering", "numbered"), ("contents", "toc")):
-        if key in brand:
-            t[name_] = brand[key] == "yes"
+    if "numbering" in brand:
+        t["numbered"] = brand["numbering"] == "yes"
+    contents = brand.get("contents") or ("yes" if t.get("toc") else "no")
     lang = brand.get("lang", "en")
     w = {**WORDS[lang], **{k: v.get(lang, v["en"]) for k, v in t.get("words", {}).items()}}
     maths = []
@@ -159,10 +159,9 @@ def page(doc, source, brand):
                     num = f"{count['h2']}.{count['h3']} "
                 if not t["numbered"] or re.match(r"\d", text):
                     num = ""
-                if level == 2:
-                    toc.append(f'<a href="#s{count["h2"]}">{num}{il(text)}</a>')
-                mark = f' id="s{count["h2"]}"' if level == 2 else ""
-                out.append(f"<h{level}{mark}>{num}{il(text)}</h{level}>")
+                anchor = f"s{count['h2']}" if level == 2 else f"s{count['h2']}_{count['h3']}"
+                toc.append((level, anchor, f"{num}{il(text)}"))
+                out.append(f'<h{level} id="{anchor}">{num}{il(text)}</h{level}>')
             elif kind_ == "list":
                 out.append(_list(data, il))
             elif kind_ == "code":
@@ -211,9 +210,14 @@ def page(doc, source, brand):
     rows = "".join(f"<div><span>{e(w[k])}</span><b>{il(meta[k])}</b></div>" for k in t["meta"] if meta.get(k))
     ctl = f'<div class="ctl">{rows}</div>' if rows else ""
     front = f'<div class="front">{front}</div>' if front else ""
-    if t.get("toc") and toc:
+    toc_page = ""
+    if contents == "short" and toc:
         front += (f'<div class="toc"><p class="lab">{e(w["contents"])}</p><ul>'
-                  + "".join(f"<li>{x}</li>" for x in toc) + "</ul></div>")
+                  + "".join(f'<li><a href="#{m}">{x}</a></li>' for level, m, x in toc if level == 2) + "</ul></div>")
+    elif contents == "yes" and toc:
+        rows = "".join(f'<li class="l{level}"><a href="#{m}"><span>{x}</span><i></i><b>{(pages or {}).get(m, "")}</b></a></li>'
+                       for level, m, x in toc)
+        toc_page = f'<section class="contents"><p class="ct">{e(w["contents"])}</p><ul>{rows}</ul></section>'
     # The cover page.
     cover = brand.get("cover") or t["cover"]
     name = brand.get("name", "")
@@ -249,6 +253,8 @@ def page(doc, source, brand):
     if "justify" in brand:
         how = "justify; hyphens: auto" if brand["justify"] == "yes" else "left; hyphens: manual"
         extra += f"body p, body li {{ text-align: {how}; }}\n"
+    if (brand.get("new_page") or ("yes" if t.get("new_page") else "no")) == "yes":
+        extra += "h2 { break-before: page; margin-top: 0; }\n"
     if "tables" in brand:
         extra += TABLES[brand["tables"]] + "\n"
     mark = f'<div class="wm"><span>{e(brand["watermark"])}</span></div>' if brand.get("watermark") else ""
@@ -288,7 +294,7 @@ def page(doc, source, brand):
                "var s=M[+e.getAttribute('data-n')];try{katex.render(s,e,{displayMode:e.hasAttribute('data-d'),"
                "throwOnError:false})}catch(x){e.textContent=s}})});</script>")
     return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{e(title)}</title>'
-            f"<style>{css}</style>{tex}</head><body>{mark}{cov}{mast}{head}{ctl}{front}\n{body}</body></html>")
+            f"<style>{css}</style>{tex}</head><body>{mark}{cov}{toc_page}{mast}{head}{ctl}{front}\n{body}</body></html>")
 
 
 def _list(items, il):

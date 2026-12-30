@@ -12,7 +12,8 @@
       "Features",
       "Description"
     ],
-    "sections": 1
+    "sections": 1,
+    "new_page": true
   },
   "spec": {
     "for": "A specification or a design document",
@@ -34,7 +35,8 @@
       "Revision history"
     ],
     "sections": 1,
-    "toc": true
+    "toc": true,
+    "new_page": true
   },
   "note": {
     "for": "A technical note or a proposal to review",
@@ -84,7 +86,8 @@
     "front": [
       "Before you start"
     ],
-    "sections": 2
+    "sections": 2,
+    "new_page": true
   },
   "report": {
     "for": "A test report or a measurement report",
@@ -112,6 +115,7 @@
         "fr": "Essai par"
       }
     },
-    "toc": true
+    "toc": true,
+    "new_page": true
   }
 }

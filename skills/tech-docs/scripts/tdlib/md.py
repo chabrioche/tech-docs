@@ -2,7 +2,9 @@
 import html
 import re
 
-KEYS = ("template", "title", "subtitle", "number", "revision", "date", "status", "author", "to", "cover", "lang")
+from .brand import KEYS as SETTINGS
+
+KEYS = ("template", "title", "subtitle", "number", "revision", "date", "status", "author", "to") + tuple(SETTINGS)
 
 
 class Doc:

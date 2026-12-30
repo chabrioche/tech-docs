@@ -37,11 +37,11 @@ $$T = \frac{D}{128}\ \text{°C}$$
 
 For example, $D$ = 0x0BC0 = 3008 gives $T$ = 23.5 °C, and $D$ = 0xF600 = −2560 gives $T$ = −20 °C.
 
-![Block diagram. The measurement goes from left to right, in gray. The SPI port reads and writes the registers, and the comparator drives the INT pin.](example-datasheet-block-diagram.svg)
+![Block diagram. The measurement goes from left to right, in gray. The SPI port reads and writes the registers, and the comparator drives the INT pin.](block-diagram.svg)
 
 ## Pins
 
-![The pins of the SOIC-8 package, seen from the top. A bar above a name says that the pin is active low.](example-datasheet-pinout.svg)
+![The pins of the SOIC-8 package, seen from the top. A bar above a name says that the pin is active low.](pinout.svg)
 
 Table: Function of each pin.
 

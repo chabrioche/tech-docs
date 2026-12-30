@@ -60,6 +60,10 @@ td { border: 0.5pt solid #9a9a9a; border-left-color: #111111; border-right-color
 tbody tr:nth-child(even) td { background: #f6f6f6; }
 tr { break-inside: avoid; }
 
+/* A word across each page, such as DRAFT. */
+.wm { position: fixed; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; z-index: 9; pointer-events: none; }
+.wm span { font: 700 96pt {{sans}}; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(0, 0, 0, 0.08); transform: rotate(-38deg); white-space: nowrap; }
+
 /* The cover page: white, with text only. Four layouts. */
 .cover { page: cover; width: {{page_w}}; height: calc({{page_h}} - 0.5mm); position: relative; overflow: hidden; break-after: page; font-family: {{sans}}; color: #111111; }
 .cover p { margin: 0; text-align: left; hyphens: none; }

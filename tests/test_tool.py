@@ -75,8 +75,8 @@ class Checks(unittest.TestCase):
             "no template": (HEAD.replace("template: note\n", ""), "needs a `template` key"),
             "unknown template": (HEAD.replace("note", "book"), "unknown template"),
             "no title": (HEAD.replace("title: A test\n", ""), "needs a `title` key"),
-            "unknown cover": (HEAD.replace("title", "cover: big\ntitle"), "unknown cover"),
-            "unknown lang": (HEAD.replace("title", "lang: de\ntitle"), "unknown lang"),
+            "unknown cover": (HEAD.replace("title", "cover: big\ntitle"), "`cover` in the header must be one of"),
+            "unknown lang": (HEAD.replace("title", "lang: de\ntitle"), "`lang` in the header must be one of"),
             "title line": (HEAD + "# Title\n", "no `# Title` line"),
             "missing figure": (HEAD + "![A caption](nothing.svg)\n", "no file nothing.svg"),
             "figure on the web": (HEAD + "![A caption](https://a.example/a.png)\n", "not a web address"),
@@ -161,7 +161,7 @@ class Pages(unittest.TestCase):
 
     def test_numbers_are_added(self):
         page = self.page("datasheet", {})
-        for words in ("<h2>1. Description</h2>", "<strong>Figure 1.</strong>", "<strong>Table 1.</strong>", '<span class="eqn">(1)</span>'):
+        for words in ("<h2>1. Description</h2>", "<strong>Table 1.</strong>", '<span class="eqn">(1)</span>'):
             self.assertIn(words, page)
 
     def test_a_manual_has_its_contents_and_a_report_its_results(self):
@@ -170,6 +170,49 @@ class Pages(unittest.TestCase):
         self.assertIn("<li>4. Troubleshooting</li>", manual)
         self.assertNotIn('<div class="toc">', self.page("note", {}))
         self.assertIn('<td class="pass">Pass</td>', self.page("report", {}))
+        self.assertIn("<span>Tested by</span>", self.page("report", {}))
+
+    def test_a_figure_of_the_user_gets_its_number(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "a.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="50"/>')
+            source = Path(tmp) / "a.md"
+            doc = md.read(HEAD + "![A caption](a.svg)\n")
+            self.assertEqual(build.check(doc, source), [])
+            self.assertIn("<strong>Figure 1.</strong> A caption", build.page(doc, source, {}))
+
+    def settings(self, lines, brand=None):
+        source = ASSETS / "example-report.md"
+        text = source.read_text(encoding="utf-8").replace("---\n", "---\n" + lines, 1)
+        doc = md.read(text)
+        self.assertEqual(build.check(doc, source), [])
+        return build.page(doc, source, brand or {})
+
+    def test_the_settings_of_the_header(self):
+        page = self.settings("cover: none\ntype: Qualification report\ntext_size: 11\nmargin: 25\nnumbering: no\n"
+                             "contents: yes\njustify: no\ntables: plain\nwatermark: Draft\n"
+                             "header_left: {number} for {name}\nfooter_right: {page} / {pages}\nfooter_left: none\n")
+        for words in ("Qualification report", "html { font-size: 11pt; }", "margin-left: 25mm", '<div class="toc">',
+                      "<h2>Results</h2>", "text-align: left", "td { border: 0; }", '<div class="wm"><span>Draft</span>',
+                      '@top-left { content: "SB4-TR-012 for "; }', '@bottom-right { content: counter(page) " / " counter(pages); }',
+                      '@bottom-left { content: ""; }'):
+            self.assertIn(words, page)
+        self.assertNotIn('class="cover', page)
+
+    def test_the_header_wins_over_the_brand(self):
+        brand = {"color": "#fa500f", "cover": "band", "tables": "lines"}
+        self.assertIn("cv-band", self.settings("", brand))
+        page = self.settings("color: #0b5fff\ncover: centered\n", brand)
+        self.assertIn("cv-centered", page)
+        self.assertIn("#0b5fff", page)
+        self.assertNotIn("#fa500f", page)
+
+    def test_a_wrong_setting_is_an_error(self):
+        for line, words in (("text_size: 40", "a number from 8 to 12"), ("tables: round", "must be one of grid, lines, plain"),
+                            ("numbering: maybe", "must be yes or no"), ("color: orange", "must look like #0b5fff"),
+                            ("logo: nothing.svg", "no file nothing.svg")):
+            with self.subTest(line=line):
+                found = problems(HEAD.replace("title", line + "\ntitle"))
+                self.assertTrue(any(words in p[2] for p in found), found)
 
     def test_french_words(self):
         source = ASSETS / "example-note.md"
@@ -181,13 +224,13 @@ class Pages(unittest.TestCase):
 
 
 class Commands(unittest.TestCase):
-    def test_new_copies_the_example_and_its_figures(self):
+    def test_new_copies_the_example(self):
         with tempfile.TemporaryDirectory() as tmp:
             file = Path(tmp) / "docs" / "a.md"
             code, out = run("new", "datasheet", file)
             self.assertEqual(code, 0, out)
             self.assertTrue(file.is_file())
-            self.assertTrue((file.parent / "example-datasheet-pinout.svg").is_file())
+            self.assertEqual([f.name for f in file.parent.iterdir()], ["a.md"])
             self.assertEqual(run("new", "datasheet", file)[0], 1, "it does not write over a file")
             self.assertEqual(run("new", "book", Path(tmp) / "b.md")[0], 1)
 

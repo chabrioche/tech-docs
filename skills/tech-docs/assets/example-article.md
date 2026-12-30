@@ -15,8 +15,6 @@ transfer function has one zero at the origin and one pole at $-1/(RC)$.
 
 ## The circuit
 
-![An RC high-pass filter. The capacitor $C$ is in series with the signal, and the output $v_\text{out}$ is across the resistor $R$. Here $R$ = 10 kΩ and $C$ = 100 nF.](example-article-high-pass-circuit.svg)
-
 For a sine input of frequency $f$, with $\omega = 2\pi f$, the impedance of the capacitor is
 $Z_C = 1/(\mathrm{j}\omega C)$. The two parts carry the same current, so they make a voltage divider:
 
@@ -35,8 +33,6 @@ The modulus and the argument of $H$ are
 $$\lvert H \rvert = \frac{x}{\sqrt{1 + x^{2}}}, \qquad \arg H = 90° - \arctan x$$
 
 and the gain in decibels is $G = 20 \log_{10} \lvert H \rvert$.
-
-![The Bode plot of the filter, from equation (3). The dashed lines are the asymptotes, and the dotted line is the cut-off frequency.](example-article-high-pass-bode.svg)
 
 Table: Three regions of the Bode plot.
 

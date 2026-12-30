@@ -50,13 +50,13 @@ $$3.20\ \text{V} \le V_\text{out} \le 3.40\ \text{V}$$
 
 The 79 values are in classes of 10 mV (figure 1). They are all between 3.26 V and 3.34 V.
 
-![Output voltage of the 79 boards of lot 12, in classes of 10 mV. The dashed line is the mean.](example-report-output-voltage.svg)
+![Output voltage of the 79 boards of lot 12, in classes of 10 mV. The dashed line is the mean.](output-voltage.svg)
 
 ### Supply current
 
 The supply current of the sample board is under its limit in each mode (figure 2).
 
-![Supply current of the sample board in each power mode.](example-report-supply-current.svg)
+![Supply current of the sample board in each power mode.](supply-current.svg)
 
 Table: Results against the limits.
 

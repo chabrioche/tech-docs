@@ -46,16 +46,10 @@ probe has a noise under 0.1 K, far under $\Delta T$: the noise alone cannot move
 
 ## Structure
 
-![The layers of the firmware. Each layer uses only the layers under it. White parts are our code, gray parts are libraries, and the light gray part is the hardware.](example-spec-layers.svg)
-
-![The files of the project. A folder is in bold. The text at the right says what a line holds.](example-spec-files.svg)
-
 ## Flash memory
 
-The microcontroller has 256 KB of flash memory from 0x0800 0000 (figure 3). The three regions fill it:
+The microcontroller has 256 KB of flash memory from 0x0800 0000. The three regions fill it:
 16 + 224 + 16 = 256 KB.
-
-![The flash memory. The highest address is at the top, and the heights are not to scale.](example-spec-flash-map.svg)
 
 Table: Regions of the flash memory. The size of a region is the next start address less its own.
 

@@ -9,7 +9,7 @@ from . import md
 
 SKILL = Path(__file__).resolve().parents[2]
 ASSETS = SKILL / "assets"
-COVERS = ("band", "bottom", "centered", "classic")
+COVERS = br.COVERS
 PAPER = {"a4": ("A4", "210mm", "297mm"), "letter": ("Letter", "215.9mm", "279.4mm")}
 WORDS = {
     "en": {"figure": "Figure", "table": "Table", "page": '"Page " counter(page) " of " counter(pages)',
@@ -27,7 +27,37 @@ def templates():
     return json.loads((ASSETS / "templates.json").read_text(encoding="utf-8"))
 
 
-def check(doc, source, brand_problems=()):
+TABLES = {
+    "grid": "table { width: 100%; margin: 0; border: 0.75pt solid #111111; } "
+            "th { background: {{tint}}; border: 0.5pt solid #111111; } "
+            "td { border: 0.5pt solid #9a9a9a; border-left-color: #111111; border-right-color: #111111; } "
+            "tbody tr:nth-child(even) td { background: #f6f6f6; }",
+    "lines": "table { border: 0; border-top: 1pt solid {{acc}}; border-bottom: 1pt solid {{acc}}; } "
+             "th { background: none; border: 0; border-bottom: 0.5pt solid #111111; } "
+             "td { border: 0; border-bottom: 0.25pt solid #c8c8c8; } tbody tr:nth-child(even) td { background: none; }",
+    "plain": "table { border: 0; } th { background: none; border: 0; border-bottom: 0.5pt solid #111111; } "
+             "td { border: 0; } tbody tr:nth-child(even) td { background: none; }",
+}
+BOXES = {"header_left": "top-left", "header_right": "top-right", "footer_left": "bottom-left", "footer_right": "bottom-right"}
+
+
+def settings(doc, source, brand, problems=None):
+    """The settings of one document: those of brand.json, then those of its header, which win."""
+    own = br.settle({k: v for k, v in doc.meta.items() if k in br.KEYS}, Path(source).parent, "the header", 1,
+                    [] if problems is None else problems)
+    return {**brand, **own}
+
+
+def content(text, fields):
+    """A line of a page header or footer, as a CSS value. {page} and {pages} are counters, the rest is text."""
+    if text.strip().lower() == "none":
+        return '""'
+    text = re.sub(r"\{(\w+)\}", lambda m: m.group(0) if m.group(1) in ("page", "pages") else fields.get(m.group(1), m.group(0)), text)
+    parts = [f"counter({x[1:-1]})" if x in ("{page}", "{pages}") else cssq(x) for x in re.split(r"(\{pages?\})", text) if x]
+    return " ".join(parts) or '""'
+
+
+def check(doc, source, brand_problems=(), keep_example=False):
     """All the faults of a document: a list of (level, line, text), errors first by line."""
     problems = list(doc.problems) + list(brand_problems)
     meta, known = doc.meta, templates()
@@ -42,10 +72,7 @@ def check(doc, source, brand_problems=()):
         add("error", 1, f"unknown template `{name}`: choose one of " + ", ".join(known))
     if not meta.get("title"):
         add("error", 1, "the header needs a `title` key: it is the name on the cover page")
-    if meta.get("cover") and meta["cover"] not in COVERS + ("none",):
-        add("error", 1, f"unknown cover `{meta['cover']}`: choose one of " + ", ".join(COVERS) + ", none")
-    if meta.get("lang", "en") not in WORDS:
-        add("error", 1, f"unknown lang `{meta['lang']}`: choose one of " + ", ".join(WORDS))
+    settings(doc, source, {}, problems)
     for kind, line, data in doc.blocks:
         if kind == "fig":
             file = (source.parent / data[1])
@@ -67,7 +94,7 @@ def check(doc, source, brand_problems=()):
         if sum(1 for b in doc.blocks if b[0] == "h" and b[2][0] == 2) < t["sections"]:
             add("error", 1, f"a {name} needs at least {t['sections']} section with a `##` title")
         example = ASSETS / f"example-{name}.md"
-        if example.is_file() and example.resolve() != source.resolve():
+        if example.is_file() and example.resolve() != source.resolve() and not keep_example:
             old = {b[2] for b in md.read(example.read_text(encoding="utf-8")).blocks if b[0] == "p" and len(b[2]) > 60}
             same = [b[1] for b in doc.blocks if b[0] == "p" and b[2] in old]
             for line in same[:3]:
@@ -82,16 +109,20 @@ def cssq(text):
 def page(doc, source, brand):
     """The whole HTML page of a checked document."""
     meta = doc.meta
-    t = templates()[meta["template"]]
-    lang = meta.get("lang", "en")
-    w = WORDS[lang]
+    brand = settings(doc, source, brand)
+    t = dict(templates()[meta["template"]])
+    for key, name_ in (("numbering", "numbered"), ("contents", "toc")):
+        if key in brand:
+            t[name_] = brand[key] == "yes"
+    lang = brand.get("lang", "en")
+    w = {**WORDS[lang], **{k: v.get(lang, v["en"]) for k, v in t.get("words", {}).items()}}
     maths = []
     e = html.escape
 
     def il(text):
         return md.inline(text, maths)
 
-    kind = t["type"].get(lang, t["type"]["en"])
+    kind = brand.get("type") or t["type"].get(lang, t["type"]["en"])
     title, sub, number = meta["title"], meta.get("subtitle", ""), meta.get("number", "")
     rev = f"{w['revision']} {meta['revision']}" if meta.get("revision") else ""
     # The blocks.
@@ -183,7 +214,7 @@ def page(doc, source, brand):
         front += (f'<div class="toc"><p class="lab">{e(w["contents"])}</p><ul>'
                   + "".join(f"<li>{x}</li>" for x in toc) + "</ul></div>")
     # The cover page.
-    cover = meta.get("cover") or t["cover"]
+    cover = brand.get("cover") or t["cover"]
     name = brand.get("name", "")
     foot = " · ".join(x for x in (brand.get("footer"), brand.get("contact")) if x)
     conf = brand.get("confidentiality", "")
@@ -202,6 +233,24 @@ def page(doc, source, brand):
     # The style.
     color = brand.get("color", "#111111")
     paper = PAPER[brand.get("paper", "A4").lower()]
+    fields = {k: meta.get(k, "") for k in ("title", "subtitle", "number", "revision", "date", "status", "author")}
+    fields.update(name=name, type=kind)
+    extra = ""
+    for key, box in BOXES.items():
+        if key in brand:
+            extra += f"@page {{ @{box} {{ content: {content(brand[key], fields)}; }} }}\n"
+    if "text_size" in brand:
+        extra += f"html {{ font-size: {brand['text_size']:g}pt; }}\n"
+    if "margin" in brand:
+        extra += f"@page {{ margin-left: {brand['margin']:g}mm; margin-right: {brand['margin']:g}mm; }}\n"
+    if "logo_size" in brand:
+        extra += f".c-top .logo {{ max-height: {brand['logo_size']:g}mm; max-width: 100mm; }}\n"
+    if "justify" in brand:
+        how = "justify; hyphens: auto" if brand["justify"] == "yes" else "left; hyphens: manual"
+        extra += f"body p, body li {{ text-align: {how}; }}\n"
+    if "tables" in brand:
+        extra += TABLES[brand["tables"]] + "\n"
+    mark = f'<div class="wm"><span>{e(brand["watermark"])}</span></div>' if brand.get("watermark") else ""
     faces, fonts = "", {}
     for key, default in (("font_title", None), ("font_text", None)):
         value = brand.get(key)
@@ -227,6 +276,7 @@ def page(doc, source, brand):
     if "font_title" in fonts:
         css += (f"\nh1, h2, h3, .mast .short, .mast .doc b, .front p.lab, .c-t, .c-k "
                 f"{{ font-family: {fonts['font_title']}, {SANS}; }}\n")
+    css += extra
     css = re.sub(r"\{\{(\w+)\}\}", lambda m: tokens[m.group(1)], css)
     tex = ""
     if maths:
@@ -237,7 +287,7 @@ def page(doc, source, brand):
                "var s=M[+e.getAttribute('data-n')];try{katex.render(s,e,{displayMode:e.hasAttribute('data-d'),"
                "throwOnError:false})}catch(x){e.textContent=s}})});</script>")
     return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{e(title)}</title>'
-            f"<style>{css}</style>{tex}</head><body>{cov}{mast}{head}{ctl}{front}\n{body}</body></html>")
+            f"<style>{css}</style>{tex}</head><body>{mark}{cov}{mast}{head}{ctl}{front}\n{body}</body></html>")
 
 
 def _list(items, il):

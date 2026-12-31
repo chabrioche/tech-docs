@@ -1,2 +1,2 @@
 """The library behind td.py. Standard library only."""
-VERSION = "1.1.0"
+VERSION = "1.1.1"

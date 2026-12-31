@@ -1,6 +1,6 @@
 {
   "name": "tech-docs",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Agent skill that turns a technical document written in Markdown into a clean PDF, from a template: a datasheet, a specification, a design document, an interface control document, an integration manual, a technical note, an article, a user guide, a test plan, a test report, an incident report or a release note, each with a cover page, and with the logo, the colour and the fonts of a company when you give them.",
   "contextFileName": "DOCS.md"
 }

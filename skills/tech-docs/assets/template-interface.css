@@ -2,6 +2,8 @@
 .mast { border: 1pt solid #111111; border-bottom: 0; padding: 3mm 3mm 2.5mm; align-items: center; background: #f2f2f2; }
 .mast .short { font-size: 15pt; }
 h1 { border: 1pt solid #111111; border-bottom: 0; margin: 0; padding: 3mm; font-size: 15pt; }
+h1:has(+ p.sub) { padding-bottom: 1mm; }
+p.sub { border: 1pt solid #111111; border-top: 0; border-bottom: 0; margin: 0; padding: 0 3mm 3mm; color: #555555; }
 .ctl { display: flex; border: 1pt solid #111111; margin-bottom: 6mm; }
 .ctl div { display: block; flex: 1; padding: 1.2mm 2mm; border-left: 0.5pt solid #111111; }
 .ctl div:first-child { border-left: 0; }

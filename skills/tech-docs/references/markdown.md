@@ -39,6 +39,8 @@ such as `### TC-01 Start time`. The tool follows the names and gives a warning i
 
 A reference of another document, such as `DN-031`, gives no warning.
 
+In a table, a short name always stays on one line, even in a narrow column.
+
 ## What is not read
 
 - `# Title`: the title is the `title` key of the header.

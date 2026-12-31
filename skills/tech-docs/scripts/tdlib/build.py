@@ -21,8 +21,16 @@ WORDS = {
 }
 # A short name such as TC-01, REQ-12 or A-03: capital letters, a hyphen, a number.
 NAME = re.compile(r"(?<![\w-])[A-Z][A-Z0-9]{0,5}-\d{1,5}(?![\w-])")
+# A name that a table keeps on one line: a short name, or a longer reference such as GH-FW-012.
+WHOLE = re.compile(r"(?<![\w-])(?=[\w-]{1,16}(?![\w-]))[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d+(?![\w-])")
 SANS = "Helvetica, Arial, 'Liberation Sans', sans-serif"
 SERIF = "'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif"
+
+
+def whole(text):
+    """The HTML of a cell, where the browser cannot cut a name such as TC-01 after its hyphen."""
+    parts = re.split(r"(<[^>]*>)", text)
+    return "".join(x if x.startswith("<") else WHOLE.sub(r'<span class="name">\g<0></span>', x) for x in parts)
 
 
 def templates():
@@ -244,8 +252,8 @@ def page(doc, source, brand, pages=None):
                 cap, head, body = data
                 count["tab"] += 1 if cap else 0  # a table with no caption has no number
                 c = f"<p><strong>{w['table']} {count['tab']}.</strong> {il(cap)}</p>" if cap else ""
-                rows = "".join("<tr>" + "".join(f"<td{verdict(x)}>{il(x)}</td>" for x in r) + "</tr>" for r in body)
-                out.append(f'<div class="tab">{c}<table><thead><tr>' + "".join(f"<th>{il(x)}</th>" for x in head)
+                rows = "".join("<tr>" + "".join(f"<td{verdict(x)}>{whole(il(x))}</td>" for x in r) + "</tr>" for r in body)
+                out.append(f'<div class="tab">{c}<table><thead><tr>' + "".join(f"<th>{whole(il(x))}</th>" for x in head)
                            + f"</tr></thead><tbody>{rows}</tbody></table></div>")
             elif kind_ == "note":
                 out.append(f'<div class="note"><p>{il(data)}</p></div>')

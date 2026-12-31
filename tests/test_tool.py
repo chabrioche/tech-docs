@@ -205,6 +205,15 @@ class Pages(unittest.TestCase):
         for name in ("integration", "interface", "design"):
             self.assertIn('<section class="contents">', self.page(name, {}))
 
+    def test_a_table_never_cuts_a_short_name(self):
+        rows = "| Name | Text |\n| --- | --- |\n| FM-01 | See `TC-02`, GH-FW-012 and [read-only](FM-03.html) |\n"
+        page = build.page(md.read(HEAD + rows), Path("a.md"), {})
+        for name in ("FM-01", "TC-02", "GH-FW-012"):
+            self.assertIn(f'<span class="name">{name}</span>', page)
+        self.assertIn('href="FM-03.html"', page)
+        self.assertNotIn('<span class="name">read', page)
+        self.assertIn(".name { white-space: nowrap; }", page)
+
     def test_a_figure_of_the_user_gets_its_number(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "a.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="50"/>')
